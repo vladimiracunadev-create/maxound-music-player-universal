@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+<title id="t">Cadena de audio del motor Rust</title>
+<desc id="d">El archivo se decodifica en streaming con Symphonia o FFmpeg, pasa por dos decks con tempo WSOLA, se mezcla con crossfade, se ecualiza y se entrega por un ring SPSC al callback de CPAL, que cuenta las muestras de salida para el contador e historial.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1018"/><stop offset="1" stop-color="#121a28"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#68e5bf"/></marker>
+<style>
+.h{font-weight:700;font-size:22px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#edf2fa}
+.t{font-weight:600;font-size:16px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#edf2fa}
+.s{font-size:13px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#9baac0}
+.k{font-weight:600;font-size:12px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#68e5bf;letter-spacing:1.5px}
+.b{fill:#171e2c;stroke:#2b3547;stroke-width:1.5}
+.rt{fill:#152b25;stroke:#366555;stroke-width:1.5}
+.ln{stroke:#68e5bf;stroke-width:2;fill:none}
+.dl{stroke:#5d6d86;stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+</style>
+</defs>
+<rect width="1200" height="420" rx="20" fill="url(#bg)"/>
+<text x="40" y="52" class="h">Cadena de audio · escritorio</text>
+<text x="40" y="78" class="s">Bloques pequeños, como máximo dos decodificadores activos y un callback de salida sin E/S, sin bloqueos y sin asignaciones.</text>
+
+<text x="40" y="122" class="k">HILO DE TRABAJO</text>
+<rect x="40" y="134" width="170" height="96" rx="12" class="b"/><text x="125" y="170" text-anchor="middle" class="t">Archivo local</text><text x="125" y="194" text-anchor="middle" class="s">MP3 · FLAC · WAV</text><text x="125" y="212" text-anchor="middle" class="s">AAC · ALAC · Vorbis</text>
+<rect x="246" y="134" width="170" height="96" rx="12" class="b"/><text x="331" y="170" text-anchor="middle" class="t">Decodificador</text><text x="331" y="194" text-anchor="middle" class="s">Symphonia</text><text x="331" y="212" text-anchor="middle" class="s">FFmpeg opcional</text>
+<rect x="452" y="134" width="170" height="96" rx="12" class="b"/><text x="537" y="170" text-anchor="middle" class="t">Deck A / Deck B</text><text x="537" y="194" text-anchor="middle" class="s">Remuestreo</text><text x="537" y="212" text-anchor="middle" class="s">Tempo WSOLA 0,5–2×</text>
+<rect x="658" y="134" width="170" height="96" rx="12" class="b"/><text x="743" y="170" text-anchor="middle" class="t">Mezclador</text><text x="743" y="194" text-anchor="middle" class="s">Crossfade 1–20 s</text><text x="743" y="212" text-anchor="middle" class="s">Recorte de silencio</text>
+<rect x="864" y="134" width="150" height="96" rx="12" class="b"/><text x="939" y="170" text-anchor="middle" class="t">EQ 7 bandas</text><text x="939" y="194" text-anchor="middle" class="s">Preamp</text><text x="939" y="212" text-anchor="middle" class="s">Volumen</text>
+<path d="M210 182 H242" class="ln" marker-end="url(#a)"/>
+<path d="M416 182 H448" class="ln" marker-end="url(#a)"/>
+<path d="M622 182 H654" class="ln" marker-end="url(#a)"/>
+<path d="M828 182 H860" class="ln" marker-end="url(#a)"/>
+
+<path d="M939 230 V290" class="ln" marker-end="url(#a)"/>
+<path d="M939 252 H1080 V290" class="dl"/>
+<rect x="1030" y="292" width="130" height="70" rx="12" class="b"/><text x="1095" y="322" text-anchor="middle" class="t">FFT 2048</text><text x="1095" y="344" text-anchor="middle" class="s">32 bandas · onda</text>
+
+<text x="40" y="282" class="k">TIEMPO REAL</text>
+<rect x="760" y="292" width="250" height="70" rx="12" class="rt"/><text x="885" y="322" text-anchor="middle" class="t">Ring SPSC · 4096 frames</text><text x="885" y="344" text-anchor="middle" class="s">sin bloqueos entre hilos</text>
+<rect x="430" y="292" width="290" height="70" rx="12" class="rt"/><text x="575" y="322" text-anchor="middle" class="t">Callback CPAL → altavoces</text><text x="575" y="344" text-anchor="middle" class="s">cuenta frames entregados una sola vez</text>
+<path d="M760 327 H724" class="ln" marker-end="url(#a)"/>
+<path d="M430 327 H394" class="ln" marker-end="url(#a)"/>
+<rect x="40" y="292" width="350" height="70" rx="12" class="b"/><text x="215" y="322" text-anchor="middle" class="t">Contador de ejercicio + historial</text><text x="215" y="344" text-anchor="middle" class="s">SQLite fuera del callback, cada 5 s</text>
+<text x="40" y="398" class="s">En la edición web la misma lógica usa WebAudio (dos elementos de audio, ganancias por deck, AnalyserNode) y curvas de fundido compiladas a WebAssembly.</text>
+</svg>

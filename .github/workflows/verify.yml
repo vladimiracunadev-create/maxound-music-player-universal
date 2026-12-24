@@ -1,0 +1,33 @@
+name: Verificar Maxound
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependencias del sistema
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+      - name: Tests Rust
+        run: cargo test --locked --workspace --features maxound-native/device,maxound-native/library
+      - name: Módulo WebAssembly
+        run: cargo build --locked -p maxound-wasm --release --target wasm32-unknown-unknown
+      - name: Comprobaciones y tests web
+        run: node scripts/copy-wasm.mjs && node scripts/check.mjs && node --test tests/*.test.mjs

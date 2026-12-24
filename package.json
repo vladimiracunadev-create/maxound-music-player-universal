@@ -1,0 +1,46 @@
+{
+  "name": "maxound-music-player-universal",
+  "version": "0.1.0",
+  "description": "Reproductor de música local, privado y multiplataforma: PWA, escritorio Rust/Tauri y fuentes Android/iOS.",
+  "private": true,
+  "type": "module",
+  "homepage": "https://vladimiracunadev-create.github.io/maxound-music-player-universal/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vladimiracunadev-create/maxound-music-player-universal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues"
+  },
+  "author": "Vladimir Bernardo Acuña Valdebenito",
+  "license": "MIT",
+  "keywords": [
+    "music-player",
+    "audio",
+    "pwa",
+    "webaudio",
+    "rust",
+    "tauri",
+    "capacitor",
+    "crossfade",
+    "offline"
+  ],
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "mobile:install": "pnpm add @capacitor/core@7 @capacitor/android@7 @capacitor/ios@7 && pnpm add -D @capacitor/cli@7",
+    "android:init": "pnpm exec cap add android && node scripts/install-native.mjs android && pnpm exec cap sync android",
+    "ios:init": "pnpm exec cap add ios && node scripts/install-native.mjs ios && pnpm exec cap sync ios",
+    "mobile:sync": "pnpm exec cap sync",
+    "desktop:install": "pnpm add -D @tauri-apps/cli@2",
+    "desktop:dev": "pnpm exec tauri dev",
+    "desktop:build": "pnpm exec tauri build",
+    "rust:test": "cargo test --workspace --features maxound-native/device,maxound-native/library",
+    "wasm:build": "rustup target add wasm32-unknown-unknown && cargo build -p maxound-wasm --release --target wasm32-unknown-unknown && node scripts/copy-wasm.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

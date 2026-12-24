@@ -1,0 +1,157 @@
+<div align="center">
+
+<img src="docs/img/banner.svg" alt="Maxound Music Player Universal: tu música local, sin cuentas, sin streaming, sin telemetría" width="100%">
+
+**Reproductor de música local, privado y multiplataforma — con crossfade real, velocidad con conservación de tono, contador de ejercicio y visualizaciones que reaccionan a la señal.**
+
+[![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
+[![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
+[![Versión](https://img.shields.io/badge/versión-0.1.0-68e5bf)](CHANGELOG.md)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
+[![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
+[![PWA](https://img.shields.io/badge/PWA-offline-5A0FC8?logo=pwa&logoColor=white)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
+[![Sin telemetría](https://img.shields.io/badge/telemetría-ninguna-2bb592)](PRIVACY.md)
+
+[**▶ Abrir la aplicación web**](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) · [Instalación](docs/INSTALLATION.md) · [Manual](docs/USER_GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Estado por plataforma](docs/PLATFORM_SUPPORT.md) · [Documentación](docs/INDEX.md)
+
+<img src="docs/img/screenshots/visualizacion-neon.jpg" alt="Vista de visualización de Maxound con el tema Neón, contador de ejercicio grande y rejilla que reacciona al audio" width="900">
+
+</div>
+
+---
+
+## Qué es
+
+Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servidor, conexión a terceros ni catálogo de *streaming*: todo ocurre en tu equipo.
+
+| | |
+|---|---|
+| **Para quién** | Quien tiene su música en archivos y quiere un reproductor moderno, privado y que funcione sin conexión; especialmente para mezclas largas y sesiones de ejercicio. |
+| **Dónde funciona** | Navegador (PWA instalable), Windows, macOS y Linux (Tauri + Rust), y fuentes para Android e iOS (Capacitor). |
+| **Qué no hace** | No sube nada, no rastrea, no pide micrófono y **nunca modifica tus archivos originales**. |
+| **Idiomas** | Español e inglés, con manual integrado. |
+
+<p align="center"><img src="docs/img/features.svg" alt="Funciones: biblioteca local, ecualizador, mezcla real, velocidad y BPM, contador de ejercicio, temas y visualizaciones, pantalla activa, privacidad" width="100%"></p>
+
+## Funciones
+
+**Biblioteca** — Importa archivos y carpetas; navega por canciones, álbumes, artistas, carpetas, favoritos y listas; búsqueda sin tildes; metadatos ID3 y carátulas; detección de duplicados; edición del índice sin tocar el archivo; exportación JSON.
+
+**Reproducción** — Cola persistente, aleatorio por canción o por álbum, repetición, ecualizador de 7 bandas con *presets*, controles del sistema y restauración de la última posición.
+
+**Mezcla real** — Modos *Normal*, *Sin pausa* y *Crossfade* de 1 a 20 s en el que **las dos pistas suenan a la vez** con ganancias complementarias. Recorte opcional de silencios en los extremos. → [MIXING.md](docs/MIXING.md)
+
+**Velocidad y BPM** — De 0,5× a 2× con conservación de tono (WSOLA en Rust), BPM manual por pista y cálculo de velocidad para un BPM objetivo. Cinco modos de escucha y hasta 100 personalizados. → [TEMPO_AND_MODES.md](docs/TEMPO_AND_MODES.md)
+
+**Ejercicio** — Contador acumulado independiente de la canción: sigue al cambiar de pista, se pausa con la música, no suma saltos y cuenta el solapamiento del crossfade una sola vez.
+
+**Historial** — Tiempo **realmente escuchado** por visita, con búsqueda, paginación, exportación y borrado con confirmación. → [HISTORY_AND_SETTINGS.md](docs/HISTORY_AND_SETTINGS.md)
+
+**Visual** — 16 temas y 11 visualizaciones (espectro, osciloscopio, fractales, rejilla neón, partículas…) calculadas sobre la señal real, sin micrófono y sin destellos. Pantalla activa con tres políticas. → [VISUAL_THEMES_SCREEN_AUDIO.md](docs/VISUAL_THEMES_SCREEN_AUDIO.md)
+
+**Formatos** — Todo lo que decodifique el navegador en la web; en escritorio MP1/MP2/MP3, FLAC, WAV, AIFF, AAC, ALAC y Vorbis integrados, y Opus, WMA, WavPack, APE, AC3 y más con FFmpeg local opcional.
+
+<details>
+<summary><strong>Más capturas</strong></summary>
+<br>
+<p align="center">
+<img src="docs/img/screenshots/biblioteca.jpg" alt="Biblioteca de Maxound con seis canciones, cola y contador de ejercicio en marcha" width="900"><br><br>
+<img src="docs/img/screenshots/configuracion.jpg" alt="Pantalla de configuración con modos de escucha, idioma y tema" width="900">
+</p>
+<sub>Capturas de la edición web 0.1.0 en Chromium a 1280×800, con tonos sintéticos de prueba.</sub>
+</details>
+
+## Empezar en un minuto
+
+**Sin instalar nada:** abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/>, pulsa **＋ Importar música** y elige tus archivos. Para usarla sin conexión, instálala desde el navegador.
+
+**En tu equipo** (Node.js 20+, sin dependencias que descargar):
+
+```bash
+git clone https://github.com/vladimiracunadev-create/maxound-music-player-universal.git
+cd maxound-music-player-universal
+pnpm dev        # o: node scripts/serve.mjs  →  http://localhost:4173
+```
+
+**Escritorio con motor Rust** (requiere Rust y dependencias del sistema, ver [INSTALLATION.md](docs/INSTALLATION.md#2-escritorio-rust--tauri-2)):
+
+```bash
+pnpm desktop:install
+pnpm desktop:dev      # desarrollo
+pnpm desktop:build    # instaladores en src-tauri/target/release/bundle/
+```
+
+**Android / iOS:** ver [MOBILE_SETUP.md](docs/MOBILE_SETUP.md).
+
+## Arquitectura
+
+<p align="center"><img src="docs/img/architecture.svg" alt="Arquitectura: interfaz común www/ y cuatro ediciones con su motor y almacenamiento" width="100%"></p>
+
+Una sola interfaz HTML/CSS/JavaScript **sin dependencias ni *bundler*** se ejecuta en todas las ediciones; cada una aporta su motor:
+
+- **Web/PWA:** WebAudio con dos decks, curvas de fundido escritas en Rust y compiladas a WebAssembly, IndexedDB y Service Worker.
+- **Escritorio:** motor Rust propio — Symphonia en *streaming*, mezcla exacta por *frames*, WSOLA, EQ y salida CPAL sin E/S, bloqueos ni asignaciones en el callback; catálogo SQLite que guarda rutas, no copias.
+- **Móvil:** plugins Capacitor propios en Java (MediaStore, MediaPlayer, servicio en primer plano) y Swift (DocumentPicker, AVAudioPlayer).
+
+<p align="center"><img src="docs/img/audio-pipeline.svg" alt="Cadena de audio del motor Rust" width="100%"></p>
+
+Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST_DESKTOP.md).
+
+## Estado por plataforma
+
+<p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
+
+0.1.0 es la **primera versión pública**. La edición web está lista para usar; el motor Rust está cubierto por pruebas; la ventana de escritorio y las aplicaciones móviles se distribuyen como código fuente y necesitan validación en hardware real. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+
+## Calidad
+
+```bash
+pnpm check       # sintaxis JS/JSON, precarga offline, referencias y versión única
+pnpm test        # pruebas Node: biblioteca, mezcla, sesión, historial, perfiles, temas, recuperación, shell PWA
+pnpm rust:test   # pruebas Cargo del motor: DSP, tempo, silencio, FFT, catálogo SQLite, historial, formatos
+```
+
+Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` publica la PWA con [pages.yml](.github/workflows/pages.yml). Resultados de 0.1.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+
+## Privacidad
+
+Maxound **no envía** archivos, nombres, metadatos ni historial a ningún servidor, no tiene analítica y no usa el micrófono. Retirar una canción nunca borra el original. Conserva copias de tu música: el navegador puede borrar datos del sitio si se limpia o falta espacio. → [PRIVACY.md](PRIVACY.md)
+
+## Estructura del repositorio
+
+```text
+www/          Interfaz común y PWA (módulos ES sin dependencias)
+rust/core     maxound-core · DSP portable: cola, decks, curvas, silencio, WSOLA, EQ
+rust/native   maxound-native · Symphonia, CPAL, SQLite, FFmpeg, FFT, historial, CLI
+rust/wasm     maxound-wasm · curvas de fundido para el navegador
+src-tauri/    Aplicación de escritorio Tauri 2
+native/       Plugins Capacitor para Android (Java) e iOS (Swift)
+scripts/      Servidor local, verificación, integración nativa
+tests/        Pruebas Node y smoke tests de navegador
+docs/         Documentación e imágenes SVG
+```
+
+## Documentación
+
+| Usar | Entender | Contribuir |
+|---|---|---|
+| [Instalación](docs/INSTALLATION.md) | [Arquitectura](docs/ARCHITECTURE.md) | [Cómo contribuir](CONTRIBUTING.md) |
+| [Manual de usuario](docs/USER_GUIDE.md) | [Motor Rust y Tauri](docs/RUST_DESKTOP.md) | [Versionado y publicación](docs/RELEASING.md) |
+| [Preguntas frecuentes](docs/FAQ.md) | [Mezcla y silencios](docs/MIXING.md) | [Hoja de ruta](ROADMAP.md) |
+| [Solución de problemas](docs/TROUBLESHOOTING.md) | [Velocidad y modos](docs/TEMPO_AND_MODES.md) | [Historial de cambios](CHANGELOG.md) |
+| [Estado por plataforma](docs/PLATFORM_SUPPORT.md) | [Historial y ajustes](docs/HISTORY_AND_SETTINGS.md) | [Código de conducta](CODE_OF_CONDUCT.md) |
+| [Privacidad](PRIVACY.md) | [Temas, pantalla y formatos](docs/VISUAL_THEMES_SCREEN_AUDIO.md) | [Seguridad](SECURITY.md) |
+| [Soporte](SUPPORT.md) | [Móvil](docs/MOBILE_SETUP.md) | [Validación](docs/VALIDATION.md) |
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md) y respeta los principios del proyecto: local primero, el original es sagrado y honestidad sobre lo verificado. Para vulnerabilidades, usa el [reporte privado](SECURITY.md).
+
+## Créditos y licencia
+
+Proyecto, requisitos y dirección: **Vladimir Bernardo Acuña Valdebenito**. Desarrollo asistido por IA (ChatGPT de OpenAI y Claude de Anthropic).
+
+Construido con [Rust](https://www.rust-lang.org/), [Symphonia](https://github.com/pdeljanov/Symphonia), [CPAL](https://github.com/RustAudio/cpal), [rusqlite](https://github.com/rusqlite/rusqlite), [Tauri](https://tauri.app/) y [Capacitor](https://capacitorjs.com/).
+
+Publicado bajo la [licencia MIT](LICENSE).

@@ -1,0 +1,61 @@
+"""Real Chromium test (requires Playwright Python and an installed Chromium).
+Start pnpm dev first. Pass two ~10-second audio files as arguments.
+"""
+import os,sys,time
+from playwright.sync_api import sync_playwright
+url=os.environ.get("MAXOUND_URL","http://127.0.0.1:4173")
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+    page=browser.new_page(viewport={"width":1280,"height":850})
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    # Seed an existing v1 database before application scripts initialize.
+    page.goto(url+"/manifest.json")
+    page.evaluate("""async()=>{await new Promise((resolve,reject)=>{const r=indexedDB.open('maxound-library-v1',1);r.onupgradeneeded=()=>{for(const k of ['tracks','media','covers','playlists','settings'])r.result.createObjectStore(k,{keyPath:'id'})};r.onsuccess=()=>{const db=r.result;const tx=db.transaction('playlists','readwrite');tx.objectStore('playlists').put({id:'existing',name:'Existing playlist',tracks:[]});tx.oncomplete=()=>{db.close();resolve()}};r.onerror=reject})}""")
+    page.goto(url)
+    page.get_by_text("No hay canciones",exact=True).wait_for(timeout=10000)
+    nav=lambda view:page.locator(f'#nav [data-view="{view}"]').click()
+    nav("playlists");page.get_by_text("Existing playlist",exact=True).wait_for()
+    nav("about");page.get_by_text("Vladimir Bernardo Acuña Valdebenito",exact=True).wait_for()
+    nav("manual");page.get_by_text("4. Entrenamiento y mezclas largas",exact=True).wait_for()
+    nav("settings");page.get_by_label("Idioma",exact=True).select_option("en")
+    page.get_by_label("Tema",exact=True).select_option("light")
+    page.get_by_role("button",name="Guardar configuración",exact=True).click()
+    page.get_by_role("heading",name="Settings",exact=True).wait_for()
+    assert page.locator("html").get_attribute("lang")=="en"
+    assert page.locator("html").get_attribute("data-theme")=="light"
+    page.reload();page.locator("html[lang=en][data-theme=light]").wait_for(state="attached")
+    nav("settings");page.get_by_label("Theme",exact=True).select_option("dark")
+    page.get_by_role("button",name="Save settings",exact=True).click()
+    page.locator("html[data-theme=dark]").wait_for(state="attached")
+    nav("tracks")
+    if len(sys.argv)>1:
+        page.locator("#fileInput").set_input_files(sys.argv[1:])
+        page.locator(".trackrow").first.wait_for(timeout=20000)
+        page.locator(".trackrow .track-title").first.click()
+        page.wait_for_function("document.querySelector('#play').getAttribute('aria-label')==='Pause'")
+        page.wait_for_timeout(2300)
+        page.locator("#play").click()
+        page.wait_for_function("document.querySelector('#play').getAttribute('aria-label')==='Play'")
+        nav("history");page.locator(".history-table tbody tr").first.wait_for(timeout=10000)
+        print("history",page.locator(".history-table tbody").inner_text())
+        assert "00:00:02" in page.locator(".history-table tbody").inner_text() or "00:00:01" in page.locator(".history-table tbody").inner_text()
+        page.reload();page.locator("html[lang=en]").wait_for(state="attached");nav("history");page.locator(".history-table tbody tr").first.wait_for()
+        page.locator("#sessionReset").click();page.get_by_role("button",name="Refresh",exact=True).click()
+        page.locator(".history-table tbody tr").first.wait_for()
+        page.get_by_role("button",name="Clear history",exact=True).click()
+        page.get_by_role("button",name="Delete permanently",exact=True).click()
+        page.get_by_text("No listening history yet.",exact=True).wait_for()
+        nav("settings");page.get_by_label("Record listening history",exact=False).uncheck()
+        page.get_by_role("button",name="Save settings",exact=True).click()
+        page.wait_for_function("document.querySelector('#status').textContent==='Settings saved.'")
+        nav("tracks");page.locator(".trackrow .track-title").first.click()
+        page.wait_for_function("document.querySelector('#play').getAttribute('aria-label')==='Pause'")
+        page.wait_for_timeout(1500);page.locator("#play").click();nav("history")
+        page.get_by_text("No listening history yet.",exact=True).wait_for()
+    nav("settings")
+    page.screenshot(path="/tmp/maxound-v03-settings.png",full_page=True)
+    page.set_viewport_size({"width":390,"height":844})
+    nav("about");page.screenshot(path="/tmp/maxound-v03-mobile.png",full_page=True)
+    assert not errors,errors
+    browser.close()
+    print("UI sections, theme, locale, persistence, playback history and responsive navigation: OK")

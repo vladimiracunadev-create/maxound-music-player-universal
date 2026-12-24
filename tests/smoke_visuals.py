@@ -1,0 +1,50 @@
+"""Browser regression: theme persistence, actual spectrum, responsive timer and wake lock UI.
+The headless browser cannot establish that a physical display stayed lit."""
+import os,sys
+from playwright.sync_api import sync_playwright
+url=os.environ.get("MAXOUND_URL","http://127.0.0.1:4173")
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+    page=browser.new_page(viewport={"width":1280,"height":850})
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url);page.get_by_text("No hay canciones",exact=True).wait_for(timeout=10000)
+    nav=lambda view:page.locator(f'#nav [data-view="{view}"]').click()
+    nav("settings")
+    assert page.locator(".theme-choice").count()==16
+    page.get_by_role("button",name="Ejercicio",exact=True).click()
+    page.get_by_label("Mantener pantalla encendida",exact=True).select_option("playing")
+    page.get_by_role("button",name="Guardar configuración",exact=True).click()
+    page.locator('html[data-skin="workout"]').wait_for(state="attached")
+    assert page.locator('#wakeOpen').get_attribute('data-status')=='standby'
+    page.reload();page.locator('html[data-skin="workout"]').wait_for(state="attached")
+    nav("tracks")
+    page.locator("#fileInput").set_input_files(sys.argv[1:])
+    page.locator(".trackrow").first.wait_for(timeout=20000)
+    page.locator(".trackrow .track-title").first.click()
+    page.wait_for_function("!document.querySelector('#audio').paused")
+    page.locator("#visualOpen").click()
+    page.wait_for_function("document.querySelector('.visual-source')?.textContent.includes('FFT')",timeout=10000)
+    page.wait_for_function("""()=>{const c=document.querySelector('#visualCanvas');const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>30)return true;return false}""",timeout=10000)
+    page.wait_for_timeout(1000)
+    assert page.locator("#visualElapsed").inner_text()==page.locator("#sessionElapsed").inner_text()
+    wake=page.locator('#wakeOpen').get_attribute('data-status');print('Browser screen request:',wake)
+    assert wake in ['active','unavailable','released']
+    page.screenshot(path="/tmp/maxound-v05-workout-desktop.png")
+    page.set_viewport_size({"width":390,"height":844})
+    page.screenshot(path="/tmp/maxound-v05-workout-mobile.png")
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+    page.locator("#play").click();page.wait_for_function("document.querySelector('#wakeOpen').dataset.status==='standby'")
+    page.locator("#wakeOpen").click();page.get_by_role("button",name="Mientras Maxound esté visible",exact=True).click()
+    page.wait_for_function("['active','unavailable','released'].includes(document.querySelector('#wakeOpen').dataset.status)")
+    page.locator("#wakeOpen").click();page.get_by_role("button",name="Sistema (desactivado)",exact=True).click()
+    page.wait_for_function("document.querySelector('#wakeOpen').dataset.status==='off'")
+    nav("settings");page.get_by_role("button",name="Universo fractal",exact=True).click()
+    page.get_by_role("button",name="Guardar configuración",exact=True).click()
+    page.locator('html[data-skin="fractal"][data-visual="fractal"]').wait_for(state="attached")
+    page.locator("#visualOpen").click()
+    page.locator("#play").click()
+    page.wait_for_function("document.querySelector('.visual-source')?.textContent.includes('FFT')",timeout=10000)
+    page.screenshot(path="/tmp/maxound-v05-fractal-mobile.png")
+    assert not errors,errors
+    print('16 themes, live spectrum, timer, persistence, mobile width and screen policy: OK')
+    browser.close()

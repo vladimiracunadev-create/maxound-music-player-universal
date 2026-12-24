@@ -1,0 +1,72 @@
+name: 🐞 Reporte de error
+description: Algo no funciona como se espera.
+title: "[Error] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. Antes de seguir, revisa [solución de problemas](https://github.com/vladimiracunadev-create/maxound-music-player-universal/blob/main/docs/TROUBLESHOOTING.md).
+        **No adjuntes música con derechos de autor.** Para vulnerabilidades usa el [reporte privado](https://github.com/vladimiracunadev-create/maxound-music-player-universal/security/advisories/new).
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edición
+      options:
+        - Web / PWA (GitHub Pages)
+        - Web / PWA (local, pnpm dev)
+        - Escritorio (Tauri / Rust)
+        - Android
+        - iOS
+        - CLI (maxound-play / maxound-render)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Maxound
+      description: Aparece en la sección Acerca de.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Sistema y navegador
+      placeholder: "Windows 11 + Edge 131 · ChromeOS 145 · Android 14 …"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Importar dos archivos MP3
+        2. Activar crossfade de 6 s
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Qué esperabas y qué pasó
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errores de consola o terminal
+      render: text
+  - type: input
+    id: format
+    attributes:
+      label: Formato del archivo afectado
+      placeholder: "MP3 320 kbps, FLAC 24/96, Opus…"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: Busqué issues parecidos y no encontré uno abierto.
+          required: true
+        - label: Mis archivos originales siguen intactos (si no, indícalo arriba como prioridad).

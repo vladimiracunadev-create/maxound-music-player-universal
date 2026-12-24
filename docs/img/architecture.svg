@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
+<title id="t">Arquitectura de Maxound 0.1.0</title>
+<desc id="d">Una interfaz común HTML, CSS y JavaScript se ejecuta en cuatro ediciones: Web/PWA con WebAudio e IndexedDB, escritorio Tauri con el motor Rust y SQLite, Android e iOS con Capacitor y plugins nativos.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1018"/><stop offset="1" stop-color="#121a28"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5d6d86"/></marker>
+<style>
+.h{font-weight:700;font-size:22px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#edf2fa}
+.t{font-weight:600;font-size:16px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#edf2fa}
+.s{font-size:14px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#9baac0}
+.k{font-weight:600;font-size:12px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#68e5bf;letter-spacing:1.5px}
+.box{fill:#171e2c;stroke:#2b3547;stroke-width:1.5}
+.ui{fill:#152b25;stroke:#366555;stroke-width:1.5}
+.eng{fill:#1b2230;stroke:#2b3547;stroke-width:1.2}
+.ln{stroke:#5d6d86;stroke-width:1.6;fill:none}
+</style>
+</defs>
+<rect width="1200" height="640" rx="20" fill="url(#bg)"/>
+<text x="40" y="52" class="h">Arquitectura · una interfaz, cuatro ediciones</text>
+<text x="40" y="78" class="s">El mismo frontend en www/ se ejecuta en navegador, escritorio y móvil; cada edición aporta su propio motor y almacenamiento.</text>
+
+<!-- UI layer -->
+<rect x="40" y="104" width="1120" height="112" rx="16" class="ui"/>
+<text x="64" y="132" class="k">INTERFAZ COMÚN · www/</text>
+<g>
+<rect x="64" y="146" width="168" height="50" rx="10" class="eng"/><text x="148" y="176" text-anchor="middle" class="t">Biblioteca y cola</text>
+<rect x="244" y="146" width="168" height="50" rx="10" class="eng"/><text x="328" y="176" text-anchor="middle" class="t">Reproductor + EQ</text>
+<rect x="424" y="146" width="168" height="50" rx="10" class="eng"/><text x="508" y="176" text-anchor="middle" class="t">Mezcla y tempo</text>
+<rect x="604" y="146" width="168" height="50" rx="10" class="eng"/><text x="688" y="176" text-anchor="middle" class="t">Visualización</text>
+<rect x="784" y="146" width="168" height="50" rx="10" class="eng"/><text x="868" y="176" text-anchor="middle" class="t">Historial y ajustes</text>
+<rect x="964" y="146" width="172" height="50" rx="10" class="eng"/><text x="1050" y="176" text-anchor="middle" class="t">i18n es / en</text>
+</g>
+
+<!-- arrows -->
+<path d="M175 216 V262" class="ln" marker-end="url(#arrow)"/>
+<path d="M455 216 V262" class="ln" marker-end="url(#arrow)"/>
+<path d="M745 216 V262" class="ln" marker-end="url(#arrow)"/>
+<path d="M1025 216 V262" class="ln" marker-end="url(#arrow)"/>
+
+<!-- editions -->
+<g>
+<rect x="40" y="266" width="270" height="334" rx="16" class="box"/>
+<text x="64" y="296" class="k">EDICIÓN WEB / PWA</text>
+<text x="64" y="324" class="t">Navegador · instalable</text>
+<rect x="64" y="342" width="222" height="40" rx="8" class="eng"/><text x="175" y="367" text-anchor="middle" class="s">WebAudio · 2 decks</text>
+<rect x="64" y="392" width="222" height="40" rx="8" class="eng"/><text x="175" y="417" text-anchor="middle" class="s">Curvas DSP en WebAssembly</text>
+<rect x="64" y="442" width="222" height="40" rx="8" class="eng"/><text x="175" y="467" text-anchor="middle" class="s">IndexedDB (audio + índice)</text>
+<rect x="64" y="492" width="222" height="40" rx="8" class="eng"/><text x="175" y="517" text-anchor="middle" class="s">Service Worker offline</text>
+<text x="64" y="572" class="s">Chrome · Edge · Firefox · Safari</text>
+</g>
+<g>
+<rect x="320" y="266" width="270" height="334" rx="16" class="box"/>
+<text x="344" y="296" class="k">ESCRITORIO · TAURI 2</text>
+<text x="344" y="324" class="t">Motor Rust nativo</text>
+<rect x="344" y="342" width="222" height="40" rx="8" class="eng"/><text x="455" y="367" text-anchor="middle" class="s">Symphonia + FFmpeg opcional</text>
+<rect x="344" y="392" width="222" height="40" rx="8" class="eng"/><text x="455" y="417" text-anchor="middle" class="s">maxound-core: mezcla · WSOLA</text>
+<rect x="344" y="442" width="222" height="40" rx="8" class="eng"/><text x="455" y="467" text-anchor="middle" class="s">CPAL + ring SPSC</text>
+<rect x="344" y="492" width="222" height="40" rx="8" class="eng"/><text x="455" y="517" text-anchor="middle" class="s">SQLite (rutas, sin copias)</text>
+<text x="344" y="572" class="s">Windows · macOS · Linux</text>
+</g>
+<g>
+<rect x="610" y="266" width="270" height="334" rx="16" class="box"/>
+<text x="634" y="296" class="k">ANDROID · CAPACITOR 7</text>
+<text x="634" y="324" class="t">Plugin Java propio</text>
+<rect x="634" y="342" width="222" height="40" rx="8" class="eng"/><text x="745" y="367" text-anchor="middle" class="s">MediaStore · escaneo delta</text>
+<rect x="634" y="392" width="222" height="40" rx="8" class="eng"/><text x="745" y="417" text-anchor="middle" class="s">MediaPlayer + MediaSession</text>
+<rect x="634" y="442" width="222" height="40" rx="8" class="eng"/><text x="745" y="467" text-anchor="middle" class="s">Servicio en primer plano</text>
+<rect x="634" y="492" width="222" height="40" rx="8" class="eng"/><text x="745" y="517" text-anchor="middle" class="s">Índice JSON persistente</text>
+<text x="634" y="572" class="s">Fuentes · build pendiente</text>
+</g>
+<g>
+<rect x="890" y="266" width="270" height="334" rx="16" class="box"/>
+<text x="914" y="296" class="k">iOS · CAPACITOR 7</text>
+<text x="914" y="324" class="t">Plugin Swift propio</text>
+<rect x="914" y="342" width="222" height="40" rx="8" class="eng"/><text x="1025" y="367" text-anchor="middle" class="s">Archivos / iCloud</text>
+<rect x="914" y="392" width="222" height="40" rx="8" class="eng"/><text x="1025" y="417" text-anchor="middle" class="s">AVAudioPlayer</text>
+<rect x="914" y="442" width="222" height="40" rx="8" class="eng"/><text x="1025" y="467" text-anchor="middle" class="s">Remote Command Center</text>
+<rect x="914" y="492" width="222" height="40" rx="8" class="eng"/><text x="1025" y="517" text-anchor="middle" class="s">Copia en sandbox</text>
+<text x="914" y="572" class="s">Fuentes · build pendiente</text>
+</g>
+<text x="40" y="626" class="s">Todo el procesamiento es local: ninguna edición envía archivos, nombres ni metadatos a servidores.</text>
+</svg>

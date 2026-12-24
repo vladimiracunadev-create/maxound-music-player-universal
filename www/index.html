@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151b28"><meta name="description" content="Reproductor de tu biblioteca musical local">
+<title>Maxound · Music Player Universal</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p class="noscript">Maxound necesita JavaScript activado para funcionar. · Maxound requires JavaScript to run.</p></noscript>
+<div id="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark" data-i18n="M">M</span><div><strong>Maxound</strong><small>Music Player Universal</small></div></div>
+  <nav id="nav" aria-label="Biblioteca" data-i18n-aria-label="Biblioteca">
+    <button data-view="tracks" class="selected">♫ <span data-i18n="Canciones">Canciones</span></button>
+    <button data-view="albums">▣ <span data-i18n="Álbumes">Álbumes</span></button>
+    <button data-view="artists">♙ <span data-i18n="Artistas">Artistas</span></button>
+    <button data-view="folders">▱ <span data-i18n="Carpetas">Carpetas</span></button>
+    <button data-view="favorites">♥ <span data-i18n="Favoritos">Favoritos</span></button>
+    <button data-view="playlists">≡ <span data-i18n="Listas">Listas</span></button>
+    <div class="nav-divider" aria-hidden="true"></div>
+    <button data-view="visual">◉ <span data-i18n="Visualización">Visualización</span></button>
+    <button data-view="history">◷ <span data-i18n="Historial">Historial</span></button>
+    <button data-view="settings">⚙ <span data-i18n="Configuración">Configuración</span></button>
+    <button data-view="manual">? <span data-i18n="Manual de usuario">Manual de usuario</span></button>
+    <button data-view="about">ⓘ <span data-i18n="Acerca de">Acerca de</span></button>
+  </nav>
+  <div class="side-bottom"><button id="eqOpen">≋ <span data-i18n="Ecualizador">Ecualizador</span></button><button id="backupOpen">↥ <span data-i18n="Biblioteca">Biblioteca</span></button></div>
+</aside>
+<main>
+<header class="top">
+  <div class="mobile-brand">Maxound</div><label class="search" id="librarySearch"><span>⌕</span><input id="search" type="search" placeholder="Buscar canciones, artistas, álbumes…" data-i18n-placeholder="Buscar canciones, artistas, álbumes…" aria-label="Buscar biblioteca" data-i18n-aria-label="Buscar biblioteca"></label>
+  <div class="actions" id="importActions"><button id="scan" hidden data-i18n="Escanear">Escanear</button><button id="importBtn" class="primary">＋ <span data-i18n="Importar música">Importar música</span></button><input type="file" accept="audio/*" multiple id="fileInput" hidden></div>
+</header>
+<section class="body">
+  <div id="status" role="status" class="status" hidden></div><button id="startupRetry" type="button" class="primary" hidden>Reintentar inicio / Retry startup</button><button id="cancelImport" type="button" hidden>Cancelar importación / Cancel import</button>
+  <div class="section-head"><div><div class="eyebrow" id="viewEyebrow" data-i18n="MI BIBLIOTECA">MI BIBLIOTECA</div><h1 id="viewTitle">Canciones</h1><p id="viewCount"></p></div><div class="actions" id="libraryActions"><button id="back" hidden data-i18n="← Volver">← Volver</button><button id="newPlaylist" hidden data-i18n="＋ Nueva lista">＋ Nueva lista</button><button id="mixOpen" title="Configurar transiciones musicales" data-i18n-title="Configurar transiciones musicales">♫ Normal</button><button id="albumShuffle" title="Mezclar por álbumes" data-i18n-title="Mezclar por álbumes" data-i18n="⇄ Álbumes">⇄ Álbumes</button><select id="sort" aria-label="Ordenar" data-i18n-aria-label="Ordenar"><option value="title" data-i18n="Título A–Z">Título A–Z</option><option value="artist" data-i18n="Artista A–Z">Artista A–Z</option><option value="album" data-i18n="Álbum y pista">Álbum y pista</option><option value="recent" data-i18n="Recientes">Recientes</option><option value="duration" data-i18n="Duración">Duración</option></select></div></div>
+  <div id="mixInfo" class="mix-live" hidden></div>
+  <div id="content" class="content"></div>
+</section>
+</main>
+<aside class="queue-panel" id="queuePanel"><div class="queue-header"><h2 data-i18n="En reproducción">En reproducción</h2><button id="closeQueue" aria-label="Cerrar cola" data-i18n-aria-label="Cerrar cola">×</button></div><div class="artwork large-art" id="nowArt">♫</div><div id="nowTitle" class="now-title">Nada en reproducción</div><div id="nowArtist" class="muted">Importa canciones para empezar</div><div class="queue-header"><h3 data-i18n="Cola">Cola</h3><button id="clearQueue" data-i18n="Limpiar">Limpiar</button></div><div id="queueList"></div></aside>
+</div>
+<footer class="player">
+  <div class="session-bar" id="sessionBar">
+    <div class="session-label"><span class="session-dot" aria-hidden="true"></span><span data-i18n="Tiempo de ejercicio">Tiempo de ejercicio</span><span id="sessionState" class="session-state">En pausa</span></div>
+    <output id="sessionElapsed" class="session-time" aria-label="Tiempo acumulado de reproducción" data-i18n-aria-label="Tiempo acumulado de reproducción" aria-live="off">00:00:00</output>
+    <button type="button" id="sessionReset" class="session-reset" title="Volver el tiempo acumulado a cero" data-i18n-title="Volver el tiempo acumulado a cero" aria-label="Reiniciar tiempo acumulado a cero" data-i18n-aria-label="Reiniciar tiempo acumulado a cero">↺ <span data-i18n="Reiniciar">Reiniciar</span></button>
+  </div>
+  <div class="quick-playback"><button id="speedOpen" type="button" title="Velocidad de reproducción" aria-label="Velocidad de reproducción">1×</button><span id="bpmIndicator" class="muted">BPM —</span><button id="modeOpen" type="button">Modo: Personalizado</button><button id="visualOpen" type="button" aria-label="Visualización" data-i18n-aria-label="Visualización" title="Visualización" data-i18n-title="Visualización">◉</button><button id="wakeOpen" type="button" aria-label="Mantener pantalla activa" title="Mantener pantalla activa">☀</button></div>
+  <div class="track-info"><div class="artwork" id="miniArt">♫</div><div class="track-label"><strong id="miniTitle">Sin canción</strong><small id="miniArtist">Maxound</small></div><button id="favNow" aria-label="Marcar favorito" data-i18n-aria-label="Marcar favorito" title="Favorito" data-i18n-title="Favorito">♡</button></div>
+  <div class="transport"><div class="buttons"><button id="shuffle" title="Aleatorio" data-i18n-title="Aleatorio" aria-label="Aleatorio" data-i18n-aria-label="Aleatorio">⇄</button><button id="prev" aria-label="Anterior" data-i18n-aria-label="Anterior">⏮</button><button id="play" class="play" aria-label="Reproducir" data-i18n-aria-label="Reproducir">▶</button><button id="next" aria-label="Siguiente" data-i18n-aria-label="Siguiente">⏭</button><button id="repeat" title="Repetición: desactivada" data-i18n-title="Repetición: desactivada" aria-label="Repetición" data-i18n-aria-label="Repetición">↻</button></div><div class="seek"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición" data-i18n-aria-label="Posición"><span id="duration">0:00</span></div></div>
+  <div class="extras"><button id="mute" title="Silenciar" data-i18n-title="Silenciar" aria-label="Silenciar" data-i18n-aria-label="Silenciar">◖))</button><input id="volume" type="range" min="0" max="1" step=".02" value=".8" aria-label="Volumen" data-i18n-aria-label="Volumen"><button id="mobileSettings" aria-label="Ajustes de biblioteca" data-i18n-aria-label="Ajustes de biblioteca" title="Ajustes" data-i18n-title="Ajustes">⚙</button><button id="queueToggle" aria-label="Mostrar cola" data-i18n-aria-label="Mostrar cola" title="Cola" data-i18n-title="Cola">≡</button></div>
+</footer>
+<dialog id="dialog"><div class="dialog-shell"><div class="dialog-heading"><h2 id="dialogTitle"></h2><button type="button" value="cancel" aria-label="Cerrar" data-i18n-aria-label="Cerrar">×</button></div><p id="dialogError" role="alert" hidden></p><div id="dialogContent"></div></div></dialog>
+<audio id="audio" preload="metadata"></audio>
+<script type="module" src="app.js"></script>
+</body></html>

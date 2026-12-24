@@ -1,0 +1,10 @@
+[package]
+name = "maxound-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Streaming, platform-independent stereo audio engine for Maxound"
+
+[lib]
+path = "src/lib.rs"

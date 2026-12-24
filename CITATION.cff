@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usas Maxound en un trabajo, cítalo con estos metadatos."
+title: "Maxound Music Player Universal"
+abstract: "Reproductor de música local, privado y multiplataforma: PWA con WebAudio y WebAssembly, escritorio con motor Rust y Tauri 2, y fuentes Android/iOS con Capacitor."
+type: software
+authors:
+  - given-names: "Vladimir Bernardo"
+    family-names: "Acuña Valdebenito"
+version: "0.1.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/vladimiracunadev-create/maxound-music-player-universal"
+url: "https://vladimiracunadev-create.github.io/maxound-music-player-universal/"
+keywords:
+  - music-player
+  - audio
+  - rust
+  - tauri
+  - pwa
+  - webaudio
+  - crossfade

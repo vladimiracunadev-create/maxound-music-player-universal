@@ -1,0 +1,68 @@
+# Preguntas frecuentes
+
+## General
+
+**¿Qué es Maxound?**
+Un reproductor de música para tus propios archivos. No es un servicio de *streaming*: no hay catálogo, cuentas ni suscripciones.
+
+**¿Es gratis?**
+Sí. Es software libre con [licencia MIT](../LICENSE).
+
+**¿Por qué la versión es 0.1.0 si tiene tantas funciones?**
+Porque es la primera versión pública. La interfaz y el motor web están probados, pero las ediciones de escritorio y móvil aún necesitan validación en hardware real. Seguimos [SemVer](https://semver.org/lang/es/): mientras la versión sea 0.x, pueden cambiar formatos y comportamientos entre versiones menores, siempre documentado en el [CHANGELOG](../CHANGELOG.md).
+
+**¿En qué idiomas está?**
+Español (por defecto) e inglés, incluido el manual integrado.
+
+## Privacidad
+
+**¿Mi música se sube a algún sitio?**
+No. Ni archivos, ni nombres, ni metadatos, ni historial. Incluso en la versión publicada en GitHub Pages, la música se guarda solo en el almacenamiento de tu navegador. Ver [PRIVACY.md](../PRIVACY.md).
+
+**¿Necesita permiso de micrófono para las visualizaciones?**
+No. Las visualizaciones analizan la señal que reproduce la propia app, nunca el micrófono.
+
+**¿Hay telemetría o analítica?**
+No.
+
+## Biblioteca
+
+**¿Borra mis archivos si retiro una canción?**
+No. *Retirar* solo la quita del índice de Maxound.
+
+**¿Modifica las etiquetas de mis MP3?**
+No. Editar metadatos cambia solo el índice de Maxound.
+
+**Cambié de navegador o de puerto y mi biblioteca está vacía.**
+La biblioteca web pertenece a un origen concreto (protocolo, host y puerto). Vuelve al origen anterior o exporta el índice desde allí. El audio debe volver a importarse.
+
+**¿Puedo pasar mi biblioteca de la web al escritorio?**
+No automáticamente en 0.1.0: usan huellas distintas. Importa los archivos en el escritorio y reconstruye las listas.
+
+**¿Qué formatos admite?**
+En web, los que decodifique tu navegador (MP3, AAC/M4A, WAV, FLAC y Ogg en la mayoría). En escritorio: MP1/MP2/MP3, FLAC, WAV, AIFF, AAC, ALAC y Vorbis integrados; con FFmpeg, también Opus, WMA, WavPack, APE, AC3 y más. Sin DRM.
+
+## Reproducción
+
+**¿El crossfade es real?**
+Sí: durante la transición suenan las dos pistas a la vez, con ganancias complementarias.
+
+**¿Detecta el BPM automáticamente?**
+No. Introduces el BPM original de cada pista y Maxound calcula la velocidad para un BPM objetivo.
+
+**¿El contador de ejercicio cuenta las pausas?**
+No. Cuenta solo el tiempo con música sonando, y el solapamiento de un crossfade una sola vez.
+
+**¿Sigue sonando con la pantalla bloqueada?**
+En escritorio, sí. En web y móvil depende del sistema y del navegador; en Android e iOS el modo Normal usa el reproductor nativo, pensado para segundo plano. La cola nativa autónoma está en la [hoja de ruta](../ROADMAP.md).
+
+## Plataformas
+
+**¿Hay instaladores?**
+En 0.1.0, la edición web está publicada y lista. Escritorio y móvil se compilan desde el código fuente; el *workflow* `desktop-build.yml` genera paquetes de escritorio sin firmar en GitHub Actions.
+
+**¿Funciona en Chromebook?**
+Sí: como PWA desde Chrome (recomendado) o compilando la edición de escritorio en Linux (Crostini).
+
+**¿Por qué no hay app en Google Play ni App Store?**
+Falta validar las ediciones móviles en dispositivos reales. Ver [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).

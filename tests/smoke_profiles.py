@@ -1,0 +1,61 @@
+"""Chromium integration test for rate control, BPM, custom modes and history.
+Run the local server and pass two ~10-second MP3s as arguments."""
+import os,sys
+from playwright.sync_api import sync_playwright
+url=os.environ.get("MAXOUND_URL","http://127.0.0.1:4173")
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+    page=browser.new_page(viewport={"width":1280,"height":850})
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url);page.get_by_text("No hay canciones",exact=True).wait_for(timeout=10000)
+    # Exercise profile applies rate, transition, repeat and visible timer.
+    page.locator("#modeOpen").click()
+    page.get_by_role("button",name="Ejercicio veloz",exact=True).click()
+    page.wait_for_function("document.querySelector('#speedOpen').textContent==='1.25×'")
+    assert "Ejercicio veloz" in page.locator("#modeOpen").inner_text()
+    page.locator("#fileInput").set_input_files(sys.argv[1:])
+    page.locator(".trackrow").first.wait_for(timeout=20000)
+    page.locator(".trackrow .track-title").first.click()
+    page.wait_for_function("document.querySelector('#audio').playbackRate===1.25 && !document.querySelector('#audio').paused")
+    page.wait_for_timeout(1800)
+    before=page.locator("#sessionElapsed").inner_text()
+    # Apply a BPM target while playing, verify rate and pitch mode.
+    page.locator("#speedOpen").click()
+    page.get_by_label("BPM original",exact=True).fill("120")
+    page.get_by_label("BPM objetivo",exact=True).fill("180")
+    page.get_by_role("button",name="Calcular velocidad",exact=True).click()
+    page.get_by_role("button",name="Aplicar",exact=True).click()
+    page.wait_for_function("document.querySelector('#audio').playbackRate===1.5")
+    assert "180 BPM" in page.locator("#bpmIndicator").inner_text()
+    page.wait_for_timeout(1700);page.locator("#play").click()
+    page.wait_for_function("document.querySelector('#play').getAttribute('aria-label')==='Reproducir'")
+    assert page.locator("#sessionElapsed").inner_text()>=before
+    page.locator('#nav [data-view="history"]').click()
+    page.locator(".history-table tbody tr").first.wait_for(timeout=10000)
+    h=page.locator(".history-table tbody").inner_text()
+    print("History:",h)
+    assert "00:00:03" in h or "00:00:04" in h or "00:00:02" in h
+    page.locator("#modeOpen").click()
+    page.get_by_role("button",name="Guardar ajustes actuales como modo",exact=True).click()
+    page.get_by_placeholder("Nombre",exact=True).fill("Mi entrenamiento")
+    page.get_by_role("button",name="Guardar",exact=True).click()
+    page.wait_for_function("document.querySelector('#modeOpen').textContent.includes('Mi entrenamiento')")
+    page.reload()
+    page.wait_for_function("document.querySelector('#speedOpen').textContent==='1.5×'")
+    assert "Mi entrenamiento" in page.locator("#modeOpen").inner_text()
+    page.locator("#modeOpen").click()
+    page.get_by_role("button",name="Simple",exact=True).click()
+    page.wait_for_function("document.documentElement.classList.contains('hide-session')")
+    assert page.locator("#speedOpen").inner_text()=="1×"
+    page.locator("#modeOpen").click()
+    page.get_by_role("button",name="Mi entrenamiento",exact=True).click()
+    page.wait_for_function("document.querySelector('#speedOpen').textContent==='1.5×' && !document.documentElement.classList.contains('hide-session')")
+    page.locator('#nav [data-view="settings"]').click()
+    page.get_by_role("heading",name="Modos de escucha",exact=True).wait_for()
+    page.set_viewport_size({"width":390,"height":844})
+    page.locator("#speedOpen").click();page.get_by_role("heading",name="Velocidad y BPM",exact=True).wait_for()
+    page.screenshot(path="/tmp/maxound-v04-speed-mobile.png")
+    page.locator('#dialog button[value="cancel"]').click()
+    assert not errors,errors
+    print("Speed, BPM, profiles, persistence, timer and history: OK")
+    browser.close()

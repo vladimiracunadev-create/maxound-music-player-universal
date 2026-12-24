@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The WebView only invokes Maxound's own rust_* commands (always allowed for app commands). No core or plugin JS APIs are granted: file selection happens in Rust through the dialog plugin's Rust API.",
+  "windows": ["main"],
+  "permissions": []
+}

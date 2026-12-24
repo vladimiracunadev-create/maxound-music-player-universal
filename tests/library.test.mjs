@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {sortTracks,groups,filterTracks,albumShuffle,formatTime,nextIndex,reconcileQueue,shuffle} from '../www/library.js';
+import {parseID3,fingerprint} from '../www/metadata.js';
+const tracks=[{id:'1',title:'Árbol',album:'Luz',artist:'Band',disc:2,track:1},{id:'2',title:'B',album:'Luz',artist:'Band',disc:1,track:2},{id:'3',title:'C',album:'Luz',artist:'Otra',disc:1,track:1},{id:'4',title:'D',album:'Luz',artist:'Band',disc:1,track:1}];
+test('separación de álbumes homónimos',()=>assert.equal(groups(tracks,'albums').length,2));
+test('clasificación disco/pista',()=>assert.deepEqual(sortTracks(tracks.filter(t=>t.artist==='Band'),'album').map(t=>t.id),['4','2','1']));
+test('búsqueda normalizada sin tildes',()=>assert.equal(filterTracks(tracks,'arbol')[0].id,'1'));
+test('mezcla por álbumes no rompe orden de pistas',()=>{let q=albumShuffle(tracks,()=>.2);assert.deepEqual(q.filter(id=>id!=='3'),['4','2','1']);assert.equal(new Set(q).size,4)});
+test('mezcla no muta arreglo',()=>{let a=[1,2,3];let b=shuffle(a,()=>0);assert.deepEqual(a,[1,2,3]);assert.equal(b.length,3)});
+test('repetición y fin de cola',()=>{assert.equal(nextIndex(['1','2'],1,1,'off'),-1);assert.equal(nextIndex(['1','2'],1,1,'all'),0);assert.equal(nextIndex(['1','2'],1,1,'one'),1);assert.equal(nextIndex(['1','2'],0,-1,'all'),1)});
+test('limpieza tras eliminar archivos',()=>assert.deepEqual(reconcileQueue(['1','2','2','3'],['2','3']),['2','2','3']));
+test('tiempo',()=>{assert.equal(formatTime(65.4),'1:05');assert.equal(formatTime(Infinity),'0:00')});
+test('ID3v2.3 texto UTF-8 y número de pista',()=>{let frame=(id,txt)=>{let body=Buffer.concat([Buffer.from([3]),Buffer.from(txt)]);let h=Buffer.alloc(10);h.write(id);h.writeUInt32BE(body.length,4);return Buffer.concat([h,body])};let frames=Buffer.concat([frame('TIT2','Canción ñ'),frame('TRCK','3/12')]);let h=Buffer.from([73,68,51,3,0,0,0,0,0,frames.length]);let r=parseID3(Buffer.concat([h,frames]));assert.equal(r.tags.title,'Canción ñ');assert.equal(r.tags.track,3)});
+test('ID3 truncado no derriba parser',()=>assert.deepEqual(parseID3(new Uint8Array([73,68,51,3,0,0,0,0,0,100])).tags,{}));
+test('huella de duplicados idénticos',async()=>{const one=new Blob(['same']);const two=new Blob(['same']);assert.equal(await fingerprint(one),await fingerprint(two));assert.notEqual(await fingerprint(one),await fingerprint(new Blob(['data'])))});

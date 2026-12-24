@@ -1,0 +1,37 @@
+name: ✨ Propuesta de función
+description: Sugiere una mejora o una función nueva.
+title: "[Propuesta] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Revisa la [hoja de ruta](https://github.com/vladimiracunadev-create/maxound-music-player-universal/blob/main/ROADMAP.md) por si ya está prevista.
+        Maxound es local y privado: no se aceptan funciones que requieran servidores, cuentas o telemetría.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema resuelve
+      placeholder: "Cuando entreno con listas largas, me gustaría…"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+    validations:
+      required: true
+  - type: dropdown
+    id: editions
+    attributes:
+      label: Ediciones afectadas
+      multiple: true
+      options:
+        - Web / PWA
+        - Escritorio
+        - Android
+        - iOS
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas

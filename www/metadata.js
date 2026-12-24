@@ -1,0 +1,22 @@
+const decoder=new TextDecoder();
+const latin=new TextDecoder('iso-8859-1');
+const synchsafe=(a,i)=>((a[i]&127)<<21)|((a[i+1]&127)<<14)|((a[i+2]&127)<<7)|(a[i+3]&127);
+const u32=(a,i)=>new DataView(a.buffer,a.byteOffset+i,4).getUint32(0);
+function clean(s){return s.replace(/^\uFEFF/,'').split('\0').map(x=>x.trim()).filter(Boolean).join(' / ')}
+function decodeText(bytes,encoding=bytes[0],start=1){let a=bytes.subarray(start);try{if(encoding===0)return clean(latin.decode(a));if(encoding===3)return clean(decoder.decode(a));if(encoding===2)return clean(new TextDecoder('utf-16be').decode(a));if(encoding===1){const be=a[0]===0xfe&&a[1]===0xff;return clean(new TextDecoder(be?'utf-16be':'utf-16le').decode(a))}}catch{}return ''}
+function skipTerminated(a,i,encoding){const step=encoding===1||encoding===2?2:1;for(;i+step<=a.length;i+=step){if(a[i]===0&&(step===1||a[i+1]===0))return i+step}return a.length}
+export function parseID3(data){const a=data instanceof Uint8Array?data:new Uint8Array(data);const tags={};let image=null;if(a.length<10||decoder.decode(a.subarray(0,3))!=='ID3')return {tags,image};const v=a[3];if(![3,4].includes(v))return {tags,image};const end=Math.min(a.length,10+synchsafe(a,6));let i=10;
+  if(a[5]&0x40){if(i+4>end)return {tags,image};i+=v===4?synchsafe(a,i):4+u32(a,i)}
+  while(i+10<=end){const id=decoder.decode(a.subarray(i,i+4));if(!/^[A-Z0-9]{4}$/.test(id))break;const size=v===4?synchsafe(a,i+4):u32(a,i+4),flags=a[i+9];i+=10;if(size<1||i+size>end)break;let b=a.subarray(i,i+size);i+=size;if((v===3&&(flags&0xe0))||(v===4&&(flags&0x4d)))continue;
+    if((a[5]&0x80)||(v===4&&(flags&2))){let cleanBytes=[];for(let j=0;j<b.length;j++){cleanBytes.push(b[j]);if(b[j]===255&&b[j+1]===0)j++}b=Uint8Array.from(cleanBytes)}
+    const key={TIT2:'title',TPE1:'artist',TPE2:'albumArtist',TALB:'album',TRCK:'track',TPOS:'disc',TCON:'genre',TDRC:'year',TYER:'year'}[id];if(key){let text=decodeText(b);tags[key]=['track','disc'].includes(key)?Number.parseInt(text,10)||0:text}
+    if(id==='APIC'&&b.length>5){let p=1;while(p<b.length&&b[p]!==0)p++;let mime=latin.decode(b.subarray(1,p));p++;const type=b[p++];p=skipTerminated(b,p,b[0]);if((!image||type===3)&&['image/jpeg','image/png','image/webp'].includes(mime)&&p<b.length&&b.length-p<5*1024*1024)image=new Blob([b.subarray(p)],{type:mime})}
+  }return {tags,image}
+}
+export async function fileMetadata(file){let head=new Uint8Array(await file.slice(0,10).arrayBuffer());let len=head.length>=10&&decoder.decode(head.slice(0,3))==='ID3'?Math.min(file.size,16*1024*1024,10+synchsafe(head,6)):10;let {tags,image}=parseID3(await file.slice(0,len).arrayBuffer());if(file.size>=128){const v1=new Uint8Array(await file.slice(-128).arrayBuffer());if(latin.decode(v1.subarray(0,3))==='TAG'){tags.title||=clean(latin.decode(v1.subarray(3,33)));tags.artist||=clean(latin.decode(v1.subarray(33,63)));tags.album||=clean(latin.decode(v1.subarray(63,93)));if(v1[125]===0)tags.track||=v1[126]}}return {tags:{...tags,title:tags.title||file.name.replace(/\.[^.]+$/,''),folder:file.webkitRelativePath?.split('/').slice(0,-1).join('/')||'Importados'},image}}
+export async function fingerprint(file){const head=await file.slice(0,65536).arrayBuffer(),tail=await file.slice(Math.max(0,file.size-65536)).arrayBuffer();const size=new TextEncoder().encode(String(file.size));const bytes=new Uint8Array(size.length+head.byteLength+tail.byteLength);bytes.set(size);bytes.set(new Uint8Array(head),size.length);bytes.set(new Uint8Array(tail),size.length+head.byteLength);let digest=await crypto.subtle.digest('SHA-256',bytes);return 'web:'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')}
+export async function probeAudioFile(file,{signal}={}){
+ const el=new Audio(),url=URL.createObjectURL(file);
+ try{return await new Promise((resolve,reject)=>{const clean=()=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);el.onloadedmetadata=null;el.onerror=null};const done=(supported,duration=0)=>{clean();resolve({supported,duration})};const abort=()=>{clean();reject(new DOMException('Importación cancelada','AbortError'))};const timer=setTimeout(()=>done(null),10000);if(signal?.aborted){abort();return}signal?.addEventListener('abort',abort,{once:true});el.preload='metadata';el.onloadedmetadata=()=>done(true,Number.isFinite(el.duration)?el.duration:0);el.onerror=()=>done(false);el.src=url})}finally{el.removeAttribute('src');el.load();URL.revokeObjectURL(url)}
+}
+export async function audioDuration(file){return (await probeAudioFile(file)).duration}
