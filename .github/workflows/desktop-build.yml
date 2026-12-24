@@ -26,7 +26,7 @@ jobs:
     env:
       TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG || github.ref }}
       - uses: dtolnay/rust-toolchain@stable
@@ -55,7 +55,7 @@ jobs:
           mkdir -p dist
           find src-tauri/target -path '*/release/bundle/*' -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.dmg' -o -name '*.msi' -o -name '*-setup.exe' \) ! -name 'linuxdeploy*' -exec cp {} dist/ \;
           cd dist && for f in *; do n=$(echo "$f" | sed 's/Maxound Music Player/Maxound/; s/ /_/g'); [ "$f" = "$n" ] || mv "$f" "$n"; done; ls -la
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: maxound-${{ runner.os }}
           path: dist/
