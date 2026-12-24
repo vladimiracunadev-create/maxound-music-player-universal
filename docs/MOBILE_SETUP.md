@@ -1,6 +1,6 @@
 # Ediciones móviles (Android e iOS con Capacitor 7)
 
-> Documento técnico de Maxound 0.1.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
+> Documento técnico de Maxound 0.2.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
 
 El núcleo web es independiente. Los archivos de `native/` son el código de los plugins propios de Maxound; **no se distribuyen binarios** (APK, AAB o IPA). Capacitor 7 es la familia de versiones de referencia: valida la compatibilidad del SDK y del *toolchain* al instalar.
 
@@ -14,7 +14,7 @@ pnpm android:init       # crea android/, copia el plugin y registra permisos y s
 pnpm exec cap open android
 ```
 
-`scripts/install-native.mjs android` copia las clases Java a `cl.maxound.player`, registra `MaxoundNativePlugin` en `MainActivity` y añade al manifiesto los permisos (`READ_MEDIA_AUDIO`, `FOREGROUND_SERVICE_*`, `WAKE_LOCK`…) y los servicios `PlaybackService` (`mediaPlayback`) y `ScanService` (`dataSync`). El script es idempotente: revisa los cambios de `MainActivity.java` y `AndroidManifest.xml` antes de compilar. Si el proyecto ya existe, no repitas `cap add`:
+`scripts/install-native.mjs android` copia las clases Java a `cl.maxound.player`, registra `MaxoundNativePlugin` en `MainActivity` y añade al manifiesto los permisos (`READ_MEDIA_AUDIO`, `FOREGROUND_SERVICE_*`, `WAKE_LOCK`…) y los servicios `PlaybackService` (`mediaPlayback`) y `ScanService` (`dataSync`). También copia `native/android/res/` sobre `android/app/src/main/res/`: icono adaptativo (fondo, primer plano y monocromo para los iconos temáticos de Android 13+), icono redondo y clásico en cinco densidades, y la pantalla de inicio `drawable/splash.xml`. Para que no choquen con ella, elimina los `splash.png` de la plantilla de Capacitor. El script es idempotente: revisa los cambios de `MainActivity.java` y `AndroidManifest.xml` antes de compilar. Si el proyecto ya existe, no repitas `cap add`:
 
 ```bash
 node scripts/install-native.mjs android && pnpm mobile:sync
@@ -28,10 +28,13 @@ Compila un APK de depuración desde Android Studio o con `cd android && ./gradle
 - Índice persistente y detección de cambios con `ContentObserver`.
 - Reproducción con MediaPlayer, MediaSession y notificación con controles.
 - Pantalla activa con `FLAG_KEEP_SCREEN_ON`.
+- **Márgenes del sistema:** la WebView se separa de la barra de estado, la barra de navegación, la muesca y el teclado (`WindowInsets`). Esto es imprescindible en Android 15, que dibuja las apps de borde a borde.
+- **Botón Atrás:** se envía a la interfaz web como evento `backButton`. La interfaz cierra la ventana o la cola, vuelve a la sección anterior y, en la pantalla principal, llama a `minimize()`, que deja la app en segundo plano con la música sonando. Si la interfaz no está escuchando, Atrás conserva el comportamiento estándar.
+- Icono y pantalla de inicio con la marca Maxound (fuentes SVG en `assets/brand/`).
 
 ### Lista de pruebas en dispositivo
 
-Conceder acceso a música, *Escanear*, importar un archivo, comparar metadatos y duración; llamada entrante e interrupciones; pantalla bloqueada; notificación; auriculares; cambios en MediaStore y borrado externo. El permiso de notificaciones varía según versión y fabricante. Valida los límites de servicios `dataSync` del SDK objetivo.
+Conceder acceso a música, *Escanear*, comprobar el icono y la pantalla de inicio, comprobar el botón Atrás con una ventana abierta y en la pantalla principal, girar el teléfono, usar letra grande del sistema, importar un archivo, comparar metadatos y duración; llamada entrante e interrupciones; pantalla bloqueada; notificación; auriculares; cambios en MediaStore y borrado externo. El permiso de notificaciones varía según versión y fabricante. Valida los límites de servicios `dataSync` del SDK objetivo.
 
 ## 2. iOS
 

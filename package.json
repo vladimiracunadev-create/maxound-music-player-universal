@@ -1,6 +1,6 @@
 {
   "name": "maxound-music-player-universal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reproductor de música local, privado y multiplataforma: PWA, escritorio Rust/Tauri y fuentes Android/iOS.",
   "private": true,
   "type": "module",

@@ -1,6 +1,6 @@
 # Instalación
 
-> Maxound 0.1.0. Elige la edición que necesitas; todas comparten la misma interfaz.
+> Maxound 0.2.0. Elige la edición que necesitas; todas comparten la misma interfaz.
 
 | Si quieres… | Usa | Tiempo |
 |---|---|---|

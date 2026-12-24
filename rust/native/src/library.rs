@@ -90,7 +90,8 @@ fn hash_file(path: &Path) -> AudioResult<String> {
         }
         h.update(&buf[..n])
     }
-    Ok(format!("rust:{:x}", h.finalize()))
+    let digest: String = h.finalize().iter().map(|b| format!("{b:02x}")).collect();
+    Ok(format!("rust:{digest}"))
 }
 pub fn walk_selected(path: &Path, out: &mut Vec<PathBuf>, depth: u32) {
     if depth > 32 || out.len() >= 100000 {

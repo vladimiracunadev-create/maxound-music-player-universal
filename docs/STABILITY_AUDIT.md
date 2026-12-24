@@ -1,4 +1,4 @@
-# Auditoría de estabilidad · 0.1.0
+# Auditoría de estabilidad · 0.1.0 y 0.2.0
 
 > Revisión de robustez realizada antes de publicar Maxound 0.1.0 (diciembre de 2026). Objetivo: que ningún flujo termine en un callejón sin salida o en una espera sin recuperación, sin perder funciones ni datos. Distingue lo corregido y probado de lo revisado solo estáticamente.
 
@@ -63,6 +63,19 @@ Pendientes conocidos del motor: la apertura de la siguiente pista ocurre en el h
 | Workflows | `permissions: contents: read`, grupos de concurrencia, tiempos límite, caché de Cargo y compilación de escritorio con `--locked` |
 
 La aplicación Tauri requiere Rust 1.92+ por sus dependencias actuales; su compilación se verifica en GitHub Actions (ver [VALIDATION.md](VALIDATION.md)). El código Android e iOS se revisó estáticamente; falta compilarlo y probarlo en dispositivos.
+
+## 4 bis. Revisión de 0.2.0 — interfaz móvil y recorrido de todas las pantallas
+
+| Problema | Causa | Corrección |
+|---|---|---|
+| En el celular el tiempo quedaba fuera de la pantalla y había elementos superpuestos | Barra del reproductor de altura fija (214 px) que no crecía con la letra grande del sistema | Altura medida con `ResizeObserver` en `--bar`; el contenido reserva exactamente ese espacio |
+| La parte superior quedaba bajo la barra de estado | Android 15 dibuja las apps de borde a borde | Márgenes de `WindowInsets` en la WebView y `env(safe-area-inset-*)` en CSS |
+| Al abrir ventanas el usuario «quedaba atrapado» | El botón Atrás cerraba la app en lugar de la ventana | Evento `backButton` nativo, guardia de historial en el navegador y cierre al tocar fuera |
+| El gesto Atrás a veces devolvía a Canciones | Carrera entre el `history.back()` propio y un nuevo `pushState` | Contador de `popstate` esperados; el navegador solo cierra capas, nunca cambia de sección |
+| Se perdían canciones al añadirlas rápido a una lista | Los toques se descartaban mientras se guardaba el anterior | Cola de promesas en orden, con respuesta visual inmediata |
+| «1 canciones», «1 carpetas» | Sufijo plural fijo | `countLabel()` con singular y plural por idioma |
+| Favoritos vacío ofrecía «Importar música» | Estado vacío genérico | Mensaje propio con «Ver canciones» |
+| Botones de ventana sin aspecto de botón | Botones secundarios sin borde | Borde y fondo en ventanas y estados vacíos |
 
 ## 5. Riesgos residuales
 

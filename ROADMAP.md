@@ -1,29 +1,36 @@
 # Hoja de ruta
 
-> Estado al publicar **0.1.0** (24-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+> Estado al publicar **0.2.0** (24-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
 
-## 0.1.x — estabilización
+## Hecho en 0.2.0
 
-- [ ] Validar la ventana Tauri en Windows 11, macOS y Linux (arranque, selector, IPC, carátulas, restauración, salida real).
-- [ ] Ejecutar los *smoke tests* de navegador (`tests/smoke_*.py`) en integración continua con Chromium.
-- [ ] Publicar paquetes de escritorio sin firmar en *GitHub Releases* desde `desktop-build.yml`.
+- [x] Instaladores de escritorio sin firmar y APK de prueba de Android adjuntos automáticamente a cada release.
+- [x] Compilación real de Android en integración continua (corrigió un `import` faltante).
+- [x] Interfaz móvil adaptable, botón Atrás, márgenes del sistema e icono comercial.
+- [x] Capturas y auditoría automática de todas las pantallas.
+
+## 0.2.x — estabilización
+
+- [ ] Validar la ventana Tauri en Windows 11, macOS y Linux (arranque, selector, IPC, carátulas, restauración y salida).
+- [ ] Validar el APK en varios teléfonos: pantalla bloqueada, interrupciones, auriculares y batería.
+- [ ] Ejecutar la auditoría de pantallas (`scripts/screenshots.mjs`) y los *smoke tests* en integración continua.
 - [ ] Corregir lo que aparezca en las primeras pruebas de usuarios.
 
-## 0.2.0 — móvil real
+## 0.3.0 — móvil autónomo y motor
 
-- [ ] Compilar Android e iOS y corregir incompatibilidades reales del plugin y del build.
-- [ ] **Cola nativa autónoma**: persistencia, repetición/aleatorio, controles y transición sin depender de la WebView.
-- [ ] Pruebas con pantalla bloqueada, interrupciones, auriculares, batería y miles de pistas.
+- [ ] **Migración a Symphonia 0.6** (nueva API de decodificación) con las pruebas de formatos actuales como red de seguridad.
+- [ ] **Cola nativa autónoma**: persistencia, repetición, aleatorio, controles y transición sin depender de la WebView.
+- [ ] Compilar iOS y corregir incompatibilidades reales del plugin y del build.
 - [ ] Limpieza controlada de copias en el sandbox de iOS al retirar canciones.
 
-## 0.3.0 — calidad de audio
+## 0.4.0 — calidad de audio
 
 - [ ] Remuestreador de mayor calidad (sinc / polifásico) en el motor Rust.
 - [ ] Normalización de sonoridad (ReplayGain / EBU R128) opcional.
 - [ ] Crossfade nativo de dos decks en Android e iOS.
 - [ ] Carátulas embebidas también a través del *fallback* FFmpeg.
 
-## 0.4.0 — biblioteca
+## 0.5.0 — biblioteca
 
 - [ ] Metadatos completos para FLAC/Vorbis/MP4 en la edición web; ID3v2.2.
 - [ ] Hash completo opcional en web e importación/exportación cruzada entre ediciones.

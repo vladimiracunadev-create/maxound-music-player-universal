@@ -6,6 +6,36 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.2.0] — 2026-12-24
+
+Versión centrada en el uso real en el celular, la identidad visual y la calidad de cada pantalla.
+
+### Añadido
+- **Icono comercial** de Maxound: una «M» formada por barras de ecualizador. Disponible para la web/PWA (incluida la variante *maskable*), Apple, Windows (`.ico`), macOS (`.icns`) y Linux. En Android hay icono adaptativo, redondo y monocromo (iconos temáticos de Android 13+), además de una pantalla de inicio con la marca. Las fuentes están en `assets/brand/`.
+- **Botón Atrás de Android**: cierra primero la ventana o la cola abierta, luego vuelve a la sección anterior y, en la pantalla principal, deja la app en segundo plano sin detener la música. En el navegador y la PWA, el gesto Atrás cierra la ventana abierta en vez de salir.
+- Las ventanas se cierran también **tocando fuera** de ellas.
+- **Capturas de todas las pantallas y ventanas** (31 en celular, incluida la vista horizontal; 30 en escritorio y una en tableta) en el [manual de usuario](docs/USER_GUIDE.md), generadas con `scripts/screenshots.mjs`. El script audita además cada pantalla: desbordes, controles fuera de pantalla, textos cortados y ventanas que no caben.
+- Favoritos vacío explica cómo marcar canciones en lugar de ofrecer «Importar música».
+- La ventana «Añadir canciones» muestra el artista de cada pista y un contador de añadidas.
+
+### Cambiado
+- **Diseño móvil rehecho**: la barra del reproductor mide lo que su contenido necesita, en lugar de una altura fija. Con letra grande del sistema ya no se cortan el tiempo ni la barra de posición y no quedan elementos superpuestos. Controles de al menos 44 px, cuatro filas claras y navegación superior con más margen.
+- La app respeta la barra de estado, la muesca y la barra de gestos (Android 15 dibuja las apps de borde a borde) y el teclado ya no tapa los campos.
+- En el celular, las ventanas aparecen como paneles inferiores con el botón cerrar siempre visible.
+- Los botones secundarios de las ventanas tienen borde y fondo propios, para distinguirlos del texto.
+- Teléfono en horizontal: el contador y los accesos rápidos comparten fila y la biblioteca gana espacio.
+- La sección activa de la barra de navegación del celular se desplaza sola para quedar a la vista.
+- Dependencias: cpal 0.18, rtrb 0.4, sha2 0.11 y base64 0.23; acciones de GitHub checkout 7, setup-node 7, setup-java 6 y upload-artifact 7.
+
+### Corregido
+- Plurales: «1 canción», «1 carpeta», «1 álbum», «1 artista» y «1 lista» (antes «1 canciones»).
+- «Añadir canciones» descartaba los toques rápidos mientras guardaba el anterior; ahora se encolan y todos se guardan en orden.
+- La cola en el celular ocupa todo el ancho, por debajo de la barra de estado.
+- Los corazones de favorito informan su estado a los lectores de pantalla (`aria-pressed`).
+
+### Pendiente
+- Migración a Symphonia 0.6 (nueva API de decodificación), planificada en la [hoja de ruta](ROADMAP.md). Dependabot no propondrá esa actualización hasta entonces.
+
 ## [0.1.0] — 2026-12-24
 
 Primera versión pública.
@@ -63,5 +93,6 @@ Primera versión pública.
 - En móvil, la cola vive en JavaScript: el avance con la WebView suspendida no está garantizado.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
-[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.1.0...HEAD
+[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/tag/v0.1.0

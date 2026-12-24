@@ -6,7 +6,7 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.1.0-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.2.0-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
@@ -15,7 +15,9 @@
 
 [**▶ Abrir la aplicación web**](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) · [Instalación](docs/INSTALLATION.md) · [Manual](docs/USER_GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Estado por plataforma](docs/PLATFORM_SUPPORT.md) · [Documentación](docs/INDEX.md)
 
-<img src="docs/img/screenshots/visualizacion-neon.jpg" alt="Vista de visualización de Maxound con el tema Neón, contador de ejercicio grande y rejilla que reacciona al audio" width="900">
+<img src="assets/brand/maxound-icon.svg" alt="Icono de Maxound" width="96">
+
+<img src="docs/img/screenshots/escritorio-visualizacion-club.jpg" alt="Maxound en escritorio: visualización con el tema Discoteca, contador de ejercicio grande y cola" width="640"> <img src="docs/img/screenshots/movil-canciones.jpg" alt="Maxound en el celular: biblioteca y reproductor" width="176">
 
 </div>
 
@@ -52,15 +54,28 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 
 **Formatos** — Todo lo que decodifique el navegador en la web; en escritorio MP1/MP2/MP3, FLAC, WAV, AIFF, AAC, ALAC y Vorbis integrados, y Opus, WMA, WavPack, APE, AC3 y más con FFmpeg local opcional.
 
-<details>
-<summary><strong>Más capturas</strong></summary>
-<br>
+## Capturas
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/screenshots/movil-canciones.jpg" alt="Biblioteca en el celular" width="180"><br><sub>Biblioteca</sub></td>
+<td align="center"><img src="docs/img/screenshots/movil-cola.jpg" alt="Cola" width="180"><br><sub>Cola</sub></td>
+<td align="center"><img src="docs/img/screenshots/movil-ventana-velocidad.jpg" alt="Velocidad y BPM" width="180"><br><sub>Velocidad y BPM</sub></td>
+<td align="center"><img src="docs/img/screenshots/movil-visualizacion.jpg" alt="Visualización" width="180"><br><sub>Visualización</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/screenshots/movil-lista-detalle.jpg" alt="Lista de reproducción" width="180"><br><sub>Listas</sub></td>
+<td align="center"><img src="docs/img/screenshots/movil-ventana-ecualizador.jpg" alt="Ecualizador" width="180"><br><sub>Ecualizador</sub></td>
+<td align="center"><img src="docs/img/screenshots/movil-historial.jpg" alt="Historial" width="180"><br><sub>Historial</sub></td>
+<td align="center"><img src="docs/img/screenshots/movil-tema-claro.jpg" alt="Apariencia clara" width="180"><br><sub>Apariencia clara</sub></td>
+</tr>
+</table>
+
 <p align="center">
-<img src="docs/img/screenshots/biblioteca.jpg" alt="Biblioteca de Maxound con seis canciones, cola y contador de ejercicio en marcha" width="900"><br><br>
-<img src="docs/img/screenshots/configuracion.jpg" alt="Pantalla de configuración con modos de escucha, idioma y tema" width="900">
+<img src="docs/img/screenshots/escritorio-albumes.jpg" alt="Álbumes en escritorio" width="49%"> <img src="docs/img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón en escritorio" width="49%">
 </p>
-<sub>Capturas de la edición web 0.1.0 en Chromium a 1280×800, con tonos sintéticos de prueba.</sub>
-</details>
+
+<sub>Edición web 0.2.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
 
 ## Empezar en un minuto
 
@@ -102,7 +117,7 @@ Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST
 
 <p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
 
-0.1.0 es la **primera versión pública**. La edición web está lista para usar; el motor Rust está cubierto por pruebas; la ventana de escritorio y las aplicaciones móviles se distribuyen como código fuente y necesitan validación en hardware real. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+En 0.2.0 la edición web está lista para usar y optimizada para el celular; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
 
 ## Calidad
 
@@ -112,7 +127,7 @@ pnpm test        # pruebas Node: biblioteca, mezcla, sesión, historial, perfile
 pnpm rust:test   # pruebas Cargo del motor: DSP, tempo, silencio, FFT, catálogo SQLite, historial, formatos
 ```
 
-Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` publica la PWA con [pages.yml](.github/workflows/pages.yml). Resultados de 0.1.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` publica la PWA con [pages.yml](.github/workflows/pages.yml). Resultados de 0.2.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
 
 ## Privacidad
 

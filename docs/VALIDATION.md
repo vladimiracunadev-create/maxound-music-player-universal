@@ -1,6 +1,19 @@
-# Validación · 0.1.0
+# Validación · 0.2.0
 
-> Resultados reales obtenidos el 24 de diciembre de 2026 para la versión 0.1.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos el 24 de diciembre de 2026 para las versiones 0.1.0 y 0.2.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+
+## 0. Novedades verificadas en 0.2.0
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Recorrido de **todas las pantallas y ventanas** | `scripts/screenshots.mjs` en Chrome sin interfaz: celular 390×844, horizontal 844×390, tableta 820×1180 y escritorio 1440×900 | ✅ 62 capturas. La auditoría automática (desbordes, controles fuera de pantalla, textos cortados, ventanas que no caben, errores de consola) termina sin problemas |
+| Errores hallados al recorrerlas | Revisión visual de las 62 capturas | ✅ Corregidos: plurales («1 canciones»), toques perdidos en «Añadir canciones», Favoritos vacío que ofrecía importar, botones de ventana sin aspecto de botón |
+| Barra del reproductor adaptable | Medición en el navegador: la altura real coincide con el espacio reservado (`--bar`) | ✅ Sin superposición; el tiempo y la barra de posición quedan dentro de la pantalla |
+| Atrás del navegador y la PWA | Abrir y cerrar cola y ventanas en secuencia rápida | ✅ Cierra la ventana sin salir de la app; se corrigió una carrera que devolvía a Canciones |
+| Dependencias nuevas (cpal 0.18, rtrb 0.4, sha2 0.11, base64 0.23) | `cargo test --workspace --features maxound-native/device,maxound-native/library` | ✅ 29/29, sin advertencias |
+| Pruebas Node | `node --test` | ✅ 62/62 |
+| Icono | Renderizado a 16, 32, 64 y 512 px; ICO con 7 tamaños; ICNS con 7 entradas PNG; PNG de Tauri en RGBA | ✅ |
+| Icono adaptativo, botón Atrás y márgenes de Android | `android-build.yml` | Ver la ejecución de la release v0.2.0; el uso en teléfono queda pendiente de la prueba del usuario |
 
 ## 1. Entorno local
 
@@ -10,7 +23,7 @@ ChromeOS con Linux (Crostini), Debian 13, Node.js 20.19, Rust/Cargo 1.85.1 del s
 
 | Comprobación | Comando | Resultado |
 |---|---|---|
-| Sintaxis JS/JSON, precarga *offline*, referencias locales y versión única | `pnpm check` | ✅ OK (versión 0.1.0 en los 10 manifiestos) |
+| Sintaxis JS/JSON, precarga *offline*, referencias locales y versión única | `pnpm check` | ✅ OK (versión única en los 10 manifiestos) |
 | Pruebas Node | `pnpm test` | ✅ **62/62** |
 | Pruebas del motor Rust (`device` + `library`) | `pnpm rust:test` | ✅ **29/29** (12 núcleo · 13 nativas · 3 catálogo con WAV real · 1 formatos) |
 | Advertencias del compilador Rust | `cargo build --workspace --all-targets --features …` | ✅ 0 advertencias |

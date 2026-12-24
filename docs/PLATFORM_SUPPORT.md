@@ -1,14 +1,14 @@
 # Estado por plataforma
 
-> Maxound 0.1.0. Qué está implementado, qué está verificado y qué falta probar en hardware real.
+> Maxound 0.2.0. Qué está implementado, qué está verificado y qué falta probar en hardware real.
 
 <p align="center"><img src="img/platforms.svg" alt="Matriz de funciones por edición con su estado de verificación" width="900"></p>
 
 ## 1. Ediciones
 
-| Edición | Estado en 0.1.0 | Cómo se obtiene |
+| Edición | Estado en 0.2.0 | Cómo se obtiene |
 |---|---|---|
-| **Web / PWA** | Funcional. Pruebas automáticas superadas. | [GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) o `pnpm dev` |
+| **Web / PWA** | Funcional y adaptada al celular. Pruebas automáticas y auditoría de todas las pantallas superadas. | [GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) o `pnpm dev` |
 | **Escritorio Rust (Tauri 2)** | Motor con pruebas superadas; la app compila y se empaqueta en Windows, macOS y Linux. Uso real pendiente de validar en cada sistema. | Instaladores en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) o compilar ([RUST_DESKTOP.md](RUST_DESKTOP.md)) |
 | **Android (Capacitor 7)** | APK de depuración compilado en CI para pruebas; pendiente de validar en dispositivos. | APK de prueba en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) o compilar ([MOBILE_SETUP.md](MOBILE_SETUP.md)) |
 | **iOS (Capacitor 7)** | Código fuente del plugin completo. Sin build publicado. | Compilar con Xcode ([MOBILE_SETUP.md](MOBILE_SETUP.md)) |
@@ -29,13 +29,15 @@
 | Pantalla activa | Screen Wake Lock | Windows / macOS / Linux nativos | `FLAG_KEEP_SCREEN_ON` | `isIdleTimerDisabled` |
 | Controles del sistema | Media Session | — | MediaSession + notificación | Remote Command Center |
 | Sin conexión | Service Worker | Siempre | Siempre | Siempre |
+| Botón Atrás | Cierra la ventana abierta | Escape | Ventana → sección → segundo plano | Gesto del navegador |
+| Icono | SVG, PNG y *maskable* | ICO / ICNS / PNG | Adaptativo, redondo y monocromo | Icono táctil de Apple |
 | Formatos ampliados (FFmpeg) | No | Opcional | No | No |
 
 "Vía WebAudio": la app móvil usa el motor web dentro de la WebView para esa función; el modo Normal a 1× sigue usando el reproductor nativo.
 
 ## 3. Verificación
 
-| Área | Verificado en 0.1.0 | Pendiente |
+| Área | Verificado en 0.2.0 | Pendiente |
 |---|---|---|
 | Lógica web (biblioteca, mezcla, sesión, historial, perfiles, temas, recuperación) | Pruebas Node | Prueba auditiva en navegadores reales |
 | Motor Rust (mezcla, tempo, silencio, FFT, catálogo, historial) | Pruebas Cargo con WAV real | Altavoces reales, latencia |

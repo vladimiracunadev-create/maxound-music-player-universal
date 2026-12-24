@@ -1,7 +1,7 @@
 // Copies the native Capacitor sources and patches the generated platform projects.
 // Idempotent: every entry is checked individually, so re-running after an update
 // adds only what is missing and never duplicates permissions, services or overrides.
-import {readFile,writeFile,copyFile,readdir,mkdir,access} from 'node:fs/promises';
+import {readFile,writeFile,copyFile,readdir,mkdir,access,rm} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));
@@ -10,6 +10,14 @@ const fail=message=>{throw new Error(message)};
 async function copyAll(from,to){
  await mkdir(to,{recursive:true});
  for(const entry of await readdir(from,{withFileTypes:true}))if(entry.isFile()&&!entry.name.startsWith('.'))await copyFile(path.join(from,entry.name),path.join(to,entry.name));
+}
+// Copies a resource tree, overwriting files with the same name.
+async function copyTree(from,to){
+ await mkdir(to,{recursive:true});
+ for(const entry of await readdir(from,{withFileTypes:true})){
+  const a=path.join(from,entry.name),b=path.join(to,entry.name);
+  if(entry.isDirectory())await copyTree(a,b);else if(entry.isFile())await copyFile(a,b);
+ }
 }
 // Inserts `snippet` immediately before the LAST occurrence of `marker`.
 function insertBeforeLast(text,marker,snippet,file){
@@ -21,6 +29,11 @@ if(target==='android'){
  const base='android/app/src/main/java/cl/maxound/player';
  await access('android/app/src/main').catch(()=>fail('No existe android/. Ejecuta primero: pnpm exec cap add android'));
  await copyAll('native/android',base);
+ // Maxound launcher icons (adaptive, round, monochrome) and launch screen. The template's splash.png
+ // files are removed because drawable/splash.xml replaces them (same resource name).
+ const res='android/app/src/main/res';
+ for(const dir of await readdir(res,{withFileTypes:true}))if(dir.isDirectory()&&dir.name.startsWith('drawable'))await rm(path.join(res,dir.name,'splash.png'),{force:true});
+ await copyTree('native/android/res',res);
  const main=path.join(base,'MainActivity.java');
  let text=await readFile(main,'utf8');
  if(!text.includes('registerPlugin(MaxoundNativePlugin.class)')){

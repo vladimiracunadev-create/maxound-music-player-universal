@@ -6,7 +6,16 @@ import android.os.*;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.util.Base64;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowManager;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.*;
 import com.getcapacitor.annotation.*;
 import java.io.File;
@@ -30,7 +39,35 @@ public class MaxoundNativePlugin extends Plugin {
   // apps cannot inject fake "command"/"libraryChanged" events into the WebView.
   androidx.core.content.ContextCompat.registerReceiver(getContext(),receiver,f,androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
   handler.post(tick);
+  getActivity().runOnUiThread(this::setupWindow);
  }
+ /** Keeps the WebView clear of the status bar, navigation bar, cutouts and keyboard (Android 15 draws
+  *  apps edge to edge), and routes the back button to the web UI so it closes the open window first. */
+ private void setupWindow(){
+  Window w=getActivity().getWindow();View web=getBridge().getWebView();
+  w.getDecorView().setBackgroundColor(0xFF10141E);
+  WindowInsetsControllerCompat bars=WindowCompat.getInsetsController(w,w.getDecorView());
+  bars.setAppearanceLightStatusBars(false);bars.setAppearanceLightNavigationBars(false);
+  ViewCompat.setOnApplyWindowInsetsListener(web,(v,insets)->{
+   Insets sys=insets.getInsets(WindowInsetsCompat.Type.systemBars()|WindowInsetsCompat.Type.displayCutout());
+   Insets ime=insets.getInsets(WindowInsetsCompat.Type.ime());
+   if(v.getLayoutParams() instanceof ViewGroup.MarginLayoutParams){
+    ViewGroup.MarginLayoutParams lp=(ViewGroup.MarginLayoutParams)v.getLayoutParams();
+    int bottom=Math.max(sys.bottom,ime.bottom);
+    if(lp.leftMargin!=sys.left||lp.topMargin!=sys.top||lp.rightMargin!=sys.right||lp.bottomMargin!=bottom){lp.setMargins(sys.left,sys.top,sys.right,bottom);v.setLayoutParams(lp);}
+   }
+   return WindowInsetsCompat.CONSUMED;
+  });
+  ViewCompat.requestApplyInsets(web);
+  getActivity().getOnBackPressedDispatcher().addCallback(getActivity(),new OnBackPressedCallback(true){
+   @Override public void handleOnBackPressed(){
+    if(hasListeners("backButton")){notifyListeners("backButton",new JSObject());return;}
+    setEnabled(false);getActivity().getOnBackPressedDispatcher().onBackPressed();setEnabled(true);
+   }
+  });
+ }
+ /** Sends the app to the background without stopping playback (back button on the main screen). */
+ @PluginMethod public void minimize(PluginCall call){getActivity().runOnUiThread(()->{getActivity().moveTaskToBack(true);call.resolve();});}
  private final Runnable tick=new Runnable(){public void run(){PlaybackService s=PlaybackService.instance;if(s!=null)notifyListeners("playback",s.state());handler.postDelayed(this,500);}};
  @Override protected void handleOnDestroy(){handler.removeCallbacks(tick);try{getContext().unregisterReceiver(receiver);}catch(Exception ignored){}super.handleOnDestroy();}
  @PluginMethod public void keepScreenOn(PluginCall call){

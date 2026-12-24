@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maxound launch screen: brand background with the centred glyph (replaces Capacitor's splash.png). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="#10141E"/></item>
+    <item><bitmap android:gravity="center" android:src="@drawable/maxound_splash_logo"/></item>
+</layer-list>

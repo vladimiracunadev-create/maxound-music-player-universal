@@ -365,7 +365,7 @@ fn setup_device(
     let supported = device.default_output_config().map_err(|e| e.to_string())?;
     let format = supported.sample_format();
     let config: StreamConfig = supported.into();
-    let rate = config.sample_rate.0;
+    let rate = config.sample_rate;
     let channels = config.channels as usize;
     if channels == 0 {
         return Err("Sin canales de salida".into());
@@ -380,7 +380,7 @@ fn setup_device(
     };
     let stream = match format {
         SampleFormat::F32 => device.build_output_stream(
-            &config,
+            config.clone(),
             move |data: &mut [f32], _| {
                 callback(
                     data,
@@ -395,7 +395,7 @@ fn setup_device(
             None,
         ),
         SampleFormat::I16 => device.build_output_stream(
-            &config,
+            config.clone(),
             move |data: &mut [i16], _| {
                 callback(
                     data,
@@ -410,7 +410,7 @@ fn setup_device(
             None,
         ),
         SampleFormat::U16 => device.build_output_stream(
-            &config,
+            config.clone(),
             move |data: &mut [u16], _| {
                 callback(
                     data,

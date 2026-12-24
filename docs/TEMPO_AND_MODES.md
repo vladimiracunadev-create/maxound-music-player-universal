@@ -1,6 +1,6 @@
 # Velocidad, BPM y modos de escucha
 
-> Documento técnico de Maxound 0.1.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#5-velocidad-bpm-y-modos).
+> Documento técnico de Maxound 0.2.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#8-velocidad-bpm-y-modos).
 
 ## 1. Tres conceptos distintos
 

@@ -217,3 +217,83 @@ button.selected,button.active{background:var(--selected)}
 .playlist-add-results button{text-align:left;overflow-wrap:anywhere;border:1px solid var(--line)}
 #cancelImport,#startupRetry{margin-bottom:12px;border:1px solid var(--line)}
 .noscript{margin:0;padding:14px 18px;background:#5c2330;color:#fff;font-weight:600;text-align:center}
+
+/* 0.2 — layout that adapts to its content. The player height is measured in JS (--bar), so large
+   system fonts never push the timer or seek bar off screen, and notches / status bars are respected. */
+.player{height:auto;min-height:0;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+.top{padding-top:calc(18px + env(safe-area-inset-top))}
+.sidebar{padding-top:env(safe-area-inset-top)}
+.queue-panel{padding-top:calc(20px + env(safe-area-inset-top))}
+.seek span{min-width:38px;text-align:center}
+.seek span:last-child{text-align:right}
+.seek span:first-child{text-align:left}
+#closeQueue{font-size:22px;min-width:44px;min-height:44px}
+@media (max-width:1050px){.queue-panel{bottom:var(--bar)}}
+@media (max-width:700px){
+ /* Navigation: below the status bar, larger touch targets, no content hidden behind it. */
+ .sidebar{position:sticky;top:0;padding:calc(8px + env(safe-area-inset-top)) 8px 6px;background:var(--sidebar)}
+ nav{gap:6px;scrollbar-width:none;padding-bottom:2px;scroll-snap-type:x proximity}nav::-webkit-scrollbar{display:none}
+ nav button{min-height:40px;padding:8px 11px;scroll-snap-align:start;border:1px solid var(--line)}
+ nav button.selected{border-color:var(--accent)}
+ .top{position:static;padding:12px 12px 10px;gap:8px}
+ .search input{padding:10px 0}
+ #importBtn{white-space:nowrap;flex-shrink:0}
+ .body{padding:16px 12px calc(24px + var(--bar))}
+ #app{padding-bottom:0}
+ /* Player in four clear rows: timer · track and quick actions · transport and seek · speed/mode. */
+ .player,.hide-session .player{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;grid-auto-rows:auto;gap:6px 8px;padding:7px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ .session-bar{grid-column:1/-1;grid-row:1;min-height:34px}
+ .player .track-info{grid-column:1;grid-row:2;min-width:0;gap:8px}
+ .player .extras{grid-column:2;grid-row:2;gap:0}
+ .player .extras button{min-width:40px;min-height:40px;padding:6px}
+ .player .transport{grid-column:1/-1;grid-row:3;gap:2px}
+ .quick-playback{grid-column:1/-1;grid-row:4;flex-wrap:nowrap;overflow:hidden}
+ .hide-session .player .track-info,.hide-session .player .extras{grid-row:1}
+ .hide-session .player .transport{grid-row:2}
+ .hide-session .quick-playback{grid-row:3}
+ .buttons{justify-content:space-between;max-width:330px;margin:0 auto;width:100%}
+ .buttons button{min-width:44px;min-height:44px;font-size:19px}
+ .buttons .play{width:50px;height:50px;font-size:22px}
+ .seek{gap:8px}
+ .seek span{font-size:12px;min-width:40px}
+ .quick-playback button{min-height:34px}
+ .quick-playback #modeOpen{flex:1 1 auto;max-width:none;margin-left:4px}
+ .quick-playback #bpmIndicator{flex-shrink:0}
+ #visualOpen,#wakeOpen{min-width:36px}
+ /* Queue: full width sheet below the status bar. */
+ .queue-panel{width:100%;left:0;right:0;top:0;border-left:0;padding:calc(14px + env(safe-area-inset-top)) 14px 16px;z-index:7;bottom:var(--bar)}
+ .queue-panel .large-art{max-width:200px;margin:0 auto}
+ /* Windows: bottom sheet with the close button always reachable. */
+ #dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:18px 18px 0 0;border-bottom:0;max-height:calc(100dvh - env(safe-area-inset-top) - 16px)}
+ .dialog-shell{max-height:calc(100dvh - env(safe-area-inset-top) - 18px)}
+ .dialog-heading{padding:10px 10px 10px 16px;position:relative}
+ .dialog-heading::before{content:'';position:absolute;top:5px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line)}
+ .dialog-heading button{min-width:46px;min-height:46px;border:1px solid var(--line)}
+ #dialogContent{padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+ .dialog-body button{min-height:44px}
+ .trackrow{min-height:58px}
+ .trackrow button{min-width:34px;min-height:40px}
+}
+@media (max-width:380px){.quick-playback #bpmIndicator{display:none}.session-time{font-size:17px}}
+/* Phones in landscape: timer and quick controls share one row so the library keeps most of the height. */
+@media (max-height:520px) and (min-width:701px){
+ .player{grid-template-rows:auto auto;row-gap:4px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+ .session-bar{grid-row:1;grid-column:1;min-height:32px;padding:2px 8px;grid-template-columns:auto minmax(0,1fr) auto}
+ .session-label>span:not(.session-dot){display:none}
+ .session-time{font-size:17px;justify-self:center}
+ .quick-playback{grid-row:1;grid-column:2/4}
+ .player .track-info,.player .transport,.player .extras{grid-row:2}
+ .hide-session .quick-playback{grid-column:1/-1}
+ .player .artwork{width:40px;height:40px}
+ .brand{padding:10px 12px 14px}
+ .top{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+ .body{padding-top:14px}.section-head{margin-bottom:12px}h1{font-size:26px}
+ nav button{padding:6px 10px}
+}
+.brand-mark{background:none;border-radius:10px;padding:0;display:block;object-fit:contain}
+/* Secondary buttons look like buttons, not plain text, in windows and empty states. */
+.dialog-body button:not(.primary),.empty button:not(.primary),.dialog-body .mode-item>button{border:1px solid var(--line);background:var(--panel2)}
+.dialog-body button:not(.primary):hover{border-color:var(--accent)}
+.dialog-body>button:not(.primary){text-align:left}
+.playlist-add-results button{display:grid;gap:2px;text-align:left}.playlist-add-results button small{color:var(--muted);font-size:12px}
+.playlist-add-note{color:var(--accent)!important;min-height:1.2em;margin:0}

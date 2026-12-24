@@ -8,8 +8,8 @@ Un reproductor de música para tus propios archivos. No es un servicio de *strea
 **¿Es gratis?**
 Sí. Es software libre con [licencia MIT](../LICENSE).
 
-**¿Por qué la versión es 0.1.0 si tiene tantas funciones?**
-Porque es la primera versión pública. La interfaz y el motor web están probados, pero las ediciones de escritorio y móvil aún necesitan validación en hardware real. Seguimos [SemVer](https://semver.org/lang/es/): mientras la versión sea 0.x, pueden cambiar formatos y comportamientos entre versiones menores, siempre documentado en el [CHANGELOG](../CHANGELOG.md).
+**¿Por qué la versión empieza por 0 si tiene tantas funciones?**
+Porque son las primeras versiones públicas. La interfaz y el motor web están probados, pero las ediciones de escritorio y móvil aún necesitan validación en hardware real. Seguimos [SemVer](https://semver.org/lang/es/): mientras la versión sea 0.x, pueden cambiar formatos y comportamientos entre versiones menores, siempre documentado en el [CHANGELOG](../CHANGELOG.md).
 
 **¿En qué idiomas está?**
 Español (por defecto) e inglés, incluido el manual integrado.
@@ -37,7 +37,7 @@ No. Editar metadatos cambia solo el índice de Maxound.
 La biblioteca web pertenece a un origen concreto (protocolo, host y puerto). Vuelve al origen anterior o exporta el índice desde allí. El audio debe volver a importarse.
 
 **¿Puedo pasar mi biblioteca de la web al escritorio?**
-No automáticamente en 0.1.0: usan huellas distintas. Importa los archivos en el escritorio y reconstruye las listas.
+No automáticamente: usan huellas distintas. Importa los archivos en el escritorio y reconstruye las listas.
 
 **¿Qué formatos admite?**
 En web, los que decodifique tu navegador (MP3, AAC/M4A, WAV, FLAC y Ogg en la mayoría). En escritorio: MP1/MP2/MP3, FLAC, WAV, AIFF, AAC, ALAC y Vorbis integrados; con FFmpeg, también Opus, WMA, WavPack, APE, AC3 y más. Sin DRM.
@@ -58,8 +58,11 @@ En escritorio, sí. En web y móvil depende del sistema y del navegador; en Andr
 
 ## Plataformas
 
+**En el celular, ¿cómo salgo de una ventana?**
+Con **×**, tocando fuera de la ventana o con el botón **Atrás** del teléfono. En Android, Atrás cierra primero la ventana, luego vuelve a la sección anterior y, en la pantalla principal, deja Maxound en segundo plano sin cortar la música. Detalle en el [manual](USER_GUIDE.md#16-volver-atrás-y-cerrar-ventanas).
+
 **¿Hay instaladores?**
-En 0.1.0, la edición web está publicada y lista. Escritorio y móvil se compilan desde el código fuente; el *workflow* `desktop-build.yml` genera paquetes de escritorio sin firmar en GitHub Actions.
+Sí. Cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) trae instaladores de Windows (`.msi`/`.exe`), macOS (`.dmg` universal) y Linux (`.deb`/`.rpm`/`.AppImage`), y un APK de prueba para Android, con instrucciones por plataforma. No están firmados, así que el sistema avisará la primera vez. iPhone y iPad usan la aplicación web.
 
 **¿Funciona en Chromebook?**
 Sí: como PWA desde Chrome (recomendado) o compilando la edición de escritorio en Linux (Crostini).

@@ -5,7 +5,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#10141e",
-  "theme_color": "#151b28",
+  "theme_color": "#10141e",
   "icons": [
     {
       "src": "icon.svg",
@@ -24,6 +24,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Reproductor de música local y privado: crossfade real, velocidad con tono, contador de ejercicio y visualizaciones. Funciona sin conexión.",
+  "lang": "es",
+  "categories": [
+    "music",
+    "entertainment",
+    "health"
+  ],
+  "orientation": "any"
 }

@@ -1,6 +1,6 @@
 # Historial, preferencias e idiomas
 
-> Documento técnico de Maxound 0.1.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#6-historial-de-escucha).
+> Documento técnico de Maxound 0.2.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#12-historial-de-escucha).
 
 ## 1. Qué se guarda y dónde
 

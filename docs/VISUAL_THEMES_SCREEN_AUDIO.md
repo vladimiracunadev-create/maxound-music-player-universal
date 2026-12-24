@@ -1,6 +1,6 @@
 # Temas visuales, visualización, pantalla activa y formatos de audio
 
-> Documento técnico de Maxound 0.1.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#7-temas-visualización-y-pantalla-activa).
+> Documento técnico de Maxound 0.2.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#10-visualización-y-temas).
 
 ## 1. Tres ajustes separados
 
