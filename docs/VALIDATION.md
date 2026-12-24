@@ -14,6 +14,8 @@ ChromeOS con Linux (Crostini), Debian 13, Node.js 20.19, Rust/Cargo 1.85.1 del s
 | Pruebas Node | `pnpm test` | ✅ **62/62** |
 | Pruebas del motor Rust (`device` + `library`) | `pnpm rust:test` | ✅ **29/29** (12 núcleo · 13 nativas · 3 catálogo con WAV real · 1 formatos) |
 | Advertencias del compilador Rust | `cargo build --workspace --all-targets --features …` | ✅ 0 advertencias |
+| Paquete `.deb` de la release en ChromeOS (Debian 13) | Binario extraído del `.deb` | ✅ Requiere glibc 2.34 (el sistema tiene 2.41), sin bibliotecas faltantes; la aplicación arranca, inicializa su catálogo SQLite y se mantiene estable 12 s sin errores |
+| APK Android | `android-build.yml` | ✅ Compila (la primera compilación detectó un `import` faltante en `ScanService.java`, ya corregido); pendiente de probar en teléfono |
 | Interfaz web en navegador real | `pnpm dev` + Chromium | ✅ Importación de 6 archivos WAV, reproducción, avance automático de cola, contador de ejercicio, cambio de tema y visualización con señal real (WebAudio · FFT); consola sin errores |
 | CSP de la PWA | Chromium | ✅ Bloquea *scripts* en línea e imágenes externas; el módulo WebAssembly carga |
 | Service Worker | Chromium | ✅ Se activa y precarga el *shell* completo |
