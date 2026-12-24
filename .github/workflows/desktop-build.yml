@@ -18,6 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Ubuntu 22.04 (glibc 2.35) para que el .deb/AppImage funcione también en distribuciones
+        # más antiguas y en Debian 13 de ChromeOS (Crostini).
         os: [ubuntu-22.04, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
@@ -33,6 +35,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+          # Clave por imagen: un cargo-tauri compilado en otro Ubuntu no corre aquí (glibc distinta).
+          key: ${{ matrix.os }}
       - name: Linux system dependencies
         if: runner.os == 'Linux'
         run: |
