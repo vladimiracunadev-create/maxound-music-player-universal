@@ -17,7 +17,7 @@ ChromeOS con Linux (Crostini), Debian 13, Node.js 20.19, Rust/Cargo 1.85.1 del s
 | Interfaz web en navegador real | `pnpm dev` + Chromium | ✅ Importación de 6 archivos WAV, reproducción, avance automático de cola, contador de ejercicio, cambio de tema y visualización con señal real (WebAudio · FFT); consola sin errores |
 | CSP de la PWA | Chromium | ✅ Bloquea *scripts* en línea e imágenes externas; el módulo WebAssembly carga |
 | Service Worker | Chromium | ✅ Se activa y precarga el *shell* completo |
-| Compilación de la app Tauri | `cargo check --manifest-path src-tauri/Cargo.toml` | ⏭️ No ejecutable localmente: Tauri 2.13 exige Rust 1.92 y el sistema tiene 1.85. Se verifica en GitHub Actions (`desktop-build.yml`) |
+| Compilación y empaquetado de la app Tauri | `desktop-build.yml` (Rust estable) | ✅ **Ubuntu, macOS y Windows**: compila y genera instaladores. La primera ejecución detectó un icono no RGBA, ya corregido. Localmente no es posible (Tauri 2.13 exige Rust 1.92; el sistema tiene 1.85) |
 | Módulo WebAssembly | `pnpm wasm:build` | ⏭️ Rust de Debian sin objetivo `wasm32`; `verify.yml` lo compila y `pages.yml` lo regenera antes de publicar, así la PWA publicada incluye el ajuste de NaN de `dsp.rs`. El `www/dsp.wasm` del repositorio se regenera con `pnpm wasm:build` |
 | Prueba de formatos con FFmpeg | `extended_audio` | ⏭️ FFmpeg no instalado: la prueba se omite a sí misma |
 | *Smoke tests* Playwright (`tests/smoke_*.py`) | Python + Chromium | ⏭️ Playwright no instalado; la verificación de navegador se hizo de forma interactiva (fila anterior) |
@@ -36,7 +36,8 @@ Curvas y ganancias (incluido NaN), WSOLA y varispeed con tonos sintéticos, reco
 |---|---|---|
 | [`verify.yml`](../.github/workflows/verify.yml) | Pruebas Rust, compilación WASM, `pnpm check`, pruebas Node | Cada *push* y PR |
 | [`pages.yml`](../.github/workflows/pages.yml) | Publica `www/` en GitHub Pages | *Push* a `main` con cambios en `www/` |
-| [`desktop-build.yml`](../.github/workflows/desktop-build.yml) | `cargo tauri build --locked` en Ubuntu, macOS y Windows | Manual |
+| [`desktop-build.yml`](../.github/workflows/desktop-build.yml) | `cargo tauri build --locked` en Ubuntu, macOS (universal) y Windows; adjunta instaladores a la release | Al publicar una release o a mano |
+| [`android-build.yml`](../.github/workflows/android-build.yml) | Proyecto Capacitor, integración del plugin (dos pasadas) y APK de depuración; lo adjunta a la release | Al publicar una release o a mano |
 
 El estado actual aparece en las insignias del [README](../README.md) y en la pestaña *Actions*.
 

@@ -10,6 +10,78 @@ Maxound sigue [Versionado Semántico 2.0.0](https://semver.org/lang/es/): `MAYOR
 
 Los esquemas de datos (IndexedDB `maxound-library-v1` versión 2, SQLite) tienen numeración propia e independiente de la versión del producto. Sus migraciones son siempre aditivas.
 
+## Política de releases
+
+Toda release publicada en GitHub **debe** incluir:
+
+1. **Resumen y novedades** tomados del `CHANGELOG.md`.
+2. **Tabla de descargas** con cada archivo y su plataforma.
+3. **Instrucciones de instalación para cada edición** (web, Chromebook, Android, iPhone/iPad, Windows, macOS y Linux), con los avisos de seguridad esperables por no estar firmada.
+4. **Verificación** realizada para esa versión y **limitaciones conocidas**.
+
+La plantilla está en [`.github/RELEASE_TEMPLATE.md`](../.github/RELEASE_TEMPLATE.md) y el bloque de instalación vigente, abajo. Al publicar la release, los workflows `desktop-build.yml` y `android-build.yml` compilan y **adjuntan automáticamente** los instaladores; también pueden lanzarse a mano con la etiqueta como parámetro.
+
+## Instalación por plataforma (bloque para las notas)
+
+### 🌐 Aplicación web (todas las plataformas, recomendada para empezar)
+
+1. Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/> en Chrome, Edge, Safari o Firefox.
+2. Para instalarla: en Chrome/Edge pulsa el icono **Instalar** de la barra de direcciones (en el móvil: menú ⋮ → **Instalar aplicación** / **Añadir a pantalla de inicio**; en iPhone: Safari → **Compartir** → **Añadir a pantalla de inicio**).
+3. Pulsa **＋ Importar música** y elige tus archivos. Funciona sin conexión; la música queda solo en tu navegador.
+
+### 💻 Chromebook
+
+**Opción A — aplicación web (cualquier Chromebook, sin activar Linux):** sigue los pasos de arriba en Chrome. Queda en el menú de aplicaciones como cualquier otra.
+
+**Opción B — edición de escritorio con motor Rust (Chromebook Intel/AMD con Linux):**
+
+1. Activa Linux: **Configuración → Sistema → Desarrolladores → Entorno de desarrollo de Linux → Activar**.
+2. Descarga `Maxound_<versión>_amd64.deb` desde esta release.
+3. En la app **Archivos**, mueve el `.deb` de *Descargas* a **Archivos de Linux**.
+4. Abre la **Terminal** (pestaña *penguin*) y ejecuta:
+   ```bash
+   sudo apt update && sudo apt install ./Maxound_*_amd64.deb
+   ```
+5. Abre **Maxound Music Player** desde el menú de aplicaciones (carpeta *Apps de Linux*).
+6. Para que vea tu música: en **Archivos**, clic derecho sobre tu carpeta de música → **Compartir con Linux**. Aparecerá en `/mnt/chromeos/`.
+7. Opcional, para más formatos (Opus, WMA…): `sudo apt install ffmpeg`.
+
+Los Chromebook con procesador ARM deben usar la opción A. Desde ChromeOS 145 el doble clic ya no instala `.deb`: usa la Terminal como en el paso 4.
+
+### 🤖 Android (APK de prueba)
+
+1. En el teléfono, abre esta release y descarga `Maxound_<versión>_android-debug.apk`.
+2. Ábrelo desde la notificación de descarga o desde **Archivos → Descargas**.
+3. Si Android lo pide, permite **Instalar apps desconocidas** para tu navegador o gestor de archivos.
+4. Si Play Protect avisa de una app no reconocida, elige **Más detalles → Instalar de todos modos** (es una compilación de depuración, no firmada para Google Play).
+5. Al pulsar **Escanear**, concede los permisos de **Música y audio** y **Notificaciones**.
+
+Es una compilación de prueba: el crossfade, la velocidad distinta de 1× y las visualizaciones usan el motor web dentro de la app, y la reproducción en segundo plano aún se está validando. Si algo falla, la aplicación web es la alternativa estable.
+
+### 📱 iPhone y iPad
+
+No hay app firmada para iOS en esta versión. Usa la aplicación web: Safari → **Compartir** → **Añadir a pantalla de inicio**.
+
+### 🪟 Windows 10/11
+
+1. Descarga el `.msi` (o el instalador `-setup.exe`).
+2. Ábrelo. Como no está firmado, SmartScreen puede avisar: **Más información → Ejecutar de todas formas**.
+3. Abre **Maxound Music Player** desde el menú Inicio. WebView2 viene con Windows 11; en Windows 10 el instalador lo descarga si falta.
+
+### 🍎 macOS 11 o superior (Apple Silicon e Intel)
+
+1. Descarga el `.dmg` universal, ábrelo y arrastra **Maxound Music Player** a **Aplicaciones**.
+2. La primera vez, como no está firmado por Apple: clic derecho sobre la app → **Abrir** → **Abrir**. Si no aparece la opción: **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**.
+
+### 🐧 Linux
+
+- **Debian/Ubuntu:** `sudo apt install ./Maxound_*_amd64.deb`
+- **Fedora/openSUSE:** `sudo dnf install ./Maxound-*.x86_64.rpm`
+- **Cualquier distribución:** `chmod +x Maxound_*_amd64.AppImage && ./Maxound_*_amd64.AppImage`
+
+Opcional para más formatos: instala `ffmpeg` con el gestor de paquetes de tu distribución.
+
+
 ## Dónde vive la versión
 
 La versión del producto debe coincidir en **todos** estos archivos:
@@ -45,8 +117,8 @@ La versión del producto debe coincidir en **todos** estos archivos:
 8. Crea la *release* en GitHub con las notas del CHANGELOG:
 
    ```bash
-   gh release create vx.y.z --title "Maxound x.y.z" --notes-file <(sed -n '/## \[x.y.z\]/,/## \[/p' CHANGELOG.md | sed '$d')
+   gh release create vx.y.z --title "Maxound x.y.z" --notes-file notas.md   # notas.md según .github/RELEASE_TEMPLATE.md
    ```
 
-9. Opcional: lanza `desktop-build.yml` y adjunta los paquetes a la *release*.
+9. Al publicarse la *release*, `desktop-build.yml` y `android-build.yml` adjuntan los instaladores. Comprueba que estén todos: `gh release view vx.y.z`.
 10. La edición web se publica sola en GitHub Pages con cada *push* a `main` (`pages.yml`).

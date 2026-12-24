@@ -1,22 +1,35 @@
 name: Compilar escritorio Maxound
 on:
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Etiqueta de la release donde adjuntar los instaladores (vacío = solo artefactos)"
+        required: false
+        default: ""
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: desktop-${{ github.ref }}
+  group: desktop-${{ github.ref }}-${{ inputs.release_tag || github.event.release.tag_name || 'manual' }}
   cancel-in-progress: true
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-22.04, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
+    env:
+      TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG || github.ref }}
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
@@ -28,9 +41,24 @@ jobs:
       - name: Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
       - name: Build
-        run: cargo tauri build -- --locked
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then cargo tauri build --target universal-apple-darwin -- --locked
+          else cargo tauri build -- --locked; fi
+      - name: Recoger instaladores
+        shell: bash
+        run: |
+          mkdir -p dist
+          find src-tauri/target -path '*/release/bundle/*' -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.dmg' -o -name '*.msi' -o -name '*-setup.exe' \) -exec cp {} dist/ \;
+          cd dist && for f in *; do n=$(echo "$f" | sed 's/Maxound Music Player/Maxound/; s/ /_/g'); [ "$f" = "$n" ] || mv "$f" "$n"; done; ls -la
       - uses: actions/upload-artifact@v4
         with:
           name: maxound-${{ runner.os }}
-          path: src-tauri/target/release/bundle/
+          path: dist/
           if-no-files-found: error
+      - name: Adjuntar a la release
+        if: env.TAG != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --clobber

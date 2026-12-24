@@ -9,8 +9,8 @@
 | Edición | Estado en 0.1.0 | Cómo se obtiene |
 |---|---|---|
 | **Web / PWA** | Funcional. Pruebas automáticas superadas. | [GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) o `pnpm dev` |
-| **Escritorio Rust (Tauri 2)** | Motor de audio, catálogo e historial con pruebas superadas. Ventana gráfica pendiente de validar en cada sistema. | Compilar desde fuentes ([RUST_DESKTOP.md](RUST_DESKTOP.md)) |
-| **Android (Capacitor 7)** | Código fuente del plugin completo. Sin build publicado. | Compilar con Android Studio ([MOBILE_SETUP.md](MOBILE_SETUP.md)) |
+| **Escritorio Rust (Tauri 2)** | Motor con pruebas superadas; la app compila y se empaqueta en Windows, macOS y Linux. Uso real pendiente de validar en cada sistema. | Instaladores en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) o compilar ([RUST_DESKTOP.md](RUST_DESKTOP.md)) |
+| **Android (Capacitor 7)** | APK de depuración compilado en CI para pruebas; pendiente de validar en dispositivos. | APK de prueba en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) o compilar ([MOBILE_SETUP.md](MOBILE_SETUP.md)) |
 | **iOS (Capacitor 7)** | Código fuente del plugin completo. Sin build publicado. | Compilar con Xcode ([MOBILE_SETUP.md](MOBILE_SETUP.md)) |
 
 ## 2. Funciones por edición
@@ -39,7 +39,7 @@
 |---|---|---|
 | Lógica web (biblioteca, mezcla, sesión, historial, perfiles, temas, recuperación) | Pruebas Node | Prueba auditiva en navegadores reales |
 | Motor Rust (mezcla, tempo, silencio, FFT, catálogo, historial) | Pruebas Cargo con WAV real | Altavoces reales, latencia |
-| Ventana Tauri | Ver [VALIDATION.md](VALIDATION.md) | Arranque y uso en Windows, macOS y Linux |
+| Ventana Tauri | Compila y se empaqueta en los 3 sistemas | Arranque y uso en Windows, macOS y Linux |
 | Android / iOS | Revisión estática del código | Build, pantalla bloqueada, interrupciones, batería |
 
 Resultados exactos y comandos en [VALIDATION.md](VALIDATION.md).

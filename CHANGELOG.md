@@ -49,7 +49,7 @@ Primera versión pública.
 **Calidad y proyecto**
 - Tiempos límite, cancelación y protección contra resultados tardíos en almacenamiento, carga, precarga, mezcla, visualización y pantalla activa.
 - Pruebas Node y Cargo; *smoke tests* de navegador con Playwright.
-- Integración continua, publicación automática de la PWA en GitHub Pages y compilación manual de escritorio para Windows, macOS y Linux.
+- Integración continua, publicación automática de la PWA en GitHub Pages, instaladores de escritorio para Windows, macOS (universal) y Linux, y APK de prueba para Android, adjuntos automáticamente a cada release.
 - Comprobación automática de que la versión coincide en todos los manifiestos (`pnpm check`).
 - Documentación completa: manual, instalación, arquitectura, motor, mezcla, tempo, historial, temas, móvil, validación, auditoría, preguntas frecuentes, solución de problemas, seguridad, privacidad, contribución y hoja de ruta.
 
@@ -59,7 +59,7 @@ Primera versión pública.
 - Servidor de desarrollo limitado a `127.0.0.1`, solo `GET`/`HEAD` y sin rutas fuera de `www/`.
 
 ### Limitaciones conocidas
-- La ventana de escritorio y las aplicaciones Android e iOS se distribuyen como código fuente y aún no se han validado en hardware real.
+- Los instaladores de escritorio y el APK de Android no están firmados y aún no se han validado en hardware real; iOS se distribuye solo como código fuente.
 - En móvil, la cola vive en JavaScript: el avance con la WebView suspendida no está garantizado.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
