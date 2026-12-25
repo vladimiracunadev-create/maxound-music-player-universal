@@ -6,7 +6,7 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.3.0-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.3.1-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)

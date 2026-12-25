@@ -1,12 +1,12 @@
 # Estado por plataforma
 
-> Maxound 0.3.0. Qué está implementado, qué está verificado y qué falta probar en hardware real.
+> Maxound 0.3.1. Qué está implementado, qué está verificado y qué falta probar en hardware real.
 
 <p align="center"><img src="img/platforms.svg" alt="Matriz de funciones por edición con su estado de verificación" width="900"></p>
 
 ## 1. Ediciones
 
-| Edición | Estado en 0.3.0 | Cómo se obtiene |
+| Edición | Estado en 0.3.1 | Cómo se obtiene |
 |---|---|---|
 | **Web / PWA** | Funcional y adaptada al celular. Pruebas automáticas y auditoría de todas las pantallas superadas. | [GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/) o `pnpm dev` |
 | **Escritorio Rust (Tauri 2)** | Motor con pruebas superadas; la app compila y se empaqueta en Windows, macOS y Linux. Uso real pendiente de validar en cada sistema. | Instaladores en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) o compilar ([RUST_DESKTOP.md](RUST_DESKTOP.md)) |

@@ -56,6 +56,12 @@ No. Cuenta solo el tiempo con música sonando, y el solapamiento de un crossfade
 **¿Sigue sonando con la pantalla bloqueada?**
 En escritorio, sí. En web y móvil depende del sistema y del navegador; en Android e iOS el modo Normal usa el reproductor nativo, pensado para segundo plano. La cola nativa autónoma está en la [hoja de ruta](../ROADMAP.md).
 
+**¿Por qué la visualización dice que no hay datos de audio en el celular?**
+El reproductor de Android, que usa Maxound para las canciones escaneadas, no entrega las frecuencias del audio. Toca **Activar visualización real** en la misma pantalla: Maxound pasará al motor web, que sí las entrega.
+
+**¿Cómo cierro Maxound en Android?**
+Quítala de Recientes o toca **Cerrar** en su notificación: la música se detiene y la notificación desaparece. Si solo sales con Inicio, la música sigue sonando a propósito.
+
 ## Plataformas
 
 **En el celular, ¿cómo salgo de una ventana?**

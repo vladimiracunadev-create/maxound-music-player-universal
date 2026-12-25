@@ -1,6 +1,6 @@
 # Documentación de Maxound
 
-> Versión 0.3.0. Empieza por la sección que corresponda a lo que quieres hacer.
+> Versión 0.3.1. Empieza por la sección que corresponda a lo que quieres hacer.
 
 ## Para usar Maxound
 

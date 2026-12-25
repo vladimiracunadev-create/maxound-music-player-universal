@@ -12,8 +12,20 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    # rusqlite 0.41+ exige Rust 1.88/1.89; el motor mantiene rust-version 1.85 (Debian 13).
+    ignore:
+      - dependency-name: rusqlite
+        versions: [">=0.41"]
+      - dependency-name: libsqlite3-sys
+        versions: [">=0.39"]
   - package-ecosystem: cargo
     directory: /src-tauri
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    # rusqlite 0.41+ exige Rust 1.88/1.89; el motor mantiene rust-version 1.85 (Debian 13).
+    ignore:
+      - dependency-name: rusqlite
+        versions: [">=0.41"]
+      - dependency-name: libsqlite3-sys
+        versions: [">=0.39"]

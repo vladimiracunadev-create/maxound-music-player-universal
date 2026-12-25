@@ -1,6 +1,12 @@
 # Hoja de ruta
 
-> Estado al publicar **0.3.0** (25-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+> Estado al publicar **0.3.1** (25-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+
+## Hecho en 0.3.1
+
+- [x] La visualización explica por qué no se mueve en el celular y se activa con un toque.
+- [x] Cerrar Maxound desde Recientes detiene la música y quita la notificación.
+- [x] rusqlite 0.40.
 
 ## Hecho en 0.3.0
 
@@ -22,20 +28,20 @@
 - [ ] Ejecutar la auditoría de pantallas (`scripts/screenshots.mjs`) y los *smoke tests* en integración continua.
 - [ ] Corregir lo que aparezca en las primeras pruebas de usuarios.
 
-## 0.3.0 — móvil autónomo y motor
+## 0.4.0 — móvil autónomo
 
 - [ ] **Cola nativa autónoma**: persistencia, repetición, aleatorio, controles y transición sin depender de la WebView.
 - [ ] Compilar iOS y corregir incompatibilidades reales del plugin y del build.
 - [ ] Limpieza controlada de copias en el sandbox de iOS al retirar canciones.
 
-## 0.4.0 — calidad de audio
+## 0.5.0 — calidad de audio
 
 - [ ] Remuestreador de mayor calidad (sinc / polifásico) en el motor Rust.
 - [ ] Normalización de sonoridad (ReplayGain / EBU R128) opcional.
 - [ ] Crossfade nativo de dos decks en Android e iOS.
 - [ ] Carátulas embebidas también a través del *fallback* FFmpeg.
 
-## 0.5.0 — biblioteca
+## 0.6.0 — biblioteca
 
 - [ ] Metadatos completos para FLAC/Vorbis/MP4 en la edición web; ID3v2.2.
 - [ ] Hash completo opcional en web e importación/exportación cruzada entre ediciones.

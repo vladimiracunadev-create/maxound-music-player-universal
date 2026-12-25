@@ -14,7 +14,10 @@ export function createVisualView(ctx){
  clock.id='visualElapsed';clock.setAttribute('aria-label',L('Tiempo acumulado de ejercicio','Accumulated workout time'));clock.setAttribute('aria-live','off');now.id='visualTrack';artist.id='visualArtist';running.id='visualRunning';
  const order=button(ctx.orderText(),ctx.order,'order-state visual-order');order.id='visualOrder';
  timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,order,timerBox);
- const display=el('div','visual-display'),canvas=el('canvas','visual-canvas'),info=el('div','visual-info'),caption=el('span','visual-caption'),source=el('span','visual-source');canvas.setAttribute('aria-hidden','true');canvas.id='visualCanvas';info.append(caption,source);display.append(canvas,info);
+ const display=el('div','visual-display'),canvas=el('canvas','visual-canvas'),info=el('div','visual-info'),caption=el('span','visual-caption'),source=el('span','visual-source');canvas.setAttribute('aria-hidden','true');canvas.id='visualCanvas';info.append(caption,source);
+ // Explains an empty canvas in plain words and, on the phone, offers the fix in one tap.
+ const hint=el('div','visual-hint'),hintText=el('p',''),hintAction=button(L('Activar visualización real','Turn on live visualization'),()=>ctx.enableLive?.(),'primary');hint.hidden=true;hint.setAttribute('role','status');hint.append(hintText,hintAction);
+ display.append(canvas,hint,info);
  // One-tap pickers.
  const pickers=el('div','visual-pickers');
  const styleRow=el('div','picker-row'),styleLabel=el('span','picker-label',L('Estilo','Style')),styles=el('div','picker-chips');styles.setAttribute('role','radiogroup');styles.setAttribute('aria-label',L('Estilo de visualización','Visualization style'));
@@ -41,7 +44,10 @@ export function createVisualView(ctx){
  sync();
  const renderer=new Visualizer(canvas,{preferences:ctx.preferences,playing:ctx.playing,signal:ctx.signal,source:ctx.source,status:(state,src)=>{
    const v=VISUALS.find(x=>x.id===visualType(ctx.preferences()));
-   caption.textContent=state==='off'?L('Visualización desactivada','Visualizer off'):state==='paused'?L('En pausa · sin señal','Paused · no signal'):state==='unavailable'?L('Señal no disponible en este motor','Signal unavailable in this engine'):L(v?.es||'Espectro',v?.en||'Spectrum');
+   const native=state==='unavailable'&&ctx.nativeEngine?.();
+   caption.textContent=state==='off'?L('Visualización apagada','Visualizer off'):state==='paused'?L('En pausa','Paused'):state==='unavailable'?(native?L('Sin datos de audio del reproductor de Android','No audio data from the Android player'):L('Esperando el audio…','Waiting for audio…')):L(v?.es||'Espectro',v?.en||'Spectrum');
+   hint.hidden=!(state==='paused'||native);hintAction.hidden=!native;
+   hintText.textContent=state==='paused'?L('La visualización se mueve con la música: pulsa ▶ para verla.','The visualization moves with the music: press ▶ to see it.'):state==='off'?L('Elige un estilo abajo para encenderla.','Pick a style below to turn it on.'):native?L('El reproductor de Android no comparte las frecuencias del audio, por eso no se dibuja nada. Actívala con un toque: Maxound usará el motor web, que sí las entrega. Con la pantalla bloqueada puede ser menos fiable.','The Android player does not share audio frequencies, so nothing is drawn. Turn it on with one tap: Maxound will use the web engine, which does. With the screen locked it may be less reliable.'):'';
    source.textContent=state==='live'?src:'';
  }});
  return {root,renderer,sync}

@@ -1,8 +1,17 @@
-# Validación · 0.3.0
+# Validación · 0.3.1
 
-> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0, 0.2.0 y 0.3.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0, 0.2.0, 0.3.0 y 0.3.1. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
-## 0. Novedades verificadas en 0.3.0
+## 0. Correcciones verificadas en 0.3.1
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Aviso de visualización sin datos de audio | Vista de Visualización con el motor de Android simulado y en pausa, capturada en Chrome a 390×844 | ✅ Explica la causa y muestra **Activar visualización real**; en pausa pide pulsar ▶ |
+| rusqlite 0.32 → 0.40 | `cargo test --workspace --features maxound-native/device,maxound-native/library` con Rust 1.85.1 | ✅ 30/30, sin advertencias (con `fallible_uint`, que conserva los enteros sin signo) |
+| Pruebas Node y verificación | `node --test`, `node scripts/check.mjs` | ✅ 69/69 · versión 0.3.1 en todos los manifiestos |
+| Cierre desde Recientes en Android | Compilación del APK en CI | ✅ Compila. La prueba en el teléfono queda pendiente |
+
+## 0.1. Novedades verificadas en 0.3.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -13,7 +22,7 @@
 | Todas las pantallas, incluidas las nuevas | `scripts/screenshots.mjs`: bienvenida, carpetas por niveles con nombres largos sin espacios y rutas profundas, orden de escucha, tres vistas y visualización de un toque | ✅ Auditoría sin problemas. Detectó y se corrigieron: selectores de estilo y color fuera de la pantalla, pestañas de nivel cortadas, controles de la vista Avanzada fuera de la vista y el selector de vistas ausente en Visualización y Configuración |
 | Página del producto | Armada con `scripts/build-site.mjs`, revisada en celular y escritorio | ✅ Descargas resueltas desde la última release |
 
-## 0.1. Novedades verificadas en 0.2.0
+## 0.2. Novedades verificadas en 0.2.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|

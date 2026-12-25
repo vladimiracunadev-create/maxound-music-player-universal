@@ -1,4 +1,4 @@
-# Manual de usuario · Maxound 0.3.0
+# Manual de usuario · Maxound 0.3.1
 
 El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.3.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
@@ -234,6 +234,7 @@ Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal,
 - **Visualización** (en la navegación o con **◉**) muestra la canción, el orden de escucha, un contador grande y una de **11 visualizaciones** que reaccionan a la señal real: barras, espectro continuo, osciloscopio, circular, árbol fractal, espiral fractal, rejilla neón, cintas, LED, anillos y partículas. **Pantalla completa** amplía la vista.
 - En **Configuración → Temas visuales y animaciones** eliges entre **16 diseños**: Clásico, Ejercicio, Ejercicio veloz, Ejercicio nocturno, Discoteca, Neón, Universo fractal, Psicodelia, Aurora, Océano, Retro 80, Vinilo, Estudio, Minimalista, Alto contraste y Cosmos. También eliges la visualización, su intensidad y su fluidez (12, 20 o 30 fps).
 - **Con un toque:** debajo de la visualización hay dos filas. **Estilo** cambia la visualización (Según tema, Desactivada, Barras, Espectro, Osciloscopio, Circular, Árbol y Espiral fractal, Rejilla neón, Cintas, LED, Anillos y Partículas) y **Color** cambia el tema con una muestra de cada uno. Se aplica y se guarda al instante. En la vista Avanzada también ajustas la intensidad y la fluidez.
+- **Si la visualización no se mueve en el celular:** las canciones escaneadas suenan con el reproductor de Android, que cuida la batería y la reproducción con la pantalla bloqueada pero no comparte las frecuencias del audio. La pantalla lo explica y ofrece **Activar visualización real**: con un toque, Maxound reproduce con el motor web, que sí las entrega. Con la pantalla bloqueada puede ser menos fiable; se desactiva en **Configuración → Visual → WebAudio visual en móvil**. En pausa, la visualización queda quieta hasta que pulses ▶.
 - La apariencia **clara, oscura o del sistema** es independiente del tema visual.
 - No hay destellos estroboscópicos y nunca se usa el micrófono.
 

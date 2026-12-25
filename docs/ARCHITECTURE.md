@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Maxound 0.3.0. Vista general de cómo se organiza el código y por qué.
+> Maxound 0.3.1. Vista general de cómo se organiza el código y por qué.
 
 <p align="center"><img src="img/architecture.svg" alt="Una interfaz común en www/ y cuatro ediciones: Web/PWA, escritorio Tauri con Rust, Android e iOS" width="900"></p>
 

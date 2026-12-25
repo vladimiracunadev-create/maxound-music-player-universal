@@ -1,6 +1,6 @@
 # Historial, preferencias e idiomas
 
-> Documento técnico de Maxound 0.3.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#13-historial-de-escucha).
+> Documento técnico de Maxound 0.3.1. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#13-historial-de-escucha).
 
 ## 1. Qué se guarda y dónde
 
@@ -59,7 +59,7 @@ El puente Capacitor usa los estados que entrega el plugin nativo. Si el sistema 
 - Se activa por defecto y se guarda solo en el equipo.
 - *Registrar reproducciones* puede desactivarse en Configuración; los registros anteriores se conservan.
 - *Borrar historial* pide confirmación y no toca música, listas, contador ni preferencias.
-- *Exportar JSON* genera un archivo con los registros; no incluye audio. La importación de historial no está disponible en 0.1.0.
+- *Exportar JSON* genera un archivo con los registros; no incluye audio. La importación de historial todavía no está disponible.
 
 ## 4. Preferencias
 

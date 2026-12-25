@@ -397,3 +397,5 @@ main,.body,.content,.section-head,.section-head>div,.track-list,.trackrow,.track
 .welcome-nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
 .welcome-nav>span{display:block}
 .welcome-nav .primary{min-width:120px}
+.visual-display{position:relative}.visual-hint{position:absolute;inset:12px 12px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:14px;color:#dbe4f2;font-size:13px;line-height:1.45;overflow:auto}.visual-hint[hidden]{display:none}.visual-hint p{margin:0;max-width:46ch}.visual-hint button[hidden]{display:none}
+@media (max-width:640px){.visual-hint{font-size:12px;gap:8px;inset:6px 6px 30px;padding:6px}}
