@@ -53,7 +53,7 @@ pnpm rust:test             # pruebas del motor Rust (device + library)
 cargo check --manifest-path src-tauri/Cargo.toml   # si tocaste src-tauri/
 ```
 
-La integración continua ([verify.yml](.github/workflows/verify.yml)) ejecuta lo mismo en cada *push* y PR.
+La integración continua ([verify.yml](.github/workflows/verify.yml)) ejecuta lo mismo en cada *push* y PR, y además compila y prueba el motor con Rust 1.85, la versión mínima declarada: una dependencia que exija un Rust más nuevo falla ahí aunque pase con la versión estable.
 
 ### Capturas, manual en PDF y página del producto
 

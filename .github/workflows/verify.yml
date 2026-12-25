@@ -31,3 +31,18 @@ jobs:
         run: cargo build --locked -p maxound-wasm --release --target wasm32-unknown-unknown
       - name: Comprobaciones y tests web
         run: node scripts/copy-wasm.mjs && node scripts/check.mjs && node --test tests/*.test.mjs
+  msrv:
+    # El motor declara rust-version 1.85 (Debian 13). Detecta dependencias que exigen
+    # un Rust más nuevo, que el job con la versión estable no ve.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependencias del sistema
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+      - name: Compilar y probar con Rust 1.85
+        run: cargo test --locked --workspace --features maxound-native/device,maxound-native/library
