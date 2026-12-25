@@ -6,18 +6,19 @@ use std::{
 };
 use symphonia::{
     core::{
-        audio::SampleBuffer,
-        codecs::{Decoder, DecoderOptions},
+        codecs::{
+            audio::{AudioDecoder, AudioDecoderOptions},
+            CodecParameters,
+        },
         errors::Error,
-        formats::{FormatOptions, FormatReader, SeekMode, SeekTo},
+        formats::{probe::Hint, FormatOptions, FormatReader, SeekMode, SeekTo, TrackType},
         io::MediaSourceStream,
-        meta::{MetadataOptions, MetadataRevision, StandardTagKey},
-        probe::Hint,
-        units::{Time, TimeBase},
+        meta::{MetadataContainer, MetadataOptions, MetadataRevision, StandardTag},
+        units::{Time, TimeBase, Timestamp},
     },
     default::{get_codecs, get_probe},
 };
-/// Symphonia 0.5 can panic on some malformed headers/packets (for example a
+/// Symphonia can panic on some malformed headers/packets (for example a
 /// WAV `fmt ` chunk with a zero sample rate panics in `TimeBase::new`). The
 /// decoder runs on the audio owner thread and on library import workers, so a
 /// panic would kill playback or abort a whole import. Convert it to an error.
@@ -61,46 +62,110 @@ pub struct Tags {
     pub disc: u32,
     pub artwork: Option<(String, Vec<u8>)>,
 }
-fn parse_number(s: &str) -> u32 {
-    s.split('/')
-        .next()
-        .unwrap_or("")
-        .trim()
-        .parse()
-        .unwrap_or(0)
+fn clean(v: &str) -> String {
+    // Some taggers pad text frames with NULs; never show them.
+    v.trim_end_matches('\0').to_string()
 }
-fn read_tags(tags: &mut Tags, rev: &MetadataRevision, art: bool) {
-    for t in rev.tags() {
-        let v = t.value.to_string();
-        match t.std_key {
-            Some(StandardTagKey::TrackTitle) => tags.title = v,
-            Some(StandardTagKey::Artist) => tags.artist = v,
-            Some(StandardTagKey::Album) => tags.album = v,
-            Some(StandardTagKey::AlbumArtist) => tags.album_artist = v,
-            Some(StandardTagKey::TrackNumber) => tags.track = parse_number(&v),
-            Some(StandardTagKey::DiscNumber) => tags.disc = parse_number(&v),
-            Some(StandardTagKey::Genre) => tags.genre = v,
-            Some(StandardTagKey::Date) => tags.year = v,
+fn read_container(tags: &mut Tags, c: &MetadataContainer, art: bool) {
+    for t in &c.tags {
+        let Some(std) = &t.std else { continue };
+        match std {
+            StandardTag::TrackTitle(v) => tags.title = clean(v),
+            StandardTag::Artist(v) => tags.artist = clean(v),
+            StandardTag::Album(v) => tags.album = clean(v),
+            StandardTag::AlbumArtist(v) => tags.album_artist = clean(v),
+            StandardTag::TrackNumber(n) => tags.track = u32::try_from(*n).unwrap_or(0),
+            StandardTag::DiscNumber(n) => tags.disc = u32::try_from(*n).unwrap_or(0),
+            StandardTag::Genre(v) => tags.genre = clean(v),
+            StandardTag::RecordingDate(v) | StandardTag::ReleaseDate(v) => {
+                if tags.year.is_empty() {
+                    tags.year = clean(v)
+                }
+            }
             _ => {}
         }
     }
     if art && tags.artwork.is_none() {
-        if let Some(v) = rev.visuals().iter().find(|v| {
-            v.data.len() <= 5 * 1024 * 1024
-                && ["image/jpeg", "image/png", "image/webp"].contains(&v.media_type.as_str())
+        if let Some((mime, v)) = c.visuals.iter().find_map(|v| {
+            let mime = v.media_type.as_deref()?;
+            (v.data.len() <= 5 * 1024 * 1024
+                && ["image/jpeg", "image/png", "image/webp"].contains(&mime))
+            .then(|| (mime.to_string(), v))
         }) {
-            tags.artwork = Some((v.media_type.clone(), v.data.to_vec()));
+            tags.artwork = Some((mime, v.data.to_vec()));
+        }
+    }
+}
+fn read_tags(tags: &mut Tags, rev: &MetadataRevision, track: u32, art: bool) {
+    read_container(tags, &rev.media, art);
+    for t in rev.per_track.iter().filter(|t| t.track_id == u64::from(track)) {
+        read_container(tags, &t.metadata, art);
+    }
+}
+/// Symphonia 0.6 no longer reads the RIFF `LIST/INFO` chunk of WAV files
+/// (0.5 did), so read it directly: bounded walk over the top-level chunks.
+fn wav_info(path: &Path, tags: &mut Tags) {
+    use std::io::{Read, Seek, SeekFrom};
+    let Ok(mut f) = File::open(path) else { return };
+    let mut head = [0u8; 12];
+    if f.read_exact(&mut head).is_err() || &head[0..4] != b"RIFF" || &head[8..12] != b"WAVE" {
+        return;
+    }
+    for _ in 0..64 {
+        let mut ch = [0u8; 8];
+        if f.read_exact(&mut ch).is_err() {
+            return;
+        }
+        let len = u64::from(u32::from_le_bytes([ch[4], ch[5], ch[6], ch[7]]));
+        let next = match f.stream_position() {
+            Ok(p) => p + len + (len & 1),
+            Err(_) => return,
+        };
+        if &ch[0..4] == b"LIST" && (4..=1 << 20).contains(&len) {
+            let mut body = vec![0u8; len as usize];
+            if f.read_exact(&mut body).is_err() {
+                return;
+            }
+            if &body[0..4] == b"INFO" {
+                let mut i = 4;
+                while i + 8 <= body.len() {
+                    let id = &body[i..i + 4];
+                    let n = u32::from_le_bytes([body[i + 4], body[i + 5], body[i + 6], body[i + 7]]) as usize;
+                    let end = (i + 8 + n).min(body.len());
+                    let v = String::from_utf8_lossy(&body[i + 8..end]).trim_end_matches('\0').trim().to_string();
+                    let slot = match id {
+                        b"INAM" => Some(&mut tags.title),
+                        b"IART" => Some(&mut tags.artist),
+                        b"IPRD" => Some(&mut tags.album),
+                        b"IGNR" => Some(&mut tags.genre),
+                        b"ICRD" => Some(&mut tags.year),
+                        _ => None,
+                    };
+                    if let Some(s) = slot {
+                        if s.is_empty() && !v.is_empty() {
+                            *s = v.clone()
+                        }
+                    }
+                    if (id == b"ITRK" || id == b"IPRT") && tags.track == 0 {
+                        tags.track = v.split('/').next().unwrap_or("").trim().parse().unwrap_or(0)
+                    }
+                    i = i + 8 + n + (n & 1);
+                }
+            }
+        }
+        if f.seek(SeekFrom::Start(next)).is_err() {
+            return;
         }
     }
 }
 pub struct StreamDecoder {
     format: Box<dyn FormatReader>,
-    decoder: Box<dyn Decoder>,
+    decoder: Box<dyn AudioDecoder>,
     track: u32,
     source_rate: u32,
     output_rate: u32,
     time_base: Option<TimeBase>,
-    start_ts: u64,
+    start_ts: Timestamp,
     total: Option<u64>,
     samples: Vec<f32>,
     channels: usize,
@@ -128,45 +193,54 @@ impl StreamDecoder {
         if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
             hint.with_extension(ext);
         }
-        let mut probed = get_probe()
-            .format(
+        let mut format = get_probe()
+            .probe(
                 &hint,
                 mss,
-                &FormatOptions {
-                    enable_gapless: true,
-                    ..Default::default()
-                },
-                &MetadataOptions::default(),
+                FormatOptions::default(),
+                MetadataOptions::default(),
             )
             .map_err(|e| e.to_string())?;
+        let track = format
+            .default_track(TrackType::Audio)
+            .ok_or("No hay pista de audio")?
+            .clone();
+        let Some(CodecParameters::Audio(params)) = track.codec_params.clone() else {
+            return Err("No hay pista de audio".into());
+        };
+        // Revisions are queued oldest first (e.g. ID3 before the container's
+        // own tags); later ones win, as with Symphonia 0.5.
         let mut tags = Tags::default();
-        if let Some(meta) = probed.metadata.get() {
-            if let Some(r) = meta.current() {
-                read_tags(&mut tags, r, art)
+        {
+            let mut meta = format.metadata();
+            loop {
+                if let Some(r) = meta.current() {
+                    read_tags(&mut tags, r, track.id, art)
+                }
+                if meta.pop().is_none() {
+                    break;
+                }
             }
         }
-        if let Some(r) = probed.format.metadata().current() {
-            read_tags(&mut tags, r, art)
-        }
-        let params = probed
-            .format
-            .default_track()
-            .ok_or("No hay pista de audio")?
-            .codec_params
-            .clone();
-        let track = probed.format.default_track().unwrap().id;
         // A malformed header may declare a zero rate; reject it instead of
         // dividing by zero below or never advancing the resampler phase.
         let source_rate = params
             .sample_rate
             .filter(|r| *r > 0)
             .ok_or("Frecuencia de origen desconocida")?;
-        let total = params.n_frames.map(|n| {
+        let total = track.num_frames.map(|n| {
             ((n as u128 * output_rate as u128) / source_rate as u128).min(u64::MAX as u128) as u64
         });
         let decoder = get_codecs()
-            .make(&params, &DecoderOptions::default())
+            .make_audio_decoder(&params, &AudioDecoderOptions::default())
             .map_err(|e| e.to_string())?;
+        if path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("wav") || e.eq_ignore_ascii_case("wave"))
+        {
+            wav_info(path, &mut tags)
+        }
         if tags.title.is_empty() {
             tags.title = path
                 .file_stem()
@@ -175,14 +249,13 @@ impl StreamDecoder {
                 .into_owned()
         }
         Ok(Self {
-            format: probed.format,
+            format,
             decoder,
-            track,
+            track: track.id,
             source_rate,
             output_rate,
-            // Symphonia asserts on a zero time base; treat it as absent.
-            time_base: params.time_base.filter(|tb| tb.numer > 0 && tb.denom > 0),
-            start_ts: params.start_ts,
+            time_base: track.time_base.or_else(|| TimeBase::try_from_recip(source_rate)),
+            start_ts: track.start_ts,
             total,
             samples: Vec::new(),
             channels: 0,
@@ -209,29 +282,30 @@ impl StreamDecoder {
     fn refill_unguarded(&mut self) -> AudioResult<bool> {
         loop {
             let packet = match self.format.next_packet() {
-                Ok(p) => p,
+                Ok(Some(p)) => p,
+                Ok(None) => return Ok(false),
                 Err(Error::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => {
                     return Ok(false)
                 }
+                Err(Error::ResetRequired) => {
+                    self.decoder.reset();
+                    continue;
+                }
                 Err(e) => return Err(e.to_string()),
             };
-            if packet.track_id() != self.track {
+            if packet.track_id != self.track {
                 continue;
             }
             match self.decoder.decode(&packet) {
                 Ok(decoded) => {
-                    let channels = decoded.spec().channels.count();
+                    let channels = decoded.spec().channels().count();
                     if channels == 0 {
                         return Err("Pista sin canales".into());
                     }
-                    if decoded.spec().rate != self.source_rate {
+                    if decoded.spec().rate() != self.source_rate {
                         return Err("Cambio de frecuencia dentro del archivo no soportado".into());
                     }
-                    let mut buf =
-                        SampleBuffer::<f32>::new(decoded.capacity() as u64, *decoded.spec());
-                    buf.copy_interleaved_ref(decoded);
-                    self.samples.clear();
-                    self.samples.extend_from_slice(buf.samples());
+                    decoded.copy_to_vec_interleaved::<f32>(&mut self.samples);
                     self.channels = channels;
                     self.at = 0;
                     if self.samples.is_empty() {
@@ -318,7 +392,7 @@ impl AudioSource for StreamDecoder {
             return Ok(());
         }
         let sec = frame as f64 / f64::from(self.output_rate);
-        let t = Time::new(sec.floor() as u64, sec.fract());
+        let t = Time::try_from_secs_f64(sec).ok_or("Posición fuera de rango")?;
         let track = self.track;
         let format = &mut self.format;
         let seek = guarded(|| {
@@ -339,10 +413,10 @@ impl AudioSource for StreamDecoder {
         self.a = None;
         self.b = None;
         let actual = if let Some(tb) = self.time_base {
-            let t = tb.calc_time(seek.actual_ts.saturating_sub(self.start_ts));
-            t.seconds as f64 + t.frac
+            tb.calc_time_saturating(seek.actual_ts).as_secs_f64()
+                - tb.calc_time_saturating(self.start_ts).as_secs_f64()
         } else {
-            seek.actual_ts as f64 / f64::from(self.source_rate)
+            (seek.actual_ts.get() - self.start_ts.get()) as f64 / f64::from(self.source_rate)
         };
         let raw_target = sec * f64::from(self.source_rate);
         let raw_actual = (actual * f64::from(self.source_rate)).round();
@@ -403,6 +477,25 @@ mod tests {
         let r = StreamDecoder::open(&path, 48000);
         let _ = std::fs::remove_file(&path);
         assert!(r.is_err());
+    }
+    #[test]
+    fn wav_info_tags_are_read() {
+        let path = wav("info", 8000, 1);
+        let mut f = std::fs::OpenOptions::new().append(true).open(&path).unwrap();
+        let mut info = b"INFO".to_vec();
+        for (id, v) in [(b"INAM", &b"Cancion\0"[..]), (b"IART", &b"Artista\0"[..])] {
+            info.extend_from_slice(id);
+            info.extend_from_slice(&(v.len() as u32).to_le_bytes());
+            info.extend_from_slice(v);
+        }
+        f.write_all(b"LIST").unwrap();
+        f.write_all(&(info.len() as u32).to_le_bytes()).unwrap();
+        f.write_all(&info).unwrap();
+        drop(f);
+        let d = StreamDecoder::open_with_tags(&path, 8000, false).unwrap();
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(d.tags().title, "Cancion");
+        assert_eq!(d.tags().artist, "Artista");
     }
     #[test]
     fn valid_header_still_decodes() {

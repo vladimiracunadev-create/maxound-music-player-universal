@@ -10,7 +10,7 @@
 
 | Plataforma | Archivo | Cómo instalar |
 |---|---|---|
-| 🌐 **Cualquier navegador** (Chromebook, PC, Mac, móvil) | — | Abre la [aplicación web](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) y usa *Instalar* |
+| 🌐 **Cualquier navegador** (Chromebook, PC, Mac, móvil) | — | Abre la [aplicación web](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/) y usa *Instalar* |
 | 💻 **Chromebook (Linux / Crostini)** | `Maxound_{{VERSION}}_amd64.deb` | Ver «Chromebook» abajo |
 | 🐧 **Linux (Debian / Ubuntu)** | `.deb` · `.AppImage` · `.rpm` | Ver «Linux» abajo |
 | 🪟 **Windows 10/11** | `Maxound_{{VERSION}}_x64_en-US.msi` o `..._x64-setup.exe` | Ver «Windows» abajo |

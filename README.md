@@ -6,14 +6,14 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.2.0-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.3.0-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
-[![PWA](https://img.shields.io/badge/PWA-offline-5A0FC8?logo=pwa&logoColor=white)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
+[![PWA](https://img.shields.io/badge/PWA-offline-5A0FC8?logo=pwa&logoColor=white)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/)
 [![Sin telemetría](https://img.shields.io/badge/telemetría-ninguna-2bb592)](PRIVACY.md)
 
-[**▶ Abrir la aplicación web**](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) · [Instalación](docs/INSTALLATION.md) · [Manual](docs/USER_GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Estado por plataforma](docs/PLATFORM_SUPPORT.md) · [Documentación](docs/INDEX.md)
+[**▶ Página del producto y descargas**](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) · [Abrir la app web](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/) · [Manual en PDF](https://vladimiracunadev-create.github.io/maxound-music-player-universal/Maxound-Manual-de-usuario.pdf) · [Instalación](docs/INSTALLATION.md) · [Manual](docs/USER_GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Estado por plataforma](docs/PLATFORM_SUPPORT.md) · [Documentación](docs/INDEX.md)
 
 <img src="assets/brand/maxound-icon.svg" alt="Icono de Maxound" width="96">
 
@@ -38,7 +38,9 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 
 ## Funciones
 
-**Biblioteca** — Importa archivos y carpetas; navega por canciones, álbumes, artistas, carpetas, favoritos y listas; búsqueda sin tildes; metadatos ID3 y carátulas; detección de duplicados; edición del índice sin tocar el archivo; exportación JSON.
+**Novedades 0.3** — **Carpetas por niveles** (nivel 1 con todas las canciones, luego subcarpetas con ruta completa y número de canciones, en orden o aleatorio), **orden de escucha siempre visible**, **tres vistas** de un toque (Sencilla, Completa y Avanzada), **visualización con estilo y color de un toque**, bienvenida la primera vez, decodificador Symphonia 0.6 y [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) con descargas y [manual en PDF](https://vladimiracunadev-create.github.io/maxound-music-player-universal/Maxound-Manual-de-usuario.pdf).
+
+**Biblioteca** — Importa archivos y carpetas; navega por canciones, álbumes, artistas, carpetas por niveles, favoritos y listas; búsqueda sin tildes; metadatos ID3 y carátulas; detección de duplicados; edición del índice sin tocar el archivo; exportación JSON.
 
 **Reproducción** — Cola persistente, aleatorio por canción o por álbum, repetición, ecualizador de 7 bandas con *presets*, controles del sistema y restauración de la última posición.
 
@@ -75,11 +77,11 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <img src="docs/img/screenshots/escritorio-albumes.jpg" alt="Álbumes en escritorio" width="49%"> <img src="docs/img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón en escritorio" width="49%">
 </p>
 
-<sub>Edición web 0.2.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
+<sub>Edición web 0.3.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
 
 ## Empezar en un minuto
 
-**Sin instalar nada:** abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/>, pulsa **＋ Importar música** y elige tus archivos. Para usarla sin conexión, instálala desde el navegador.
+**Sin instalar nada:** abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/>, pulsa **＋ Importar música** y elige tus archivos. Para usarla sin conexión, instálala desde el navegador.
 
 **En tu equipo** (Node.js 20+, sin dependencias que descargar):
 
@@ -117,7 +119,7 @@ Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST
 
 <p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
 
-En 0.2.0 la edición web está lista para usar y optimizada para el celular; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+En 0.3.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
 
 ## Calidad
 
@@ -127,7 +129,7 @@ pnpm test        # pruebas Node: biblioteca, mezcla, sesión, historial, perfile
 pnpm rust:test   # pruebas Cargo del motor: DSP, tempo, silencio, FFT, catálogo SQLite, historial, formatos
 ```
 
-Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` publica la PWA con [pages.yml](.github/workflows/pages.yml). Resultados de 0.2.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.3.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
 
 ## Privacidad
 
@@ -136,7 +138,8 @@ Maxound **no envía** archivos, nombres, metadatos ni historial a ningún servid
 ## Estructura del repositorio
 
 ```text
-www/          Interfaz común y PWA (módulos ES sin dependencias)
+site/         Página del producto (portada, descargas, capturas)
+www/          Interfaz común y PWA, publicada en /app/ (módulos ES sin dependencias)
 rust/core     maxound-core · DSP portable: cola, decks, curvas, silencio, WSOLA, EQ
 rust/native   maxound-native · Symphonia, CPAL, SQLite, FFmpeg, FFT, historial, CLI
 rust/wasm     maxound-wasm · curvas de fundido para el navegador

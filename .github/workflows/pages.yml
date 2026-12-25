@@ -1,8 +1,8 @@
-name: Publicar PWA en GitHub Pages
+name: Publicar sitio y PWA en GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["www/**", "rust/core/**", "rust/wasm/**", ".github/workflows/pages.yml"]
+    paths: ["www/**", "site/**", "docs/img/screenshots/**", "docs/Maxound-Manual-de-usuario.pdf", "scripts/build-site.mjs", "rust/core/**", "rust/wasm/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,9 +28,11 @@ jobs:
       - name: Recompilar curvas DSP a WebAssembly
         run: cargo build --locked -p maxound-wasm --release --target wasm32-unknown-unknown && node scripts/copy-wasm.mjs
       - run: node scripts/check.mjs
+      - name: Armar portada, app en /app/, capturas y manual PDF
+        run: node scripts/build-site.mjs _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: www
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v5

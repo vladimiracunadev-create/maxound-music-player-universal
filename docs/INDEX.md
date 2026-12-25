@@ -1,13 +1,15 @@
 # Documentación de Maxound
 
-> Versión 0.2.0. Empieza por la sección que corresponda a lo que quieres hacer.
+> Versión 0.3.0. Empieza por la sección que corresponda a lo que quieres hacer.
 
 ## Para usar Maxound
 
 | Documento | Contenido |
 |---|---|
 | [INSTALLATION.md](INSTALLATION.md) | Instalar la edición web, escritorio, Android o iOS |
-| [USER_GUIDE.md](USER_GUIDE.md) | Manual completo de uso (también dentro de la app) |
+| [Página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) | Portada, pantallas y descargas directas para cada sistema |
+| [USER_GUIDE.md](USER_GUIDE.md) | Manual completo de uso con capturas de todas las pantallas (también dentro de la app) |
+| [Manual en PDF](Maxound-Manual-de-usuario.pdf) | El mismo manual, listo para descargar o imprimir |
 | [FAQ.md](FAQ.md) | Preguntas frecuentes |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Problemas habituales y cómo resolverlos |
 | [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md) | Qué funciona en cada plataforma y qué está verificado |
@@ -28,7 +30,7 @@
 
 | Documento | Contenido |
 |---|---|
-| [VALIDATION.md](VALIDATION.md) | Pruebas ejecutadas para 0.1.0, resultados y pendientes |
+| [VALIDATION.md](VALIDATION.md) | Pruebas ejecutadas por versión, resultados y pendientes |
 | [STABILITY_AUDIT.md](STABILITY_AUDIT.md) | Auditoría de estabilidad y correcciones previas a la publicación |
 
 ## Para contribuir

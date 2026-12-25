@@ -1,19 +1,48 @@
 import {L} from './i18n.js';
-import {themeById,visualType,VISUALS} from './themes.js';
+import {THEMES,themeById,visualType,VISUALS} from './themes.js';
 import {Visualizer} from './visualizer.js';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-const button=(label,fn)=>{const b=el('button','',label);b.type='button';b.onclick=fn;return b};
+const button=(label,fn,cls='')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
+const fsLabel=()=>document.fullscreenElement?L('Salir de pantalla completa','Exit fullscreen'):L('Pantalla completa','Fullscreen');
+// Visualization screen. Style and colour change with a single tap and are saved at once;
+// Settings keeps every option. Advanced view adds live data and fine controls.
 export function createVisualView(ctx){
- const root=el('section','visual-stage'),toolbar=el('div','visual-toolbar'),theme=themeById(ctx.preferences().skin);
- const themeName=el('strong','',L(theme.es,theme.en));const full=button(document.fullscreenElement?L('Salir de pantalla completa','Exit fullscreen'):L('Pantalla completa','Fullscreen'),async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else ctx.notice(L('Pantalla completa no disponible.','Fullscreen unavailable.'))}catch{ctx.notice(L('Pantalla completa no disponible.','Fullscreen unavailable.'))}finally{full.textContent=document.fullscreenElement?L('Salir de pantalla completa','Exit fullscreen'):L('Pantalla completa','Fullscreen')}});full.id='visualFullscreen';toolbar.append(themeName,button(L('Temas y pantalla','Themes & screen'),ctx.settings),full);
+ const advanced=ctx.preferences().uiMode==='advanced';
+ const root=el('section','visual-stage'+(advanced?' visual-advanced':'')),toolbar=el('div','visual-toolbar');
+ const themeName=el('strong','');const full=button(fsLabel(),async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else ctx.notice(L('Pantalla completa no disponible.','Fullscreen unavailable.'))}catch{ctx.notice(L('Pantalla completa no disponible.','Fullscreen unavailable.'))}finally{full.textContent=fsLabel()}});full.id='visualFullscreen';toolbar.append(themeName,button(L('Más ajustes','More settings'),ctx.settings),full);
  const details=el('div','visual-details'),now=el('div','visual-track'),artist=el('div','visual-artist'),timerBox=el('div','visual-timer-box'),clock=el('output','visual-clock'),clockLabel=el('span','visual-clock-label',L('Tiempo de ejercicio','Workout time')),running=el('span','visual-running');
- clock.id='visualElapsed';clock.setAttribute('aria-label',L('Tiempo acumulado de ejercicio','Accumulated workout time'));clock.setAttribute('aria-live','off');now.id='visualTrack';artist.id='visualArtist';running.id='visualRunning';timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,timerBox);
+ clock.id='visualElapsed';clock.setAttribute('aria-label',L('Tiempo acumulado de ejercicio','Accumulated workout time'));clock.setAttribute('aria-live','off');now.id='visualTrack';artist.id='visualArtist';running.id='visualRunning';
+ const order=button(ctx.orderText(),ctx.order,'order-state visual-order');order.id='visualOrder';
+ timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,order,timerBox);
  const display=el('div','visual-display'),canvas=el('canvas','visual-canvas'),info=el('div','visual-info'),caption=el('span','visual-caption'),source=el('span','visual-source');canvas.setAttribute('aria-hidden','true');canvas.id='visualCanvas';info.append(caption,source);display.append(canvas,info);
- root.append(toolbar,details,display);
+ // One-tap pickers.
+ const pickers=el('div','visual-pickers');
+ const styleRow=el('div','picker-row'),styleLabel=el('span','picker-label',L('Estilo','Style')),styles=el('div','picker-chips');styles.setAttribute('role','radiogroup');styles.setAttribute('aria-label',L('Estilo de visualización','Visualization style'));
+ for(const v of VISUALS){const b=button(L(v.es,v.en),()=>ctx.setVisual({visualizer:v.id}),'chip');b.dataset.visual=v.id;b.setAttribute('role','radio');styles.append(b)}
+ styleRow.append(styleLabel,styles);
+ const colorRow=el('div','picker-row'),colorLabel=el('span','picker-label',L('Color','Colour')),colors=el('div','picker-chips swatches');colors.setAttribute('role','radiogroup');colors.setAttribute('aria-label',L('Color y tema','Colour and theme'));
+ for(const t of THEMES){const b=button('',()=>ctx.setVisual({skin:t.id}),'swatch');b.dataset.skin=t.id;b.style.background=`linear-gradient(135deg,${t.accent},${t.secondary})`;b.title=L(t.es,t.en);b.setAttribute('aria-label',L(t.es,t.en));b.setAttribute('role','radio');colors.append(b)}
+ colorRow.append(colorLabel,colors);pickers.append(styleRow,colorRow);
+ // Advanced: intensity, smoothness and live data.
+ let live=null,strength=null,fps=null;
+ if(advanced){
+  const fine=el('div','picker-row');strength=el('input');strength.type='range';strength.min='15';strength.max='100';strength.step='5';strength.setAttribute('aria-label',L('Intensidad','Intensity'));strength.oninput=()=>ctx.setVisual({visualStrength:Number(strength.value)/100});
+  fps=el('div','picker-chips');for(const [q,label] of [['low','12 fps'],['balanced','20 fps'],['high','30 fps']]){const b=button(label,()=>ctx.setVisual({visualQuality:q}),'chip');b.dataset.quality=q;fps.append(b)}
+  const sLabel=el('label','picker-inline');sLabel.append(el('span','picker-label',L('Intensidad','Intensity')),strength);fine.append(sLabel,el('span','picker-label',L('Fluidez','Smoothness')),fps);pickers.append(fine);
+  live=el('dl','visual-live');
+ }
+ if(advanced){const side=el('div','visual-side');side.append(pickers,live);root.append(toolbar,details,display,side)}else root.append(toolbar,details,display,pickers);
+ const sync=()=>{const p=ctx.preferences(),t=themeById(p.skin);themeName.textContent=L(t.es,t.en);
+  for(const b of styles.children){const on=b.dataset.visual===p.visualizer;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on))}
+  for(const b of colors.children){const on=b.dataset.skin===p.skin;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on))}
+  if(strength)strength.value=String(Math.round(p.visualStrength*100));
+  if(fps)for(const b of fps.children)b.classList.toggle('selected',b.dataset.quality===p.visualQuality);
+  if(live){const d=ctx.live();live.replaceChildren();for(const [k,v] of d){live.append(el('dt','',k),el('dd','',v))}}};
+ sync();
  const renderer=new Visualizer(canvas,{preferences:ctx.preferences,playing:ctx.playing,signal:ctx.signal,source:ctx.source,status:(state,src)=>{
    const v=VISUALS.find(x=>x.id===visualType(ctx.preferences()));
    caption.textContent=state==='off'?L('Visualización desactivada','Visualizer off'):state==='paused'?L('En pausa · sin señal','Paused · no signal'):state==='unavailable'?L('Señal no disponible en este motor','Signal unavailable in this engine'):L(v?.es||'Espectro',v?.en||'Spectrum');
    source.textContent=state==='live'?src:'';
  }});
- return {root,renderer}
+ return {root,renderer,sync}
 }

@@ -1,6 +1,12 @@
 # Hoja de ruta
 
-> Estado al publicar **0.2.0** (24-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+> Estado al publicar **0.3.0** (25-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+
+## Hecho en 0.3.0
+
+- [x] **Migración a Symphonia 0.6**, comparada con una grabación de referencia (muestras y búsqueda idénticas).
+- [x] Carpetas por niveles, orden de escucha visible, tres vistas, visualización de un toque y bienvenida.
+- [x] Página del producto con descargas y manual en PDF.
 
 ## Hecho en 0.2.0
 
@@ -9,7 +15,7 @@
 - [x] Interfaz móvil adaptable, botón Atrás, márgenes del sistema e icono comercial.
 - [x] Capturas y auditoría automática de todas las pantallas.
 
-## 0.2.x — estabilización
+## 0.3.x — estabilización
 
 - [ ] Validar la ventana Tauri en Windows 11, macOS y Linux (arranque, selector, IPC, carátulas, restauración y salida).
 - [ ] Validar el APK en varios teléfonos: pantalla bloqueada, interrupciones, auriculares y batería.
@@ -18,7 +24,6 @@
 
 ## 0.3.0 — móvil autónomo y motor
 
-- [ ] **Migración a Symphonia 0.6** (nueva API de decodificación) con las pruebas de formatos actuales como red de seguridad.
 - [ ] **Cola nativa autónoma**: persistencia, repetición, aleatorio, controles y transición sin depender de la WebView.
 - [ ] Compilar iOS y corregir incompatibilidades reales del plugin y del build.
 - [ ] Limpieza controlada de copias en el sandbox de iOS al retirar canciones.

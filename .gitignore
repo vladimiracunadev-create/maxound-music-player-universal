@@ -16,3 +16,4 @@ test-results/
 /src-tauri/gen/
 .claude/
 *.log
+_site/

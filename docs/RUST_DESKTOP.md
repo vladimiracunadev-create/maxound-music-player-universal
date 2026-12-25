@@ -1,6 +1,6 @@
 # Edición de escritorio (Rust + Tauri 2)
 
-> Documento técnico de Maxound 0.2.0. Instalación resumida en [INSTALLATION.md](INSTALLATION.md#2-escritorio-rust--tauri-2).
+> Documento técnico de Maxound 0.3.0. Instalación resumida en [INSTALLATION.md](INSTALLATION.md#2-escritorio-rust--tauri-2).
 
 <p align="center"><img src="img/audio-pipeline.svg" alt="Cadena de audio del motor Rust: archivo, decodificador, decks, mezclador, EQ, ring SPSC y callback CPAL" width="900"></p>
 

@@ -11,7 +11,7 @@ const html=await readFile('www/index.html','utf8');for(const m of html.matchAll(
 for(const icon of manifest.icons||[])if(!await exists('www/'+icon.src))problems.push('manifest.json referencia un icono inexistente: '+icon.src);
 // Product version: VERSION is the single source of truth; every manifest must match it.
 const version=(await readFile('VERSION','utf8')).trim(),read=p=>readFile(p,'utf8'),tomlVersion=s=>(s.match(/^version\s*=\s*"([^"]+)"/m)||[])[1];
-const versions={'package.json':JSON.parse(await read('package.json')).version,'src-tauri/tauri.conf.json':JSON.parse(await read('src-tauri/tauri.conf.json')).version,'www/sections.js':((await read('www/sections.js')).match(/APP_VERSION='([^']+)'/)||[])[1],'www/sw.js':(sw.match(/CACHE='maxound-([^']+)'/)||[])[1],'CITATION.cff':((await read('CITATION.cff')).match(/^version:\s*"([^"]+)"/m)||[])[1]};
+const versions={'package.json':JSON.parse(await read('package.json')).version,'src-tauri/tauri.conf.json':JSON.parse(await read('src-tauri/tauri.conf.json')).version,'www/sections.js':((await read('www/sections.js')).match(/APP_VERSION='([^']+)'/)||[])[1],'www/sw.js':(sw.match(/CACHE='maxound-app-([^']+)'/)||[])[1],'CITATION.cff':((await read('CITATION.cff')).match(/^version:\s*"([^"]+)"/m)||[])[1]};
 for(const p of ['rust/core/Cargo.toml','rust/native/Cargo.toml','rust/wasm/Cargo.toml','src-tauri/Cargo.toml'])versions[p]=tomlVersion(await read(p));
 if(!/^\d+\.\d+\.\d+$/.test(version))problems.push('VERSION no es SemVer: '+version);
 for(const [p,v] of Object.entries(versions))if(v!==version)problems.push(p+' declara la versión '+v+'; VERSION dice '+version);

@@ -55,6 +55,17 @@ cargo check --manifest-path src-tauri/Cargo.toml   # si tocaste src-tauri/
 
 La integración continua ([verify.yml](.github/workflows/verify.yml)) ejecuta lo mismo en cada *push* y PR.
 
+### Capturas, manual en PDF y página del producto
+
+```bash
+pnpm serve                                              # en otra terminal
+node --experimental-websocket scripts/screenshots.mjs   # todas las pantallas + auditoría de diseño
+node scripts/manual-pdf.mjs                             # docs/USER_GUIDE.md → docs/Maxound-Manual-de-usuario.pdf
+node scripts/build-site.mjs                             # _site/: portada (site/), app en /app/, capturas y PDF
+```
+
+Si cambias una pantalla, regenera las capturas, revísalas a ojo y actualiza el manual. La auditoría detecta desbordes, controles fuera de la pantalla, textos cortados y ventanas que no caben. Para comparar una actualización del decodificador: `cargo run -p maxound-native --example decode_probe -- archivos…` antes y después.
+
 Las pruebas de navegador (`tests/smoke_*.py`) requieren Playwright para Python, Chromium y FFmpeg; cada script indica sus variables de entorno al inicio.
 
 ## Estilo

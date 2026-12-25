@@ -6,6 +6,29 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.3.0] — 2026-12-25
+
+Versión construida a partir de las pruebas reales en el celular durante el ejercicio.
+
+### Añadido
+- **Carpetas por niveles.** Pestañas Nivel 1, 2, 3…: el nivel 1 es la carpeta principal con todas las canciones y cada nivel siguiente muestra sus subcarpetas. Cada carpeta muestra su nombre completo (sin cortar), su ruta desde la raíz y cuántas canciones y subcarpetas tiene, y se reproduce en orden ▶ o en aleatorio ⇄. Al abrirla, la ruta permite subir de nivel con un toque. Antes del primer escaneo, la pantalla explica cómo empezar.
+- **Orden de escucha visible**: «⇄ Aleatorio · ↻ Repetir todo» o «→ En orden · Sin repetir» bajo la canción, en la cola y en Visualización. Al tocarlo se abre una ventana para elegir orden y repetición.
+- **Tres vistas** con un toque arriba de la pantalla, también en Configuración → Apariencia: **Sencilla** (reproductor clásico), **Completa** (la interfaz de siempre) y **Avanzada** (visualización grande con controles al lado y datos en vivo).
+- **Visualización con un toque**: filas de estilo (12 opciones) y de color (16 temas) que se aplican y guardan al instante. En la vista Avanzada se suman intensidad y fluidez.
+- **Bienvenida** de cinco pantallas la primera vez, que se puede volver a ver desde el Manual o Configuración.
+- **Página del producto** en GitHub Pages: portada comercial con gráficos SVG, pantallas, descargas directas de la última versión con recomendación según tu sistema, y manual en PDF. La aplicación web pasa a `/app/`.
+- **Manual de usuario en PDF** (`docs/Maxound-Manual-de-usuario.pdf`, también en cada release), generado con `scripts/manual-pdf.mjs`.
+- `examples/decode_probe.rs`: mide lo que entrega el decodificador para comparar actualizaciones.
+
+### Cambiado
+- **Decodificador Symphonia 0.6.1** (antes 0.5.5). Se comparó con una grabación de referencia en WAV, FLAC, OGG, MP3, AIFF y mono: muestras, duración y búsqueda idénticas. Ahora se leen también las etiquetas ID3 de MP3 y AIFF.
+- La caché de la PWA se llama `maxound-app-*`. Un *service worker* de retiro limpia la de las versiones anteriores, que vivían en la raíz del sitio.
+
+### Corregido
+- La pantalla del celular ya no puede ensancharse hacia los lados con títulos o rutas largas sin espacios.
+- Los nombres de carpeta ya no se cortan con puntos suspensivos.
+- Symphonia 0.6 dejó de leer las etiquetas `LIST/INFO` de los WAV; Maxound las lee por su cuenta.
+
 ## [0.2.0] — 2026-12-24
 
 Versión centrada en el uso real en el celular, la identidad visual y la calidad de cada pantalla.
@@ -93,6 +116,7 @@ Primera versión pública.
 - En móvil, la cola vive en JavaScript: el avance con la WebView suspendida no está garantizado.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
-[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.2.0...HEAD
+[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/tag/v0.1.0

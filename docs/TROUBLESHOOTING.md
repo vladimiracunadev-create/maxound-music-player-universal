@@ -1,6 +1,6 @@
 # Solución de problemas
 
-> Maxound 0.2.0. Si tu caso no aparece aquí, abre un [issue](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new/choose) con los datos que pide la plantilla.
+> Maxound 0.3.0. Si tu caso no aparece aquí, abre un [issue](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new/choose) con los datos que pide la plantilla.
 
 ## Web / PWA
 
@@ -34,7 +34,7 @@
 |---|---|
 | *Escanear* no encuentra música (Android) | Concede el permiso de música/audio en Ajustes → Apps → Maxound. |
 | No aparece la notificación (Android 13+) | Concede el permiso de notificaciones. |
-| La cola se detiene con la pantalla bloqueada | Limitación conocida de 0.2.0 (la cola depende de JavaScript). Usa el modo Normal a 1×. |
+| La cola se detiene con la pantalla bloqueada | Limitación conocida de 0.3.0 (la cola depende de JavaScript). Usa el modo Normal a 1×. |
 | El EQ no se aplica | En modo Normal nativo el EQ web no se aplica; cambia a un modo de mezcla y vuelve a seleccionar la pista. |
 | iOS: la app no ve mi carpeta de música | iOS no permite escaneo global: importa desde Archivos/iCloud. |
 

@@ -1,10 +1,11 @@
 # Instalación
 
-> Maxound 0.2.0. Elige la edición que necesitas; todas comparten la misma interfaz.
+> Maxound 0.3.0. Elige la edición que necesitas; todas comparten la misma interfaz.
 
 | Si quieres… | Usa | Tiempo |
 |---|---|---|
 | Probar ya, sin instalar nada | [Web en GitHub Pages](#1-web--pwa) | 1 min |
+| Descargar con un clic el instalador para tu equipo | [Página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#descargar) | 1–5 min |
 | Instalar desde una release (escritorio o APK) | [Instaladores](#0-instaladores-de-cada-versión) | 2–5 min |
 | Usarlo offline en cualquier equipo con navegador | [PWA instalada](#1-web--pwa) | 2 min |
 | El mejor audio en Windows, macOS o Linux | [Escritorio Rust](#2-escritorio-rust--tauri-2) | 15–30 min (compilación) |
@@ -13,11 +14,11 @@
 
 ## 0. Instaladores de cada versión
 
-Cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) incluye instaladores listos para Windows, macOS y Linux, y un APK de prueba para Android, compilados en GitHub Actions. Instrucciones por plataforma:
+Cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) incluye instaladores listos para Windows, macOS y Linux, y un APK de prueba para Android, compilados en GitHub Actions, y el manual de usuario en PDF. La [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#descargar) ofrece los mismos archivos con un botón por sistema y recomienda el tuyo. Instrucciones por plataforma:
 
 #### 🌐 Aplicación web (todas las plataformas, recomendada para empezar)
 
-1. Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/> en Chrome, Edge, Safari o Firefox.
+1. Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/> en Chrome, Edge, Safari o Firefox.
 2. Para instalarla: en Chrome/Edge pulsa el icono **Instalar** de la barra de direcciones (en el móvil: menú ⋮ → **Instalar aplicación** / **Añadir a pantalla de inicio**; en iPhone: Safari → **Compartir** → **Añadir a pantalla de inicio**).
 3. Pulsa **＋ Importar música** y elige tus archivos. Funciona sin conexión; la música queda solo en tu navegador.
 
@@ -77,7 +78,7 @@ Opcional para más formatos: instala `ffmpeg` con el gestor de paquetes de tu di
 
 ### Opción A — versión publicada
 
-Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/> en Chrome, Edge, Firefox o Safari. Para instalarla, usa *Instalar Maxound* en la barra de direcciones o *Añadir a pantalla de inicio* en el móvil. Después funciona sin conexión.
+Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/> en Chrome, Edge, Firefox o Safari. Para instalarla, usa *Instalar Maxound* en la barra de direcciones o *Añadir a pantalla de inicio* en el móvil. Después funciona sin conexión.
 
 Tu música se guarda **solo en tu navegador**, en ese origen. Nada se sube a GitHub ni a ningún servidor.
 

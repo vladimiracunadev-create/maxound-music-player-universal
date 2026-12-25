@@ -9,3 +9,11 @@ export function albumShuffle(tracks,random=Math.random){return shuffle(groups(tr
 export function formatTime(s){if(!Number.isFinite(s)||s<0)return '0:00';let n=Math.floor(s);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 export function reconcileQueue(queue,validIds){const ids=new Set(validIds);return queue.filter(id=>ids.has(id))}
 export function nextIndex(queue,cursor,direction,repeat){if(!queue.length)return -1;if(direction>0&&repeat==='one')return Math.max(0,cursor);let index=cursor+direction;if(index>=0&&index<queue.length)return index;if(repeat==='all')return index<0?queue.length-1:0;return -1}
+// Folder tree by depth. The prefix shared by every track is collapsed into a
+// single level-1 root (so "/home/ana/Música/..." starts at "Música"); each
+// folder at level N holds every track below it, so counts shrink with depth.
+export function folderParts(folder){return String(folder||unknown.folder).split(/[\\/]+/).filter(Boolean)}
+export function folderBase(tracks){let common=null;for(const t of tracks){const p=folderParts(t.folder);if(!common){common=p;continue}let i=0;while(i<common.length&&i<p.length&&common[i]===p[i])i++;common=common.slice(0,i);if(!common.length)break}return Math.max(0,(common?.length||0)-1)}
+export function folderLevels(tracks,base=folderBase(tracks)){const levels=[];for(const t of tracks){const rel=folderParts(t.folder).slice(base);for(let d=1;d<=rel.length;d++){const m=levels[d-1]||(levels[d-1]=new Map()),key=rel.slice(0,d).join('/');if(!m.has(key))m.set(key,{key,depth:d,name:rel[d-1],path:rel.slice(0,d),tracks:[],folders:new Set()});const g=m.get(key);g.tracks.push(t);if(d<rel.length)g.folders.add(rel[d])}}return levels.map(m=>[...m.values()].map(g=>({...g,subfolders:g.folders.size,folders:undefined})).sort((a,b)=>compare(a.key,b.key)))}
+export function folderRoot(tracks,base=folderBase(tracks)){const p=tracks.length?folderParts(tracks[0].folder).slice(0,base):[];return p.join('/')}
+export function folderOrder(tracks){return [...tracks].sort((a,b)=>compare(a.folder,b.folder)||(a.disc||1)-(b.disc||1)||(a.track||0)-(b.track||0)||compare(a.title,b.title))}

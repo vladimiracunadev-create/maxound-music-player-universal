@@ -1,6 +1,6 @@
 # Ediciones móviles (Android e iOS con Capacitor 7)
 
-> Documento técnico de Maxound 0.2.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
+> Documento técnico de Maxound 0.3.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
 
 El núcleo web es independiente. Los archivos de `native/` son el código de los plugins propios de Maxound; **no se distribuyen binarios** (APK, AAB o IPA). Capacitor 7 es la familia de versiones de referencia: valida la compatibilidad del SDK y del *toolchain* al instalar.
 
@@ -70,7 +70,7 @@ iOS no permite un barrido global del almacenamiento como Android.
 
 ## 4. PWA en el teléfono
 
-Puedes abrir o instalar la PWA en Android e iOS e importar música con el selector del navegador. El audio en segundo plano depende del sistema y del navegador; el escaneo global y el servicio nativo no están disponibles en la PWA. Para usarla desde otro dispositivo hace falta HTTPS (por ejemplo, la [versión publicada en GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)).
+Puedes abrir o instalar la PWA en Android e iOS e importar música con el selector del navegador. El audio en segundo plano depende del sistema y del navegador; el escaneo global y el servicio nativo no están disponibles en la PWA. Para usarla desde otro dispositivo hace falta HTTPS (por ejemplo, la [versión publicada en GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/)).
 
 ## 5. Pendientes antes de publicar en tiendas
 

@@ -1,6 +1,6 @@
 # Transiciones musicales: diseño e investigación
 
-> Documento técnico de Maxound 0.2.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#7-transiciones-entre-canciones).
+> Documento técnico de Maxound 0.3.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#8-transiciones-entre-canciones).
 
 <p align="center"><img src="img/crossfade.svg" alt="Curvas de crossfade suave y lineal entre una pista saliente y una entrante" width="900"></p>
 

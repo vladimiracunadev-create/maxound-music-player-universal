@@ -1,8 +1,19 @@
-# Validación · 0.2.0
+# Validación · 0.3.0
 
-> Resultados reales obtenidos el 24 de diciembre de 2026 para las versiones 0.1.0 y 0.2.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0, 0.2.0 y 0.3.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
-## 0. Novedades verificadas en 0.2.0
+## 0. Novedades verificadas en 0.3.0
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Symphonia 0.5.5 → 0.6.1 | `examples/decode_probe.rs` sobre WAV, FLAC, OGG Vorbis, MP3 (estéreo y mono), AIFF 24 bits y FLAC mono a 22 kHz, comparado con la grabación hecha con 0.5.5 | ✅ Mismo número de muestras, misma duración y el mismo nivel en cada bloque de 0,1 s (diferencia 0,000). La búsqueda a 1,5 s es idéntica, salvo OGG (diferencia de 0,0004 en el nivel). MP3 y AIFF ahora leen título y artista |
+| Etiquetas WAV con 0.6 | Prueba `wav_info_tags_are_read` | ✅ (0.6 dejó de leer `LIST/INFO`; Maxound lo lee por su cuenta) |
+| Motor Rust | `cargo test --workspace --features maxound-native/device,maxound-native/library` | ✅ 30/30, sin advertencias |
+| Pruebas Node | `node --test` | ✅ 69/69 (7 nuevas de carpetas por niveles) |
+| Todas las pantallas, incluidas las nuevas | `scripts/screenshots.mjs`: bienvenida, carpetas por niveles con nombres largos sin espacios y rutas profundas, orden de escucha, tres vistas y visualización de un toque | ✅ Auditoría sin problemas. Detectó y se corrigieron: selectores de estilo y color fuera de la pantalla, pestañas de nivel cortadas, controles de la vista Avanzada fuera de la vista y el selector de vistas ausente en Visualización y Configuración |
+| Página del producto | Armada con `scripts/build-site.mjs`, revisada en celular y escritorio | ✅ Descargas resueltas desde la última release |
+
+## 0.1. Novedades verificadas en 0.2.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|

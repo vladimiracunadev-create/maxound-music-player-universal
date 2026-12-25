@@ -1,19 +1,30 @@
-# Manual de usuario · Maxound 0.2.0
+# Manual de usuario · Maxound 0.3.0
 
-El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.2.0, con canciones de demostración generadas para la ocasión.
+El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.3.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
-**Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Biblioteca](#3-biblioteca) · [4. Reproducción y cola](#4-reproducción-y-cola) · [5. Menú de canción y metadatos](#5-menú-de-canción-y-metadatos) · [6. Listas](#6-listas-de-reproducción) · [7. Transiciones](#7-transiciones-entre-canciones) · [8. Velocidad, BPM y modos](#8-velocidad-bpm-y-modos) · [9. Ecualizador](#9-ecualizador) · [10. Visualización y temas](#10-visualización-y-temas) · [11. Pantalla activa](#11-pantalla-activa) · [12. Historial](#12-historial-de-escucha) · [13. Configuración](#13-configuración) · [14. Respaldo de biblioteca](#14-respaldo-de-biblioteca) · [15. Manual y Acerca de](#15-manual-y-acerca-de) · [16. Volver atrás y cerrar ventanas](#16-volver-atrás-y-cerrar-ventanas) · [17. Recuperación de errores](#17-recuperación-de-errores) · [18. Límites](#18-límites-prácticos)
+**Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador](#10-ecualizador) · [11. Visualización y temas](#11-visualización-y-temas) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
 
 ---
 
 ## 1. Primer inicio
 
 1. Abre Maxound. Los pasos para cada sistema están en [INSTALLATION.md](INSTALLATION.md) y en las notas de cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest):
-   - **Navegador (cualquier equipo):** <https://vladimiracunadev-create.github.io/maxound-music-player-universal/>. Puedes instalarla con *Instalar* o *Añadir a pantalla de inicio*.
+   - **Navegador (cualquier equipo):** abre la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) y pulsa **Abrir la app** (dirección directa: <https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/>). Puedes instalarla con *Instalar* o *Añadir a pantalla de inicio*.
    - **Escritorio:** instalador de Windows, macOS o Linux (en Chromebook, el `.deb` dentro de Linux).
    - **Android:** el APK de prueba de la release.
 2. Pulsa **＋ Importar música** y elige archivos (o una carpeta, si tu navegador lo permite). En Android también puedes pulsar **Escanear**.
 3. Toca una canción para reproducirla.
+
+### Bienvenida
+
+La primera vez que abres Maxound aparece una bienvenida de cinco pantallas cortas: cómo empezar, las carpetas por niveles, el orden de escucha, las tres vistas y la visualización. Pulsa **Siguiente**, **Anterior** o **Saltar**. Para volver a verla: **Manual de usuario → Ver bienvenida** o **Configuración → Apariencia e idioma → Ver bienvenida otra vez**.
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-bienvenida-1.jpg" alt="Bienvenida: cómo empezar" width="190"><br><sub>Cómo empezar</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-2.jpg" alt="Bienvenida: carpetas" width="190"><br><sub>Carpetas por niveles</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-4.jpg" alt="Bienvenida: vistas" width="190"><br><sub>Tres vistas</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-5.jpg" alt="Bienvenida: visualización" width="190"><br><sub>Visualización</sub></td>
+</tr></table>
 
 > **Dónde quedan tus canciones.** En la edición web se guarda una copia local en el navegador. En escritorio solo se guarda la ruta del archivo original. Android usa la biblioteca del sistema y iOS copia el archivo al espacio de la app. **Conserva siempre tus originales:** el navegador puede borrar datos si se limpia el sitio o falta espacio.
 
@@ -26,13 +37,14 @@ El manual también está dentro de la aplicación, en español e inglés (secci�
 
 | Zona | Celular | Escritorio |
 |---|---|---|
+| **Vista** | Selector **Sencilla · Completa · Avanzada** arriba de todo | Arriba, sobre el contenido |
 | **Navegación** | Barra superior deslizable: Canciones, Álbumes, Artistas, Carpetas, Favoritos, Listas, Visualización, Historial, Configuración, Manual y Acerca de | Columna izquierda, con Ecualizador y Biblioteca al final |
 | **Búsqueda e importación** | Bajo la navegación | Arriba, en el centro |
 | **Contenido** | Centro de la pantalla | Centro |
 | **Cola** | Botón **≡** del reproductor | Columna derecha siempre visible (en pantallas medianas, botón **≡**) |
 | **Reproductor** | Abajo, en cuatro filas: contador · canción y accesos rápidos · controles y posición · velocidad y modo | Abajo, en dos filas |
 
-En el reproductor del celular, **◖))** silencia, **⚙** abre Configuración y **≡** muestra la cola. En la última fila, **1×** abre la velocidad, **Modo** los modos de escucha, **◉** la visualización y **☀** la pantalla activa.
+Bajo el nombre de la canción está el **orden de escucha** (por ejemplo «→ En orden · Sin repetir»); ver [Orden de escucha](#orden-de-escucha). En el reproductor del celular, **◖))** silencia, **⚙** abre Configuración y **≡** muestra la cola. En la última fila, **1×** abre la velocidad, **Modo** los modos de escucha, **◉** la visualización y **☀** la pantalla activa.
 
 La barra del reproductor se adapta a su contenido. Si usas letra grande en el sistema, crece en vez de cortar el tiempo o la barra de posición, y el contenido nunca queda debajo de ella. En teléfonos con muesca o barra de gestos se respetan los márgenes del sistema.
 
@@ -41,19 +53,54 @@ La barra del reproductor se adapta a su contenido. Si usas letra grande en el si
 <td align="center"><img src="img/screenshots/tableta-biblioteca.jpg" alt="Tableta" width="260"><br><sub>Tableta</sub></td>
 </tr></table>
 
-## 3. Biblioteca
+## 3. Las tres vistas
+
+Arriba de la pantalla eliges la vista con un toque. El mismo ajuste está en **Configuración → Apariencia e idioma → Vista**. Cambiar de vista no borra canciones, listas, historial ni ajustes.
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-vista-sencilla.jpg" alt="Vista Sencilla" width="220"><br><sub>Sencilla</sub></td>
+<td align="center"><img src="img/screenshots/movil-canciones.jpg" alt="Vista Completa" width="220"><br><sub>Completa</sub></td>
+<td align="center"><img src="img/screenshots/movil-vista-avanzada.jpg" alt="Vista Avanzada" width="220"><br><sub>Avanzada</sub></td>
+</tr></table>
+
+| Vista | Para qué | Qué muestra |
+|---|---|---|
+| **Sencilla** | Escuchar sin distracciones, como en cualquier reproductor | Biblioteca, canción, controles, posición y orden de escucha. Oculta el contador, la velocidad, los modos, las transiciones, la visualización y el historial |
+| **Completa** | El uso diario con todas las funciones | Todo: contador de ejercicio, velocidad, BPM, modos, transiciones y accesos rápidos |
+| **Avanzada** | Entrenar o lucir la música | Abre Visualización en grande, con estilo y color de un toque, intensidad, fluidez y **datos en vivo**: orden, velocidad, BPM, transición, modo, posición y motor de audio |
+
+<p align="center"><img src="img/screenshots/escritorio-vista-avanzada.jpg" alt="Vista Avanzada en escritorio" width="85%"><br><sub>Vista Avanzada en escritorio: los controles quedan en una columna junto a la visualización</sub></p>
+
+## 4. Biblioteca
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-albumes.jpg" alt="Álbumes" width="200"><br><sub>Álbumes</sub></td>
 <td align="center"><img src="img/screenshots/movil-album-detalle.jpg" alt="Detalle de álbum" width="200"><br><sub>Detalle de un álbum</sub></td>
 <td align="center"><img src="img/screenshots/movil-artistas.jpg" alt="Artistas" width="200"><br><sub>Artistas</sub></td>
-<td align="center"><img src="img/screenshots/movil-carpetas.jpg" alt="Carpetas" width="200"><br><sub>Carpetas</sub></td>
 </tr></table>
 
 - **Canciones** muestra todas las pistas. Ordénalas por título, artista, álbum y pista, recientes o duración.
-- **Álbumes, Artistas y Carpetas** agrupan las pistas. Toca una tarjeta para ver su contenido y **← Volver** para regresar.
+- **Álbumes y Artistas** agrupan las pistas. Toca una tarjeta para ver su contenido y **← Volver** para regresar.
 - La **búsqueda** filtra por título, artista y álbum sin importar tildes ni mayúsculas.
-- **♫ Normal** abre las transiciones ([sección 7](#7-transiciones-entre-canciones)) y **⇄ Álbumes** mezcla por álbumes completos.
+- **♫ Normal** abre las transiciones ([sección 8](#8-transiciones-entre-canciones)) y **⇄ Álbumes** mezcla por álbumes completos.
+
+### Carpetas por niveles
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-carpetas.jpg" alt="Nivel 1" width="190"><br><sub>Nivel 1: la carpeta principal</sub></td>
+<td align="center"><img src="img/screenshots/movil-carpetas-nivel-2.jpg" alt="Nivel 2" width="190"><br><sub>Nivel 2: sus subcarpetas</sub></td>
+<td align="center"><img src="img/screenshots/movil-carpetas-nivel-3.jpg" alt="Nivel 3" width="190"><br><sub>Nivel 3</sub></td>
+<td align="center"><img src="img/screenshots/movil-carpeta-detalle.jpg" alt="Una carpeta abierta" width="190"><br><sub>Una carpeta abierta</sub></td>
+</tr></table>
+
+Las carpetas aparecen cuando hay música: en Android después de pulsar **Escanear**; en web y escritorio, al importar. Mientras no haya nada, la pantalla lo explica y ofrece el botón para empezar.
+
+- Las pestañas **Nivel 1, Nivel 2, Nivel 3…** muestran la profundidad. El número en cada pestaña indica cuántas carpetas hay en ese nivel.
+- **Nivel 1** es la carpeta principal y contiene **todas** las canciones. Si tu música está repartida en varias carpetas raíz (por ejemplo *Music* y *Download* en Android), cada una aparece en el nivel 1.
+- Cada nivel siguiente muestra las subcarpetas del anterior. Cada carpeta incluye también las canciones de sus subcarpetas, así que a mayor profundidad la cantidad de canciones baja o se mantiene.
+- Cada carpeta muestra su **nombre completo** (en varias líneas si es largo), su **ruta desde la raíz** (por ejemplo «Música › Acústico › Luna Ríos») y **cuántas canciones y subcarpetas** tiene. Arriba se indica la ruta base común, por ejemplo `/home/ana/`.
+- **▶** reproduce la carpeta en orden (por carpeta, disco y pista) y **⇄** en aleatorio, sin entrar en ella.
+- Al abrir una carpeta ves la ruta (cada parte se toca para subir de nivel), **▶ En orden**, **⇄ Aleatorio**, sus subcarpetas y sus canciones.
 
 ### Favoritos
 
@@ -65,7 +112,7 @@ La barra del reproductor se adapta a su contenido. Si usas letra grande en el si
 
 Toca **♡** junto a una canción, o en el reproductor, para marcarla. El corazón se rellena (**♥**) y la canción aparece en **Favoritos**. Vuelve a tocarlo para quitarla.
 
-## 4. Reproducción y cola
+## 5. Reproducción y cola
 
 <table><tr>
 <td width="34%" align="center"><img src="img/screenshots/movil-cola.jpg" alt="Cola en el celular" width="260"><br><sub>Cola en el celular</sub></td>
@@ -77,6 +124,20 @@ Toca **♡** junto a una canción, o en el reproductor, para marcarla. El coraz�
 - **Cola:** muestra la canción actual y las siguientes. **×** quita una pista y **Limpiar** vacía la cola. En el celular se cierra con **×** o con el botón **Atrás** del teléfono.
 - Las teclas multimedia, la pantalla de bloqueo y la notificación funcionan cuando la plataforma lo permite.
 
+### Orden de escucha
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-ventana-orden.jpg" alt="Ventana Orden de escucha" width="230"><br><sub>Ventana Orden de escucha</sub></td>
+<td align="center"><img src="img/screenshots/movil-orden-aleatorio.jpg" alt="Aleatorio activo" width="230"><br><sub>Aleatorio y repetir todo, visibles bajo la canción</sub></td>
+</tr></table>
+
+Siempre ves cómo avanza la música: bajo la canción que suena, en la cola y en Visualización aparece, por ejemplo, **«⇄ Aleatorio · ↻ Repetir todo»** o **«→ En orden · Sin repetir»**. Se resalta en color cuando el aleatorio o la repetición están activos. Tócalo para abrir **Orden de escucha** y elegir:
+
+- **Orden:** En orden o Aleatorio.
+- **Repetición:** Sin repetir, Todo (vuelve a empezar la cola) o Una (repite la canción).
+
+Los botones **⇄** y **↻** del reproductor siguen funcionando igual.
+
 ### Contador de ejercicio
 
 El reproductor muestra dos relojes:
@@ -86,7 +147,7 @@ El reproductor muestra dos relojes:
 
 Pulsa **Reiniciar** al empezar un entrenamiento nuevo: el contador vuelve a cero sin detener la música. El valor se conserva al recargar, pero no suma el tiempo con la aplicación cerrada. Puedes ocultarlo en Configuración.
 
-## 5. Menú de canción y metadatos
+## 6. Menú de canción y metadatos
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-ventana-menu-cancion.jpg" alt="Menú de canción" width="240"><br><sub>Menú ⋯ de una canción</sub></td>
@@ -101,7 +162,7 @@ El botón **⋯** de cada canción abre su menú:
 - **Editar metadatos:** título, artista, álbum, artista del álbum, carpeta, pista, disco, género y año. Solo cambia el índice de Maxound, **nunca el archivo**.
 - **Quitar de la biblioteca:** retira la pista de Maxound. **No borra el archivo original.**
 
-## 6. Listas de reproducción
+## 7. Listas de reproducción
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-listas.jpg" alt="Listas vacías" width="190"><br><sub>Sin listas</sub></td>
@@ -114,7 +175,7 @@ El botón **⋯** de cada canción abre su menú:
 2. Abre la lista y pulsa **Añadir canciones**. Cada canción que tocas se agrega al instante, desaparece de la lista de opciones y el contador **Añadidas** lo confirma. Puedes tocar varias seguidas, rápido: todas se guardan en orden. Usa el buscador para encontrarlas y **Terminar** para cerrar.
 3. Desde la lista puedes **Reproducir lista**, **Renombrar**, **Eliminar lista** (no borra las canciones) o quitar pistas desde su menú **⋯**.
 
-## 7. Transiciones entre canciones
+## 8. Transiciones entre canciones
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-ventana-transiciones.jpg" alt="Transiciones" width="240"><br><sub>Celular</sub></td>
@@ -131,7 +192,7 @@ Pulsa **♫ Normal** junto a la biblioteca o abre **Biblioteca → Transiciones 
 
 En Crossfade eliges la duración y la curva (**lineal** o **suave**). Con **Omitir silencios** se saltan los silencios del principio y del final. El audio original nunca se modifica, la pausa detiene ambas pistas y el contador no cuenta dos veces el solapamiento. Más detalle en [MIXING.md](MIXING.md).
 
-## 8. Velocidad, BPM y modos
+## 9. Velocidad, BPM y modos
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-ventana-velocidad.jpg" alt="Velocidad y BPM" width="240"><br><sub>Velocidad y BPM</sub></td>
@@ -151,7 +212,7 @@ Si conoces el BPM de una pista, escríbelo en **BPM original**: queda asociado a
 
 Pulsa **Modo** en el reproductor: **Simple, Ejercicio, Ejercicio veloz, Relajación o Mezcla continua**. Para crear uno propio, ajusta velocidad, tono, volumen, ecualizador, mezcla y repetición y pulsa **Guardar ajustes actuales como modo**. Cambiar de modo no borra biblioteca, historial, listas ni contador, y no cambia tema, idioma ni privacidad. Tabla completa en [TEMPO_AND_MODES.md](TEMPO_AND_MODES.md).
 
-## 9. Ecualizador
+## 10. Ecualizador
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-ventana-ecualizador.jpg" alt="Ecualizador" width="240"><br><sub>Celular</sub></td>
@@ -160,24 +221,25 @@ Pulsa **Modo** en el reproductor: **Simple, Ejercicio, Ejercicio veloz, Relajaci
 
 Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal, Acústico y Rock) y preamplificación contra la saturación. En escritorio se abre desde **Ecualizador**, en la columna izquierda. En el celular, desde **Configuración → Abrir ecualizador** o **Biblioteca → Ecualizador**.
 
-## 10. Visualización y temas
+## 11. Visualización y temas
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-visualizacion.jpg" alt="Visualización en el celular" width="240"><br><sub>Espectro, tema Clásico</sub></td>
 <td align="center"><img src="img/screenshots/escritorio-visualizacion-club.jpg" alt="Tema Discoteca" width="460"><br><sub>Tema Discoteca, espectro circular</sub></td>
 </tr><tr>
-<td align="center"><img src="img/screenshots/movil-tema-claro.jpg" alt="Tema claro" width="240"><br><sub>Apariencia clara</sub></td>
+<td align="center"><img src="img/screenshots/movil-visualizacion-un-toque.jpg" alt="Estilo y color con un toque" width="240"><br><sub>Estilo circular y color Discoteca, con un toque</sub></td>
 <td align="center"><img src="img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón" width="460"><br><sub>Tema Neón, barras de frecuencia</sub></td>
 </tr></table>
 
-- **Visualización** (en la navegación o con **◉**) muestra la canción, un contador grande y una de **11 visualizaciones** que reaccionan a la señal real: barras, espectro continuo, osciloscopio, circular, árbol fractal, espiral fractal, rejilla neón, cintas, LED, anillos y partículas. **Pantalla completa** amplía la vista.
+- **Visualización** (en la navegación o con **◉**) muestra la canción, el orden de escucha, un contador grande y una de **11 visualizaciones** que reaccionan a la señal real: barras, espectro continuo, osciloscopio, circular, árbol fractal, espiral fractal, rejilla neón, cintas, LED, anillos y partículas. **Pantalla completa** amplía la vista.
 - En **Configuración → Temas visuales y animaciones** eliges entre **16 diseños**: Clásico, Ejercicio, Ejercicio veloz, Ejercicio nocturno, Discoteca, Neón, Universo fractal, Psicodelia, Aurora, Océano, Retro 80, Vinilo, Estudio, Minimalista, Alto contraste y Cosmos. También eliges la visualización, su intensidad y su fluidez (12, 20 o 30 fps).
+- **Con un toque:** debajo de la visualización hay dos filas. **Estilo** cambia la visualización (Según tema, Desactivada, Barras, Espectro, Osciloscopio, Circular, Árbol y Espiral fractal, Rejilla neón, Cintas, LED, Anillos y Partículas) y **Color** cambia el tema con una muestra de cada uno. Se aplica y se guarda al instante. En la vista Avanzada también ajustas la intensidad y la fluidez.
 - La apariencia **clara, oscura o del sistema** es independiente del tema visual.
 - No hay destellos estroboscópicos y nunca se usa el micrófono.
 
 <p align="center"><img src="img/screenshots/escritorio-tema-claro.jpg" alt="Escritorio en apariencia clara" width="80%"><br><sub>Escritorio en apariencia clara</sub></p>
 
-## 11. Pantalla activa
+## 12. Pantalla activa
 
 <p align="center"><img src="img/screenshots/movil-ventana-pantalla-activa.jpg" alt="Pantalla activa" width="240"></p>
 
@@ -191,7 +253,7 @@ Pulsa **☀** en el reproductor o abre **Configuración → Pantalla activa**:
 
 El indicador muestra el estado real (activa, en espera, liberada o no disponible). **Reintentar solicitud** vuelve a pedirla. No cambia el brillo y puedes bloquear el equipo manualmente. En web requiere HTTPS o `localhost`.
 
-## 12. Historial de escucha
+## 13. Historial de escucha
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-historial.jpg" alt="Historial" width="240"><br><sub>Historial</sub></td>
@@ -207,7 +269,7 @@ Cada visita registra título, artista y álbum, fecha y hora de inicio y el tiem
 
 **Borrar historial** pide confirmación y no borra música, listas, contador ni preferencias. Desactivar **Registrar reproducciones** conserva los registros anteriores.
 
-## 13. Configuración
+## 14. Configuración
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-configuracion.jpg" alt="Configuración" width="200"><br><sub>Modos, apariencia e idioma</sub></td>
@@ -219,7 +281,7 @@ Cada visita registra título, artista y álbum, fecha y hora de inicio y el tiem
 - **Modos de escucha:** aplicar o gestionar modos.
 - **Apariencia e idioma:** español o inglés; oscuro, claro o sistema; mostrar u ocultar el contador.
 - **Temas visuales y animaciones:** tema, visualización, intensidad, calidad y animación continua.
-- **Pantalla activa:** la política de la [sección 11](#11-pantalla-activa).
+- **Pantalla activa:** la política de la [sección 12](#12-pantalla-activa).
 - **Escucha y reproducción:** velocidad, tono, volumen, orden, repetición, aleatorio, restaurar la última pista, transiciones, silencios y acceso al ecualizador.
 - **Formatos de audio:** qué códecs reconoce el motor en uso.
 - **Privacidad:** activar o desactivar el historial.
@@ -230,7 +292,7 @@ Pulsa **Guardar configuración** para aplicar los cambios. **Restablecer ajustes
 
 Instala **FFmpeg y ffprobe** para abrir Opus, WMA, WavPack, APE, AC3 y otros. En Debian, Ubuntu o ChromeOS: `sudo apt install ffmpeg`. En macOS y Windows, instálalo desde un paquete de confianza y déjalo en el `PATH`. Reinicia Maxound y comprueba **Configuración → Formatos de audio**. MP3, FLAC, WAV, AIFF, AAC, ALAC y Ogg Vorbis no necesitan FFmpeg.
 
-## 14. Respaldo de biblioteca
+## 15. Respaldo de biblioteca
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-ventana-biblioteca.jpg" alt="Biblioteca local" width="240"><br><sub>Celular</sub></td>
@@ -244,7 +306,7 @@ En escritorio, abre **Biblioteca** en la columna izquierda. En el celular, abre 
 - **Solicitar almacenamiento persistente** pide al navegador que no borre la biblioteca cuando falte espacio.
 - El historial se exporta aparte, desde **Historial**. No hay migración automática entre la edición web y la de escritorio.
 
-## 15. Manual y Acerca de
+## 16. Manual y Acerca de
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-manual.jpg" alt="Manual" width="240"><br><sub>Manual integrado</sub></td>
@@ -254,7 +316,7 @@ En escritorio, abre **Biblioteca** en la columna izquierda. En el celular, abre 
 
 **Manual de usuario** resume este documento dentro de la app, sin conexión. **Acerca de** muestra la versión, la fecha, los créditos, la licencia y el motor y la edición que estás usando: útil para reportar un problema.
 
-## 16. Volver atrás y cerrar ventanas
+## 17. Volver atrás y cerrar ventanas
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-tema-claro-ventana.jpg" alt="Ventana en el celular" width="240"><br><sub>En el celular, las ventanas suben desde abajo</sub></td>
@@ -270,7 +332,7 @@ Nunca quedas atrapado en una ventana:
 
 El botón **Atrás** de Android sigue este orden: primero cierra la ventana o la cola abierta, después vuelve de un álbum o lista a su sección, luego de cualquier sección a **Canciones** y, por último, deja Maxound en segundo plano **sin detener la música**.
 
-## 17. Recuperación de errores
+## 18. Recuperación de errores
 
 - **Una pista queda cargando:** pulsa **Cancelar carga** y elige otra.
 - **La biblioteca no inicia:** cierra otras pestañas de Maxound y pulsa **Reintentar inicio**. No borres tus datos.
@@ -279,7 +341,7 @@ El botón **Atrás** de Android sigue este orden: primero cierra la ventana o la
 
 Más casos en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-## 18. Límites prácticos
+## 19. Límites prácticos
 
 - En escritorio, el análisis de silencios necesita que la duración sea conocida y que el archivo admita búsqueda. En web se limita a archivos de hasta 10 minutos y 24 MiB.
 - En Android, el ecualizador, el crossfade y las velocidades distintas de 1× usan el motor web dentro de la app. En modo Normal nativo el ecualizador web no se aplica.

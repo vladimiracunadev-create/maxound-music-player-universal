@@ -30,7 +30,7 @@ async function demoTracks(){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ws,seq=0;const pending=new Map();
 async function connect(){
- for(let i=0;i<50;i++){try{const list=await (await fetch(`http://127.0.0.1:${port}/json`)).json();const page=list.find(t=>t.type==='page');if(page)return page.webSocketDebuggerUrl}catch{}await sleep(200)}
+ for(let i=0;i<200;i++){try{const list=await (await fetch(`http://127.0.0.1:${port}/json`)).json();const page=list.find(t=>t.type==='page');if(page)return page.webSocketDebuggerUrl}catch{}await sleep(200)}
  throw new Error('Chrome no respondió');
 }
 const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
@@ -67,6 +67,10 @@ try{
  await mkdir(out,{recursive:true});
  await viewport(390,844,true,3);
  await send('Page.navigate',{url:base});await sleep(2500);
+ // First-launch welcome: capture each step, then finish it.
+ for(let i=0;i<24&&!(await js(`Boolean(document.querySelector('.welcome'))`));i++)await sleep(250);
+ for(let k=1;k<=6&&(await js(`document.getElementById('dialog').open&&Boolean(document.querySelector('.welcome'))`));k++){await viewport(390,844,true,2);await shot('movil-bienvenida-'+k);await js(`[...document.querySelectorAll('.welcome-nav button')].pop().click()`);await sleep(500)}
+ await viewport(390,844,true,3);
  // Import the sample tracks through the real file input.
  const files=(await readdir(samples)).filter(f=>/\.(wav|mp3|flac|ogg|m4a)$/i.test(f)).map(f=>path.join(samples,f));
  if(!files.length)throw new Error('Sin audios en '+samples);
@@ -75,6 +79,9 @@ try{
  for(let attempt=1;;attempt++){try{const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector:'#fileInput'});await send('DOM.setFileInputFiles',{nodeId,files});break}catch(e){if(attempt>=5)throw e;await sleep(700)}}
  for(let i=0;i<120&&!(await js(`/Importadas/.test(document.getElementById('status').textContent)&&document.getElementById('cancelImport').hidden`));i++)await sleep(500);
  await sleep(800);
+ // Realistic folder tree (and one very long name) to exercise folder levels and overflow.
+ await js(`new Promise((ok,ko)=>{const r=indexedDB.open('maxound-library-v1');r.onerror=()=>ko(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('tracks','readwrite'),st=tx.objectStore('tracks');const F={'Luna Ríos':'Música/Acústico/Luna Ríos/Mareas (edición de aniversario)','Los Andes Trío':'Música/Acústico/Folclore andino/Los Andes Trío','Mar Adentro':'Música/Rock/Mar Adentro','Pulso 180':'Música/Entrenamiento/Carrera_de_larga_distancia_intervalos_2026'};const q=st.getAll();q.onsuccess=()=>{for(const t of q.result){t.folder=F[t.artist]||'Música';if(t.title==='Respira')t.title='Respira_versión_extendida_remasterizada_para_enfriamiento_final';st.put(t)}};tx.oncomplete=()=>ok(true);tx.onerror=()=>ko(tx.error)}})`);
+ await send('Page.reload');await sleep(2500);
  await js(`document.querySelector('.trackrow .track-title')?.click()`);await sleep(2500);
  await js(`document.getElementById('status').hidden=true`);
  const closeAll=()=>js(`(()=>{const d=document.getElementById('dialog');if(d.open)d.close();document.getElementById('queuePanel').classList.remove('open');return true})()`);
@@ -95,7 +102,8 @@ try{
   await tryStep('favoritos',async()=>{await view('Canciones');if(prefix==='movil'){await view('Favoritos');await s('favoritos-vacio')}await view('Canciones');await rowButton('Favorito',0,true);await rowButton('Favorito',2,true);await view('Favoritos');await s('favoritos')});
   await tryStep('albumes',async()=>{await view('Álbumes');await s('albumes');await click('.group-card');await sleep(500);await s('album-detalle')});
   await tryStep('artistas',async()=>{await view('Artistas');await s('artistas')});
-  await tryStep('carpetas',async()=>{await view('Carpetas');await s('carpetas')});
+  await tryStep('carpetas',async()=>{await view('Carpetas');await s('carpetas');await clickText('.level-tabs button','Nivel 2');await sleep(400);await s('carpetas-nivel-2');await clickText('.level-tabs button','Nivel 3');await sleep(400);await s('carpetas-nivel-3');await click('.folder-open');await sleep(500);await s('carpeta-detalle')});
+  await tryStep('orden',async()=>{await view('Canciones');await click('#orderState');await s('ventana-orden');await dialogButton('Aleatorio');await dialogButton('Todo');await closeAll();await s('orden-aleatorio');await click('#orderState');await dialogButton('En orden');await dialogButton('Sin repetir');await closeAll()});
   await tryStep('listas',async()=>{
    await view('Listas');await s('listas');
    await click('#newPlaylist');await sleep(300);
@@ -108,7 +116,9 @@ try{
    await js(`(()=>{const r=[...document.querySelectorAll('.playlist-add-results button')].slice(0,3);r.forEach(b=>b.click());return r.length})()`);await sleep(300);
    await closeAll();await sleep(300);await s('lista-detalle');
   });
-  await tryStep('visualizacion',async()=>{await setPref(['spectrum','spectrum']);await view('Visualización',2000);await s('visualizacion')});
+  await tryStep('visualizacion',async()=>{await setPref(['spectrum','spectrum']);await view('Visualización',2000);await s('visualizacion');await click('.picker-chips [data-visual="radial"]');await click('.swatches [data-skin="club"]');await sleep(1500);await s('visualizacion-un-toque');await click('.picker-chips [data-visual="spectrum"]');await click('.swatches [data-skin="classic"]')});
+  await tryStep('vista sencilla',async()=>{await click('#uiMode [data-ui="simple"]');await sleep(700);await s('vista-sencilla')});
+  await tryStep('vista avanzada',async()=>{await click('#uiMode [data-ui="advanced"]');await sleep(2200);await s('vista-avanzada');await click('#uiMode [data-ui="full"]');await sleep(500)});
   await tryStep('historial',async()=>{await view('Historial');await s('historial');await clickText('#content button','Borrar historial');await sleep(300);await s('ventana-borrar-historial');await closeAll()});
   await tryStep('configuracion',async()=>{await view('Configuración');await s('configuracion');await js(`window.scrollTo(0,document.body.scrollHeight*0.45)`);await s('configuracion-2');await js(`window.scrollTo(0,0)`);await clickText('#content button','Restablecer ajustes');await sleep(300);await s('ventana-restablecer');await closeAll()});
   await tryStep('manual',async()=>{await view('Manual de usuario');await s('manual')});

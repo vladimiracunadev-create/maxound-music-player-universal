@@ -59,7 +59,7 @@ En escritorio, sí. En web y móvil depende del sistema y del navegador; en Andr
 ## Plataformas
 
 **En el celular, ¿cómo salgo de una ventana?**
-Con **×**, tocando fuera de la ventana o con el botón **Atrás** del teléfono. En Android, Atrás cierra primero la ventana, luego vuelve a la sección anterior y, en la pantalla principal, deja Maxound en segundo plano sin cortar la música. Detalle en el [manual](USER_GUIDE.md#16-volver-atrás-y-cerrar-ventanas).
+Con **×**, tocando fuera de la ventana o con el botón **Atrás** del teléfono. En Android, Atrás cierra primero la ventana, luego vuelve a la sección anterior y, en la pantalla principal, deja Maxound en segundo plano sin cortar la música. Detalle en el [manual](USER_GUIDE.md#17-volver-atrás-y-cerrar-ventanas).
 
 **¿Hay instaladores?**
 Sí. Cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) trae instaladores de Windows (`.msi`/`.exe`), macOS (`.dmg` universal) y Linux (`.deb`/`.rpm`/`.AppImage`), y un APK de prueba para Android, con instrucciones por plataforma. No están firmados, así que el sistema avisará la primera vez. iPhone y iPad usan la aplicación web.

@@ -18,6 +18,7 @@ Toda release publicada en GitHub **debe** incluir:
 2. **Tabla de descargas** con cada archivo y su plataforma.
 3. **Instrucciones de instalación para cada edición** (web, Chromebook, Android, iPhone/iPad, Windows, macOS y Linux), con los avisos de seguridad esperables por no estar firmada.
 4. **Verificación** realizada para esa versión y **limitaciones conocidas**.
+5. El **manual de usuario en PDF** (`docs/Maxound-Manual-de-usuario.pdf`) adjunto, regenerado con `node scripts/manual-pdf.mjs` y con las capturas al día.
 
 La plantilla está en [`.github/RELEASE_TEMPLATE.md`](../.github/RELEASE_TEMPLATE.md) y el bloque de instalación vigente, abajo. Al publicar la release, los workflows `desktop-build.yml` y `android-build.yml` compilan y **adjuntan automáticamente** los instaladores; también pueden lanzarse a mano con la etiqueta como parámetro.
 
@@ -25,7 +26,7 @@ La plantilla está en [`.github/RELEASE_TEMPLATE.md`](../.github/RELEASE_TEMPLAT
 
 ### 🌐 Aplicación web (todas las plataformas, recomendada para empezar)
 
-1. Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/> en Chrome, Edge, Safari o Firefox.
+1. Abre <https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/> en Chrome, Edge, Safari o Firefox.
 2. Para instalarla: en Chrome/Edge pulsa el icono **Instalar** de la barra de direcciones (en el móvil: menú ⋮ → **Instalar aplicación** / **Añadir a pantalla de inicio**; en iPhone: Safari → **Compartir** → **Añadir a pantalla de inicio**).
 3. Pulsa **＋ Importar música** y elige tus archivos. Funciona sin conexión; la música queda solo en tu navegador.
 
@@ -120,5 +121,6 @@ La versión del producto debe coincidir en **todos** estos archivos:
    gh release create vx.y.z --title "Maxound x.y.z" --notes-file notas.md   # notas.md según .github/RELEASE_TEMPLATE.md
    ```
 
+   gh release upload vx.y.z docs/Maxound-Manual-de-usuario.pdf          # manual en PDF
 9. Al publicarse la *release*, `desktop-build.yml` y `android-build.yml` adjuntan los instaladores. Comprueba que estén todos: `gh release view vx.y.z`.
 10. La edición web se publica sola en GitHub Pages con cada *push* a `main` (`pages.yml`).
