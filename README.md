@@ -131,7 +131,9 @@ pnpm test        # pruebas Node: biblioteca, mezcla, sesión, historial, perfile
 pnpm rust:test   # pruebas Cargo del motor: DSP, tempo, silencio, FFT, catálogo SQLite, historial, formatos
 ```
 
-Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.4.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust estable y Rust 1.89 + WebAssembly + `cargo audit` de vulnerabilidades) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.4.1 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+
+**Seguridad del repositorio:** alertas de seguridad de Dependabot y correcciones automáticas activas (GitHub avisa de cada CVE nuevo y abre un PR con la versión corregida), actualizaciones mensuales de Rust y GitHub Actions, auditoría `cargo audit` contra RustSec en cada *push*, y detección de secretos con bloqueo al subirlos. Detalle y cómo reportar una vulnerabilidad en [SECURITY.md](SECURITY.md).
 
 ## Privacidad
 

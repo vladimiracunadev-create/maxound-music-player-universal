@@ -50,6 +50,7 @@ Fuera de alcance: vulnerabilidades en navegadores, WebViews o sistemas operativo
 ## Dependencias y vulnerabilidades conocidas
 
 - Cada *push* y PR ejecuta **`cargo audit`** ([verify.yml](.github/workflows/verify.yml)) sobre el motor (`Cargo.lock`) y la app de escritorio (`src-tauri/Cargo.lock`) contra la base [RustSec](https://rustsec.org/), que recoge los CVE de crates de Rust. Una vulnerabilidad conocida hace fallar la verificación.
+- La **detección de secretos** de GitHub está activa, con **bloqueo al subir** claves o tokens.
 - Las **alertas de seguridad de Dependabot** y sus **correcciones automáticas** están activas: GitHub avisa de un CVE nuevo en las dependencias y abre un PR con la versión corregida.
 - Dependabot propone actualizaciones de Rust y de GitHub Actions cada mes. La edición web no usa dependencias de terceros.
 - Historial: **0.4.1** corrigió CVE-2026-119375 (RUSTSEC-2026-0459) en el SQLite incluido en la app de escritorio.
