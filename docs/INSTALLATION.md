@@ -1,6 +1,6 @@
 # Instalación
 
-> Maxound 0.4.0. Elige la edición que necesitas; todas comparten la misma interfaz.
+> Maxound 0.4.1. Elige la edición que necesitas; todas comparten la misma interfaz.
 
 | Si quieres… | Usa | Tiempo |
 |---|---|---|
@@ -100,7 +100,7 @@ Abre <http://localhost:4173>. Para otro puerto: `PORT=8080 pnpm dev`. El servido
 
 ## 2. Escritorio (Rust + Tauri 2)
 
-Requisitos: Rust estable **1.92+** (instálalo con [rustup](https://rustup.rs/); el Rust de Debian 13 es 1.85 y solo alcanza para el motor), Node.js 20+, pnpm y las dependencias del sistema:
+Requisitos: Rust estable **1.92+** (instálalo con [rustup](https://rustup.rs/); el Rust de Debian 13 es 1.85 y no alcanza: el motor necesita 1.89), Node.js 20+, pnpm y las dependencias del sistema:
 
 **Debian / Ubuntu / ChromeOS (Crostini)**
 

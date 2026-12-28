@@ -1,8 +1,17 @@
-# Validación · 0.4.0
+# Validación · 0.4.1
 
-> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0 a 0.4.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0 a 0.4.1. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
-## 0. Novedades verificadas en 0.4.0
+## 0. Seguridad verificada en 0.4.1
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Vulnerabilidades conocidas antes | Consulta a OSV.dev (incluye RustSec) de los 131 paquetes del motor y los 430 de la app de escritorio | ⚠️ 1 aviso: CVE-2026-119375 en libsqlite3-sys 0.38.2 |
+| Vulnerabilidades conocidas después | Misma consulta con rusqlite 0.44 / libsqlite3-sys 0.41 | ✅ 0 avisos en ambos |
+| Motor con la nueva versión mínima | Job `msrv` de CI con Rust 1.89 y job `core` con Rust estable | ✅ (ver ejecución de la release) |
+| Auditoría automática | Job `audit` de CI con `cargo audit` | ✅ |
+
+## 0.1. Novedades verificadas en 0.4.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -11,7 +20,7 @@
 | Todas las pantallas | `scripts/screenshots.mjs`: 97 capturas, nuevas de modos (espejo, estela), filas de opciones, título largo, vista Sencilla con su Configuración y vista Avanzada con su barra | ✅ Auditoría sin problemas. La revisión a ojo detectó y se corrigieron: botones de la barra Avanzada sin forma, nombre de archivo repetido cuando ya contiene el título, leyenda de Visualización que no cambiaba con el estilo y avisos de estado en las capturas |
 | Títulos | Canción con título de 60 caracteres sin espacios en la barra, la cola, las listas y Visualización | ✅ Se ve completo en varias líneas, sin «…» |
 
-## 0.1. Correcciones verificadas en 0.3.1
+## 0.2. Correcciones verificadas en 0.3.1
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -20,7 +29,7 @@
 | Pruebas Node y verificación | `node --test`, `node scripts/check.mjs` | ✅ 69/69 · versión 0.3.1 en todos los manifiestos |
 | Cierre desde Recientes en Android | Compilación del APK en CI | ✅ Compila. La prueba en el teléfono queda pendiente |
 
-## 0.2. Novedades verificadas en 0.3.0
+## 0.3. Novedades verificadas en 0.3.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -31,7 +40,7 @@
 | Todas las pantallas, incluidas las nuevas | `scripts/screenshots.mjs`: bienvenida, carpetas por niveles con nombres largos sin espacios y rutas profundas, orden de escucha, tres vistas y visualización de un toque | ✅ Auditoría sin problemas. Detectó y se corrigieron: selectores de estilo y color fuera de la pantalla, pestañas de nivel cortadas, controles de la vista Avanzada fuera de la vista y el selector de vistas ausente en Visualización y Configuración |
 | Página del producto | Armada con `scripts/build-site.mjs`, revisada en celular y escritorio | ✅ Descargas resueltas desde la última release |
 
-## 0.3. Novedades verificadas en 0.2.0
+## 0.4. Novedades verificadas en 0.2.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|

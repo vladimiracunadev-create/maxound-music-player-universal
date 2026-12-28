@@ -32,7 +32,7 @@ jobs:
       - name: Comprobaciones y tests web
         run: node scripts/copy-wasm.mjs && node scripts/check.mjs && node --test tests/*.test.mjs
   msrv:
-    # El motor declara rust-version 1.85 (Debian 13). Detecta dependencias que exigen
+    # El motor declara rust-version 1.89. Detecta dependencias que exigen
     # un Rust más nuevo, que el job con la versión estable no ve.
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -42,9 +42,22 @@ jobs:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: '1.85'
+          toolchain: '1.89'
       - uses: Swatinem/rust-cache@v2
       - name: Dependencias del sistema
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
-      - name: Compilar y probar con Rust 1.85
+      - name: Compilar y probar con Rust 1.89
         run: cargo test --locked --workspace --features maxound-native/device,maxound-native/library
+  audit:
+    # Vulnerabilidades conocidas (RustSec / CVE) en las dependencias de Rust.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - name: Auditoría del motor
+        run: cargo audit
+      - name: Auditoría de la app de escritorio
+        run: cargo audit --file src-tauri/Cargo.lock

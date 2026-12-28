@@ -1,4 +1,4 @@
-# Manual de usuario · Maxound 0.4.0
+# Manual de usuario · Maxound 0.4.1
 
 El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.4.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 

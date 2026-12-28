@@ -1,6 +1,6 @@
 # Edición de escritorio (Rust + Tauri 2)
 
-> Documento técnico de Maxound 0.4.0. Instalación resumida en [INSTALLATION.md](INSTALLATION.md#2-escritorio-rust--tauri-2).
+> Documento técnico de Maxound 0.4.1. Instalación resumida en [INSTALLATION.md](INSTALLATION.md#2-escritorio-rust--tauri-2).
 
 <p align="center"><img src="img/audio-pipeline.svg" alt="Cadena de audio del motor Rust: archivo, decodificador, decks, mezclador, EQ, ring SPSC y callback CPAL" width="900"></p>
 
@@ -42,7 +42,7 @@ Integrados (Symphonia): MP1/MP2/MP3, FLAC, WAV/PCM, AIFF, Ogg Vorbis, AAC/M4A, A
 | **macOS** (Apple Silicon o Intel) | Xcode Command Line Tools (`xcode-select --install`) |
 | **Windows 10/11** | Visual Studio Build Tools con *Desktop development with C++*, WebView2 y Rust MSVC |
 
-En todos: Node.js 20+ con pnpm y Rust estable. El motor (`rust/`) compila con **Rust 1.85** (el de Debian 13); la aplicación Tauri necesita **Rust 1.92 o superior** por las versiones actuales de Tauri, WebKitGTK y wry. Si tu distribución trae un Rust más antiguo, instala la versión estable con [rustup](https://rustup.rs/).
+En todos: Node.js 20+ con pnpm y Rust estable. El motor (`rust/`) compila con **Rust 1.89+**; la aplicación Tauri necesita **Rust 1.92 o superior** por las versiones actuales de Tauri, WebKitGTK y wry. Si tu distribución trae un Rust más antiguo, instala la versión estable con [rustup](https://rustup.rs/).
 
 ```bash
 sudo apt update

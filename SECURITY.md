@@ -4,8 +4,8 @@
 
 | Versión | Soporte |
 |---|---|
-| 0.1.x | ✅ Correcciones de seguridad |
-| < 0.1 | ❌ No publicada |
+| 0.4.x | ✅ Correcciones de seguridad |
+| < 0.4 | ❌ Actualiza a la última versión |
 
 ## Cómo reportar una vulnerabilidad
 
@@ -46,5 +46,11 @@ Fuera de alcance: vulnerabilidades en navegadores, WebViews o sistemas operativo
 - **FFmpeg sin shell:** se invoca sin intérprete de comandos, con protocolos limitados a archivos locales y *pipes*, y sin argumentos derivados de etiquetas.
 - **Servidor de desarrollo:** `scripts/serve.mjs` escucha solo en `127.0.0.1`, rechaza rutas fuera de `www/` y envía `X-Content-Type-Options: nosniff`.
 - **Originales intactos:** ningún flujo escribe en los archivos de música del usuario; el render WAV se niega a sobrescribir.
+
+## Dependencias y vulnerabilidades conocidas
+
+- Cada *push* y PR ejecuta **`cargo audit`** ([verify.yml](.github/workflows/verify.yml)) sobre el motor (`Cargo.lock`) y la app de escritorio (`src-tauri/Cargo.lock`) contra la base [RustSec](https://rustsec.org/), que recoge los CVE de crates de Rust. Una vulnerabilidad conocida hace fallar la verificación.
+- Dependabot propone actualizaciones de Rust y de GitHub Actions cada mes. La edición web no usa dependencias de terceros.
+- Historial: **0.4.1** corrigió CVE-2026-119375 (RUSTSEC-2026-0459) en el SQLite incluido en la app de escritorio.
 
 Ver también [PRIVACY.md](PRIVACY.md).

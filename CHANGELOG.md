@@ -6,6 +6,16 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.4.1] — 2026-12-28
+
+### Seguridad
+- **CVE-2026-119375** (RUSTSEC-2026-0459): el SQLite incluido en la app de escritorio (libsqlite3-sys 0.38, SQLite 3.53) podía devolver memoria sin inicializar al abrir una base de datos manipulada junto a su archivo `-wal`. Riesgo bajo en Maxound (la biblioteca la escribe solo la propia app), pero se corrige con **rusqlite 0.44 / libsqlite3-sys 0.41** (SQLite ≥ 3.54). No afecta a la app web ni al APK.
+- Nueva prueba en la integración continua: **`cargo audit`** sobre el motor y la app de escritorio, que falla si aparece una vulnerabilidad conocida.
+
+### Cambiado
+- El motor Rust pasa a **Rust 1.89** como versión mínima (antes 1.85) para poder usar las versiones corregidas. sha2 sube a 0.11.3. Dependabot vuelve a proponer todas las versiones.
+- Dependencias indirectas actualizadas (cc, syn, thiserror, wasm-bindgen y otras).
+
 ## [0.4.0] — 2026-12-28
 
 ### Añadido
@@ -140,7 +150,8 @@ Primera versión pública.
 - En móvil, la cola vive en JavaScript: el avance con la WebView suspendida no está garantizado.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
-[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.0...HEAD
+[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.2.0...v0.3.0

@@ -1,6 +1,11 @@
 # Hoja de ruta
 
-> Estado al publicar **0.4.0** (28-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+> Estado al publicar **0.4.1** (28-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+
+## Hecho en 0.4.1
+
+- [x] Corregida CVE-2026-119375 en el SQLite incluido (rusqlite 0.44).
+- [x] Auditoría de vulnerabilidades (`cargo audit`) en cada *push*.
 
 ## Hecho en 0.4.0
 

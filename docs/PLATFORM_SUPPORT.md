@@ -1,6 +1,6 @@
 # Estado por plataforma
 
-> Maxound 0.4.0. Qué está implementado, qué está verificado y qué falta probar en hardware real.
+> Maxound 0.4.1. Qué está implementado, qué está verificado y qué falta probar en hardware real.
 
 <p align="center"><img src="img/platforms.svg" alt="Matriz de funciones por edición con su estado de verificación" width="900"></p>
 

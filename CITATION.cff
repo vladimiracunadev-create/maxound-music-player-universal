@@ -6,7 +6,7 @@ type: software
 authors:
   - given-names: "Vladimir Bernardo"
     family-names: "Acuña Valdebenito"
-version: "0.4.0"
+version: "0.4.1"
 date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/vladimiracunadev-create/maxound-music-player-universal"

@@ -1,6 +1,6 @@
 # Solución de problemas
 
-> Maxound 0.4.0. Si tu caso no aparece aquí, abre un [issue](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new/choose) con los datos que pide la plantilla.
+> Maxound 0.4.1. Si tu caso no aparece aquí, abre un [issue](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new/choose) con los datos que pide la plantilla.
 
 ## Web / PWA
 
@@ -22,7 +22,7 @@
 |---|---|
 | `cargo` falla con *glib-2.0* o *webkit2gtk* | Instala las dependencias de sistema de [INSTALLATION.md](INSTALLATION.md#2-escritorio-rust--tauri-2). |
 | `alsa-sys` no compila | `sudo apt install libasound2-dev pkg-config`. |
-| `rustc X is not supported by the following packages` | El motor necesita Rust 1.85+ y la app Tauri 1.92+. Instala o actualiza con [rustup](https://rustup.rs/) (`rustup update stable`). |
+| `rustc X is not supported by the following packages` | El motor necesita Rust 1.89+ y la app Tauri 1.92+. Instala o actualiza con [rustup](https://rustup.rs/) (`rustup update stable`). |
 | No suena en Crostini | Activa el audio de Linux en la configuración de ChromeOS y comprueba `aplay -l`. |
 | Opus/WMA no se abren | Instala FFmpeg y ffprobe, asegúrate de que estén en el `PATH` y reinicia Maxound. |
 | Una canción movida ya no suena | El escritorio guarda rutas; vuelve a importarla. |

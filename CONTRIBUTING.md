@@ -25,7 +25,7 @@ Toda contribución debe respetarlos:
 | Para trabajar en… | Necesitas |
 |---|---|
 | Interfaz web | Node.js 20+ (pnpm opcional) |
-| Motor Rust | Rust 1.85+ y, en Linux, `libasound2-dev pkg-config` |
+| Motor Rust | Rust 1.89+ (instálalo con [rustup](https://rustup.rs/); el de Debian 13 es 1.85) y, en Linux, `libasound2-dev pkg-config` |
 | Escritorio Tauri | Rust 1.92+ y dependencias de [RUST_DESKTOP.md](docs/RUST_DESKTOP.md#2-requisitos-por-sistema) |
 | Android / iOS | Android Studio + JDK 21 / Xcode ([MOBILE_SETUP.md](docs/MOBILE_SETUP.md)) |
 
@@ -53,7 +53,7 @@ pnpm rust:test             # pruebas del motor Rust (device + library)
 cargo check --manifest-path src-tauri/Cargo.toml   # si tocaste src-tauri/
 ```
 
-La integración continua ([verify.yml](.github/workflows/verify.yml)) ejecuta lo mismo en cada *push* y PR, y además compila y prueba el motor con Rust 1.85, la versión mínima declarada: una dependencia que exija un Rust más nuevo falla ahí aunque pase con la versión estable.
+La integración continua ([verify.yml](.github/workflows/verify.yml)) ejecuta lo mismo en cada *push* y PR, y además compila y prueba el motor con Rust 1.89, la versión mínima declarada, y revisa vulnerabilidades conocidas con `cargo audit`: una dependencia que exija un Rust más nuevo falla ahí aunque pase con la versión estable.
 
 ### Capturas, manual en PDF y página del producto
 
