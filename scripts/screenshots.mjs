@@ -47,7 +47,7 @@ const AUDIT=`(()=>{const W=innerWidth,H=innerHeight,out=[];const vis=e=>{const s
   if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).textOverflow!=='ellipsis')out.push('texto cortado en botón: '+e.textContent.trim().slice(0,40));}
  const d=document.getElementById('dialog');if(d.open){const r=d.getBoundingClientRect();if(r.bottom>H+1||r.top<-1)out.push('la ventana no cabe en la pantalla');const c=d.querySelector('.dialog-heading button').getBoundingClientRect();if(c.top<0||c.bottom>H)out.push('el botón cerrar no es visible');}
  return out})()`;
-async function shot(name){await sleep(500);for(const x of await js(AUDIT))issues.push(name+': '+x);const {data}=await send('Page.captureScreenshot',{format:'jpeg',quality:80});await writeFile(path.join(out,name+'.jpg'),Buffer.from(data,'base64'));console.log('  ✓',name+'.jpg')}
+async function shot(name){await sleep(500);await js(`(()=>{const s=document.getElementById('status');if(s)s.hidden=true;return true})()`);for(const x of await js(AUDIT))issues.push(name+': '+x);const {data}=await send('Page.captureScreenshot',{format:'jpeg',quality:80});await writeFile(path.join(out,name+'.jpg'),Buffer.from(data,'base64'));console.log('  ✓',name+'.jpg')}
 const click=sel=>js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)throw new Error('no ${sel}');e.click();return true})()`);
 const clickText=(sel,text)=>js(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>x.textContent.includes(${JSON.stringify(text)}));if(!e)throw new Error('no ${text}');e.click();return true})()`);
 // Changes real preferences from the Settings view and saves them. `pairs`: [[probe option, value], …]
@@ -117,8 +117,13 @@ try{
    await closeAll();await sleep(300);await s('lista-detalle');
   });
   await tryStep('visualizacion',async()=>{await setPref(['spectrum','spectrum']);await view('Visualización',2000);await s('visualizacion');await click('.picker-chips [data-visual="radial"]');await click('.swatches [data-skin="club"]');await sleep(1500);await s('visualizacion-un-toque');await click('.picker-chips [data-visual="spectrum"]');await click('.swatches [data-skin="classic"]')});
-  await tryStep('vista sencilla',async()=>{await click('#uiMode [data-ui="simple"]');await sleep(700);await s('vista-sencilla')});
-  await tryStep('vista avanzada',async()=>{await click('#uiMode [data-ui="advanced"]');await sleep(2200);await s('vista-avanzada');await click('#uiMode [data-ui="full"]');await sleep(500)});
+  await tryStep('visualizacion modos',async()=>{await click('.picker-chips [data-visual="bands"]');await sleep(300);await click('[data-mode="mirror"]');await click('[data-palette="fire"]');await sleep(1500);await s('visualizacion-modo-espejo');
+   await click('.picker-chips [data-visual="stars"]');await sleep(300);await click('[data-mode="trail"]');await click('[data-palette="rainbow"]');await sleep(1800);await s('visualizacion-estela');
+   await js(`document.querySelector('.visual-pickers').scrollIntoView({block:'start'});true`);await sleep(400);await s('visualizacion-opciones');await js(`window.scrollTo(0,0);true`);
+   await click('[data-mode="main"]');await click('[data-palette="theme"]');await click('.picker-chips [data-visual="bands"]');await click('[data-mode="main"]');await click('[data-palette="theme"]');await click('.picker-chips [data-visual="spectrum"]')});
+  await tryStep('titulo largo',async()=>{await view('Canciones');await clickText('.trackrow .track-title','Respira');await sleep(1200);await s('titulo-largo');await view('Visualización',1500);await s('visualizacion-titulo-largo')});
+  await tryStep('vista sencilla',async()=>{await view('Canciones');await click('#uiMode [data-ui="simple"]');await sleep(700);await s('vista-sencilla');await view('Configuración');await s('configuracion-sencilla');await view('Canciones')});
+  await tryStep('vista avanzada',async()=>{await click('#uiMode [data-ui="advanced"]');await sleep(900);await s('vista-avanzada');await view('Visualización',2200);await s('vista-avanzada-visualizacion');await view('Canciones');await click('#uiMode [data-ui="full"]');await sleep(500)});
   await tryStep('historial',async()=>{await view('Historial');await s('historial');await clickText('#content button','Borrar historial');await sleep(300);await s('ventana-borrar-historial');await closeAll()});
   await tryStep('configuracion',async()=>{await view('Configuración');await s('configuracion');await js(`window.scrollTo(0,document.body.scrollHeight*0.45)`);await s('configuracion-2');await js(`window.scrollTo(0,0)`);await clickText('#content button','Restablecer ajustes');await sleep(300);await s('ventana-restablecer');await closeAll()});
   await tryStep('manual',async()=>{await view('Manual de usuario');await s('manual')});

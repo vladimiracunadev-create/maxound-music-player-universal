@@ -62,6 +62,12 @@ El reproductor de Android, que usa Maxound para las canciones escaneadas, no ent
 **¿Cómo cierro Maxound en Android?**
 Quítala de Recientes o toca **Cerrar** en su notificación: la música se detiene y la notificación desaparece. Si solo sales con Inicio, la música sigue sonando a propósito.
 
+**¿Qué cambia entre las vistas Sencilla, Completa y Avanzada?**
+Cuánto muestra toda la app. Sencilla es un reproductor clásico con lo esencial y ajustes básicos; Completa es la interfaz de siempre; Avanzada suma una barra con transición, velocidad, ecualizador, modos y cola. Cambiar de vista no borra nada.
+
+**¿Por qué a veces veo el nombre del archivo debajo del título?**
+Aparece cuando el archivo dice algo que el título no, por ejemplo título «Track 01» y archivo `pista_07.mp3`. En la vista Avanzada se ve siempre.
+
 ## Plataformas
 
 **En el celular, ¿cómo salgo de una ventana?**

@@ -1,6 +1,6 @@
-# Manual de usuario · Maxound 0.3.1
+# Manual de usuario · Maxound 0.4.0
 
-El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.3.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
+El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.4.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
 **Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador](#10-ecualizador) · [11. Visualización y temas](#11-visualización-y-temas) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
 
@@ -55,21 +55,26 @@ La barra del reproductor se adapta a su contenido. Si usas letra grande en el si
 
 ## 3. Las tres vistas
 
-Arriba de la pantalla eliges la vista con un toque. El mismo ajuste está en **Configuración → Apariencia e idioma → Vista**. Cambiar de vista no borra canciones, listas, historial ni ajustes.
+Arriba de la pantalla eliges con un toque **cuánto muestra toda la app**, no solo la visualización. El mismo ajuste está en **Configuración → Apariencia e idioma → Vista**. Cambiar de vista no borra canciones, listas, historial ni ajustes: solo muestra u oculta.
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-vista-sencilla.jpg" alt="Vista Sencilla" width="220"><br><sub>Sencilla</sub></td>
 <td align="center"><img src="img/screenshots/movil-canciones.jpg" alt="Vista Completa" width="220"><br><sub>Completa</sub></td>
-<td align="center"><img src="img/screenshots/movil-vista-avanzada.jpg" alt="Vista Avanzada" width="220"><br><sub>Avanzada</sub></td>
+<td align="center"><img src="img/screenshots/movil-vista-avanzada.jpg" alt="Vista Avanzada" width="220"><br><sub>Avanzada, con la barra de controles</sub></td>
 </tr></table>
 
 | Vista | Para qué | Qué muestra |
 |---|---|---|
-| **Sencilla** | Escuchar sin distracciones, como en cualquier reproductor | Biblioteca, canción, controles, posición y orden de escucha. Oculta el contador, la velocidad, los modos, las transiciones, la visualización y el historial |
-| **Completa** | El uso diario con todas las funciones | Todo: contador de ejercicio, velocidad, BPM, modos, transiciones y accesos rápidos |
-| **Avanzada** | Entrenar o lucir la música | Abre Visualización en grande, con estilo y color de un toque, intensidad, fluidez y **datos en vivo**: orden, velocidad, BPM, transición, modo, posición y motor de audio |
+| **Sencilla** | Escuchar sin distracciones, como en cualquier reproductor | Biblioteca, canción, anterior · reproducir · siguiente, tiempo, aleatorio, repetición y volumen. Oculta el contador de ejercicio, la velocidad, los modos, las transiciones, la visualización y el historial. **Configuración** muestra solo los ajustes básicos |
+| **Completa** | El uso diario con todas las funciones | La interfaz de siempre: contador de ejercicio, velocidad, BPM, modos, transiciones y accesos rápidos |
+| **Avanzada** | Tener todo a mano | Todo lo de Completa más una **barra de controles** sobre la biblioteca: transición de un toque, velocidad (0,9× a 1,5× y BPM), ecualizador, modos y cola. Las listas muestran siempre el nombre del archivo. En Visualización suma intensidad, fluidez y **datos en vivo** |
 
-<p align="center"><img src="img/screenshots/escritorio-vista-avanzada.jpg" alt="Vista Avanzada en escritorio" width="85%"><br><sub>Vista Avanzada en escritorio: los controles quedan en una columna junto a la visualización</sub></p>
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-configuracion-sencilla.jpg" alt="Configuración en vista Sencilla" width="220"><br><sub>Configuración en Sencilla: solo lo básico</sub></td>
+<td align="center"><img src="img/screenshots/movil-vista-avanzada-visualizacion.jpg" alt="Visualización en vista Avanzada" width="220"><br><sub>Visualización en Avanzada</sub></td>
+</tr></table>
+
+<p align="center"><img src="img/screenshots/escritorio-vista-avanzada.jpg" alt="Vista Avanzada en escritorio" width="85%"><br><sub>Vista Avanzada en escritorio: la barra de controles queda sobre la biblioteca</sub></p>
 
 ## 4. Biblioteca
 
@@ -182,7 +187,9 @@ El botón **⋯** de cada canción abre su menú:
 <td align="center"><img src="img/screenshots/escritorio-ventana-transiciones.jpg" alt="Transiciones en escritorio" width="460"><br><sub>Escritorio</sub></td>
 </tr></table>
 
-Pulsa **♫ Normal** junto a la biblioteca o abre **Biblioteca → Transiciones musicales**:
+**Con un toque:** en Visualización y en la vista Avanzada hay una fila **Transición** con Normal, Sin pausa y Mezcla de 3, 5, 8 o 12 s. **Ajustar…** abre la ventana completa; si eliges otra duración, el botón la muestra (por ejemplo «⚙ Mezcla 6 s»).
+
+Para el ajuste fino pulsa **♫ Normal** junto a la biblioteca o abre **Biblioteca → Transiciones musicales**:
 
 | Modo | Qué hace |
 |---|---|
@@ -229,11 +236,24 @@ Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal,
 </tr><tr>
 <td align="center"><img src="img/screenshots/movil-visualizacion-un-toque.jpg" alt="Estilo y color con un toque" width="240"><br><sub>Estilo circular y color Discoteca, con un toque</sub></td>
 <td align="center"><img src="img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón" width="460"><br><sub>Tema Neón, barras de frecuencia</sub></td>
+</tr><tr>
+<td align="center"><img src="img/screenshots/movil-visualizacion-modo-espejo.jpg" alt="Barras en espejo con colores Fuego" width="240"><br><sub>Barras, modo Espejo, colores Fuego</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-visualizacion-estela.jpg" alt="Partículas con estela arcoíris" width="460"><br><sub>Partículas, modo Estela, colores Arcoíris</sub></td>
+</tr><tr>
+<td align="center"><img src="img/screenshots/movil-visualizacion-opciones.jpg" alt="Filas de estilo, modo, colores, tema y transición" width="240"><br><sub>Estilo, modo, colores, tema y transición</sub></td>
+<td align="center"><img src="img/screenshots/movil-visualizacion-titulo-largo.jpg" alt="Título largo completo" width="240"><br><sub>Título largo completo, también sobre la animación</sub></td>
 </tr></table>
 
 - **Visualización** (en la navegación o con **◉**) muestra la canción, el orden de escucha, un contador grande y una de **11 visualizaciones** que reaccionan a la señal real: barras, espectro continuo, osciloscopio, circular, árbol fractal, espiral fractal, rejilla neón, cintas, LED, anillos y partículas. **Pantalla completa** amplía la vista.
 - En **Configuración → Temas visuales y animaciones** eliges entre **16 diseños**: Clásico, Ejercicio, Ejercicio veloz, Ejercicio nocturno, Discoteca, Neón, Universo fractal, Psicodelia, Aurora, Océano, Retro 80, Vinilo, Estudio, Minimalista, Alto contraste y Cosmos. También eliges la visualización, su intensidad y su fluidez (12, 20 o 30 fps).
-- **Con un toque:** debajo de la visualización hay dos filas. **Estilo** cambia la visualización (Según tema, Desactivada, Barras, Espectro, Osciloscopio, Circular, Árbol y Espiral fractal, Rejilla neón, Cintas, LED, Anillos y Partículas) y **Color** cambia el tema con una muestra de cada uno. Se aplica y se guarda al instante. En la vista Avanzada también ajustas la intensidad y la fluidez.
+- **Con un toque:** debajo de la visualización hay cinco filas que se aplican y se guardan al instante:
+  - **Estilo:** Según tema, Desactivada, Barras, Espectro, Osciloscopio, Circular, Árbol y Espiral fractal, Rejilla neón, Cintas, LED, Anillos y Partículas.
+  - **Modo:** el principal y otros más llamativos, propios de cada estilo: espejo y picos brillantes en barras y LED; espejo y neón en el espectro; relleno y neón en el circular; bosque y neón en el árbol fractal; neón y estela en osciloscopio, cintas, anillos, espiral, rejilla y partículas.
+  - **Colores:** el degradado de esa visualización: Del tema, Fuego, Océano, Neón, Atardecer, Aurora, Hielo, Oro, Monocromo o Arcoíris. Cada estilo recuerda su modo y sus colores.
+  - **Tema:** los colores de toda la app, con una muestra de cada uno de los 16 temas.
+  - **Transición:** Normal, Sin pausa o Mezcla de 3, 5, 8 o 12 s.
+- En la vista Avanzada también ajustas la intensidad y la fluidez.
+- **El título se ve completo**, sin cortes, arriba de la pantalla y también sobre la animación, para leerlo aunque bajes. Si el archivo se llama distinto que la canción, verás también su nombre (por ejemplo `pista_07.mp3`).
 - **Si la visualización no se mueve en el celular:** las canciones escaneadas suenan con el reproductor de Android, que cuida la batería y la reproducción con la pantalla bloqueada pero no comparte las frecuencias del audio. La pantalla lo explica y ofrece **Activar visualización real**: con un toque, Maxound reproduce con el motor web, que sí las entrega. Con la pantalla bloqueada puede ser menos fiable; se desactiva en **Configuración → Visual → WebAudio visual en móvil**. En pausa, la visualización queda quieta hasta que pulses ▶.
 - La apariencia **clara, oscura o del sistema** es independiente del tema visual.
 - No hay destellos estroboscópicos y nunca se usa el micrófono.

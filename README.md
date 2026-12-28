@@ -6,7 +6,7 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.3.1-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.4.0-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
@@ -37,6 +37,8 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <p align="center"><img src="docs/img/features.svg" alt="Funciones: biblioteca local, ecualizador, mezcla real, velocidad y BPM, contador de ejercicio, temas y visualizaciones, pantalla activa, privacidad" width="100%"></p>
 
 ## Funciones
+
+**Novedades 0.4** — Las vistas **Sencilla, Completa y Avanzada cambian toda la app** (de un reproductor clásico a todos los controles en pantalla), **cada visualización tiene su modo y sus colores** en degradado, **transición con un toque** y **títulos completos** con el nombre del archivo.
 
 **Novedades 0.3** — **Carpetas por niveles** (nivel 1 con todas las canciones, luego subcarpetas con ruta completa y número de canciones, en orden o aleatorio), **orden de escucha siempre visible**, **tres vistas** de un toque (Sencilla, Completa y Avanzada), **visualización con estilo y color de un toque**, bienvenida la primera vez, decodificador Symphonia 0.6 y [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) con descargas y [manual en PDF](https://vladimiracunadev-create.github.io/maxound-music-player-universal/Maxound-Manual-de-usuario.pdf).
 
@@ -77,7 +79,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <img src="docs/img/screenshots/escritorio-albumes.jpg" alt="Álbumes en escritorio" width="49%"> <img src="docs/img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón en escritorio" width="49%">
 </p>
 
-<sub>Edición web 0.3.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
+<sub>Edición web 0.4.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
 
 ## Empezar en un minuto
 
@@ -119,7 +121,7 @@ Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST
 
 <p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
 
-En 0.3.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+En 0.4.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
 
 ## Calidad
 
@@ -129,7 +131,7 @@ pnpm test        # pruebas Node: biblioteca, mezcla, sesión, historial, perfile
 pnpm rust:test   # pruebas Cargo del motor: DSP, tempo, silencio, FFT, catálogo SQLite, historial, formatos
 ```
 
-Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.3.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust + WebAssembly) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.4.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
 
 ## Privacidad
 

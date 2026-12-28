@@ -75,9 +75,9 @@ async function releases() {
 
 function views() {
   const data = {
-    sencilla: ['screenshots/movil-vista-sencilla.jpg', 'Sencilla', 'Como cualquier reproductor: carátula, canción, controles y tu biblioteca. Sin contadores ni ajustes a la vista.'],
+    sencilla: ['screenshots/movil-vista-sencilla.jpg', 'Sencilla', 'Un reproductor clásico en toda la app: biblioteca, canción y controles. Sin contadores, velocidad ni ajustes técnicos a la vista.'],
     completa: ['screenshots/movil-canciones.jpg', 'Completa', 'Todas las funciones a mano: contador de ejercicio, velocidad, BPM, modos de escucha, transiciones y accesos rápidos.'],
-    avanzada: ['screenshots/movil-vista-avanzada.jpg', 'Avanzada', 'Visualización grande, estilo y color con un toque, intensidad, fluidez y datos en vivo de lo que suena.'],
+    avanzada: ['screenshots/movil-vista-avanzada.jpg', 'Avanzada', 'Todos los controles en pantalla: transición y velocidad de un toque, ecualizador, modos y cola, más datos en vivo en la visualización.'],
   };
   const img = document.getElementById('viewShot'), text = document.getElementById('viewText');
   for (const b of document.querySelectorAll('.view-tabs button')) {

@@ -39,7 +39,7 @@ public class ScanService extends Service {
     if(old!=null&&old.optLong("modified")==modified&&old.optLong("size")==size)item=old;else{
       String folder=str(c,"relative_path");if(folder.isEmpty()){String path=str(c,"_data");int slash=path.lastIndexOf('/');folder=slash>=0?path.substring(0,slash):"Música";}
       String title=str(c,"title");if(title.isEmpty())title=str(c,"_display_name");
-      item=new JSONObject().put("id",id).put("uri",uri).put("title",title).put("artist",str(c,"artist")).put("album",str(c,"album")).put("albumArtist",str(c,"album_artist")).put("folder",folder).put("duration",num(c,"duration")/1000.0).put("track",packed%1000).put("disc",Math.max(num(c,"disc_number"),packed/1000)).put("modified",modified).put("size",size);
+      item=new JSONObject().put("id",id).put("uri",uri).put("title",title).put("file",str(c,"_display_name")).put("artist",str(c,"artist")).put("album",str(c,"album")).put("albumArtist",str(c,"album_artist")).put("folder",folder).put("duration",num(c,"duration")/1000.0).put("track",packed%1000).put("disc",Math.max(num(c,"disc_number"),packed/1000)).put("modified",modified).put("size",size);
     }
     result.put(item);count++;if(count%50==0){Events.send(this,"scanProgress",new JSONObject().put("count",count));getSystemService(NotificationManager.class).notify(1002,notification(count+" archivos encontrados"));}
   }}

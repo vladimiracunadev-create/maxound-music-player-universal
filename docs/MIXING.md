@@ -1,6 +1,6 @@
 # Transiciones musicales: diseño e investigación
 
-> Documento técnico de Maxound 0.3.1. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#8-transiciones-entre-canciones).
+> Documento técnico de Maxound 0.4.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#8-transiciones-entre-canciones).
 
 <p align="center"><img src="img/crossfade.svg" alt="Curvas de crossfade suave y lineal entre una pista saliente y una entrante" width="900"></p>
 
@@ -13,6 +13,8 @@
 | **Crossfade** | La pista entrante empieza hasta *T* segundos antes del final efectivo de la saliente (1–20 s). Durante *T* **ambas suenan de verdad**: la saliente baja y la entrante sube. |
 
 **Eliminar silencios** es una opción independiente: calcula límites de reproducción para los extremos silenciosos. No modifica el archivo, no elimina graves ni recorta silencios internos. Viene desactivada.
+
+**Con un toque (0.4.0):** la fila *Transición* de Visualización y de la vista Avanzada aplica Normal, Sin pausa o Crossfade de 3, 5, 8 o 12 s con la misma ruta que la ventana (`setMix` en `www/app.js`). Con el motor nativo de Android el cambio rige desde la próxima canción.
 
 ## 2. Curvas
 

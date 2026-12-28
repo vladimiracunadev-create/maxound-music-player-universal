@@ -1,5 +1,5 @@
 import {L} from './i18n.js';
-import {THEMES,themeById,visualType,VISUALS} from './themes.js';
+import {THEMES,themeById,visualType,VISUALS,PALETTES,visualModes,visualStyle} from './themes.js';
 import {Visualizer} from './visualizer.js';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const button=(label,fn,cls='')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
@@ -13,11 +13,14 @@ export function createVisualView(ctx){
  const details=el('div','visual-details'),now=el('div','visual-track'),artist=el('div','visual-artist'),timerBox=el('div','visual-timer-box'),clock=el('output','visual-clock'),clockLabel=el('span','visual-clock-label',L('Tiempo de ejercicio','Workout time')),running=el('span','visual-running');
  clock.id='visualElapsed';clock.setAttribute('aria-label',L('Tiempo acumulado de ejercicio','Accumulated workout time'));clock.setAttribute('aria-live','off');now.id='visualTrack';artist.id='visualArtist';running.id='visualRunning';
  const order=button(ctx.orderText(),ctx.order,'order-state visual-order');order.id='visualOrder';
- timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,order,timerBox);
+ const file=el('div','visual-file');file.id='visualFile';
+ timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,file,order,timerBox);
  const display=el('div','visual-display'),canvas=el('canvas','visual-canvas'),info=el('div','visual-info'),caption=el('span','visual-caption'),source=el('span','visual-source');canvas.setAttribute('aria-hidden','true');canvas.id='visualCanvas';info.append(caption,source);
  // Explains an empty canvas in plain words and, on the phone, offers the fix in one tap.
  const hint=el('div','visual-hint'),hintText=el('p',''),hintAction=button(L('Activar visualización real','Turn on live visualization'),()=>ctx.enableLive?.(),'primary');hint.hidden=true;hint.setAttribute('role','status');hint.append(hintText,hintAction);
- display.append(canvas,hint,info);
+ // The song name stays on the visualization itself, so it is visible after scrolling.
+ const overlay=el('div','visual-now');overlay.id='visualNow';overlay.setAttribute('aria-hidden','true');
+ display.append(canvas,hint,overlay,info);
  // One-tap pickers.
  const pickers=el('div','visual-pickers');
  const styleRow=el('div','picker-row'),styleLabel=el('span','picker-label',L('Estilo','Style')),styles=el('div','picker-chips');styles.setAttribute('role','radiogroup');styles.setAttribute('aria-label',L('Estilo de visualización','Visualization style'));
@@ -25,7 +28,15 @@ export function createVisualView(ctx){
  styleRow.append(styleLabel,styles);
  const colorRow=el('div','picker-row'),colorLabel=el('span','picker-label',L('Color','Colour')),colors=el('div','picker-chips swatches');colors.setAttribute('role','radiogroup');colors.setAttribute('aria-label',L('Color y tema','Colour and theme'));
  for(const t of THEMES){const b=button('',()=>ctx.setVisual({skin:t.id}),'swatch');b.dataset.skin=t.id;b.style.background=`linear-gradient(135deg,${t.accent},${t.secondary})`;b.title=L(t.es,t.en);b.setAttribute('aria-label',L(t.es,t.en));b.setAttribute('role','radio');colors.append(b)}
- colorRow.append(colorLabel,colors);pickers.append(styleRow,colorRow);
+ colorRow.append(colorLabel,colors);
+ // Per-visualization options: mode (main or more striking) and its own gradient.
+ const modeRow=el('div','picker-row'),modes=el('div','picker-chips');modes.setAttribute('role','radiogroup');modes.setAttribute('aria-label',L('Modo de esta visualización','Mode of this visualization'));modeRow.append(el('span','picker-label',L('Modo','Mode')),modes);
+ const palRow=el('div','picker-row'),pals=el('div','picker-chips swatches');pals.setAttribute('role','radiogroup');pals.setAttribute('aria-label',L('Colores de esta visualización','Colours of this visualization'));palRow.append(el('span','picker-label',L('Colores','Colours')),pals);
+ const setStyle=patch=>{const p=ctx.preferences(),type=visualType(p);ctx.setVisual({visualStyles:{...(p.visualStyles||{}),[type]:{...visualStyle(p,type),...patch}}})};
+ for(const pal of PALETTES){const b=button('',()=>setStyle({palette:pal.id}),'swatch palette');b.dataset.palette=pal.id;if(pal.stops)b.style.background=`linear-gradient(135deg,${pal.stops.join(',')})`;b.title=L(pal.es,pal.en);b.setAttribute('aria-label',L(pal.es,pal.en));b.setAttribute('role','radio');pals.append(b)}
+ colorLabel.textContent=L('Tema','Theme');
+ pickers.append(styleRow,modeRow,palRow,colorRow);
+ if(ctx.quickMix){const mixRow=el('div','picker-row');mixRow.append(el('span','picker-label',L('Transición','Transition')),ctx.quickMix());pickers.append(mixRow)}
  // Advanced: intensity, smoothness and live data.
  let live=null,strength=null,fps=null;
  if(advanced){
@@ -37,6 +48,11 @@ export function createVisualView(ctx){
  if(advanced){const side=el('div','visual-side');side.append(pickers,live);root.append(toolbar,details,display,side)}else root.append(toolbar,details,display,pickers);
  const sync=()=>{const p=ctx.preferences(),t=themeById(p.skin);themeName.textContent=L(t.es,t.en);
   for(const b of styles.children){const on=b.dataset.visual===p.visualizer;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on))}
+  const type=visualType(p),look=visualStyle(p,type),list=visualModes(type);modeRow.hidden=palRow.hidden=type==='off';
+  if(modes.dataset.type!==type){modes.dataset.type=type;modes.replaceChildren(...list.map(m=>{const b=button(L(m.es,m.en),()=>setStyle({mode:m.id}),'chip');b.dataset.mode=m.id;b.setAttribute('role','radio');return b}))}
+  for(const b of modes.children){const on=b.dataset.mode===look.mode;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on))}
+  for(const b of pals.children){const on=b.dataset.palette===look.palette;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on))}
+  pals.querySelector('[data-palette="theme"]').style.background=`linear-gradient(135deg,${t.accent},${t.secondary})`;
   for(const b of colors.children){const on=b.dataset.skin===p.skin;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on))}
   if(strength)strength.value=String(Math.round(p.visualStrength*100));
   if(fps)for(const b of fps.children)b.classList.toggle('selected',b.dataset.quality===p.visualQuality);

@@ -1,8 +1,17 @@
-# Validación · 0.3.1
+# Validación · 0.4.0
 
-> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0, 0.2.0, 0.3.0 y 0.3.1. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0 a 0.4.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
-## 0. Correcciones verificadas en 0.3.1
+## 0. Novedades verificadas en 0.4.0
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Modos y colores por visualización | `tests/visual-styles.test.mjs`: cada estilo ofrece el modo principal y al menos dos más; las opciones se guardan por estilo y se descartan los valores inválidos | ✅ |
+| Pruebas Node | `node --test` | ✅ 72/72 |
+| Todas las pantallas | `scripts/screenshots.mjs`: 97 capturas, nuevas de modos (espejo, estela), filas de opciones, título largo, vista Sencilla con su Configuración y vista Avanzada con su barra | ✅ Auditoría sin problemas. La revisión a ojo detectó y se corrigieron: botones de la barra Avanzada sin forma, nombre de archivo repetido cuando ya contiene el título, leyenda de Visualización que no cambiaba con el estilo y avisos de estado en las capturas |
+| Títulos | Canción con título de 60 caracteres sin espacios en la barra, la cola, las listas y Visualización | ✅ Se ve completo en varias líneas, sin «…» |
+
+## 0.1. Correcciones verificadas en 0.3.1
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -11,7 +20,7 @@
 | Pruebas Node y verificación | `node --test`, `node scripts/check.mjs` | ✅ 69/69 · versión 0.3.1 en todos los manifiestos |
 | Cierre desde Recientes en Android | Compilación del APK en CI | ✅ Compila. La prueba en el teléfono queda pendiente |
 
-## 0.1. Novedades verificadas en 0.3.0
+## 0.2. Novedades verificadas en 0.3.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -22,7 +31,7 @@
 | Todas las pantallas, incluidas las nuevas | `scripts/screenshots.mjs`: bienvenida, carpetas por niveles con nombres largos sin espacios y rutas profundas, orden de escucha, tres vistas y visualización de un toque | ✅ Auditoría sin problemas. Detectó y se corrigieron: selectores de estilo y color fuera de la pantalla, pestañas de nivel cortadas, controles de la vista Avanzada fuera de la vista y el selector de vistas ausente en Visualización y Configuración |
 | Página del producto | Armada con `scripts/build-site.mjs`, revisada en celular y escritorio | ✅ Descargas resueltas desde la última release |
 
-## 0.2. Novedades verificadas en 0.2.0
+## 0.3. Novedades verificadas en 0.2.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|

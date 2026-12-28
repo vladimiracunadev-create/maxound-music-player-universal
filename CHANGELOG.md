@@ -6,6 +6,21 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.4.0] — 2026-12-28
+
+### Añadido
+- **Cada visualización con sus propias opciones**, con un toque y guardadas por estilo. **Modo**: el principal más dos llamativos (barras y LED en espejo o con picos brillantes; espectro en espejo o neón; osciloscopio, cintas, anillos, espiral, rejilla y partículas con neón o estela; espectro circular relleno; árbol fractal en bosque). **Colores**: degradado simple de dos tonos (Del tema, Fuego, Océano, Neón, Atardecer, Aurora, Hielo, Oro, Monocromo y Arcoíris).
+- **Transición con un toque**: Normal, Sin pausa y Mezcla de 3, 5, 8 o 12 s, en Visualización y en la vista Avanzada. «Ajustar…» abre la ventana completa (1 a 20 s, curva y recorte de silencios).
+- **Barra de controles de la vista Avanzada** en la biblioteca: transición, velocidad (0,9× a 1,5× y BPM), ecualizador, modos de escucha y cola.
+- **Nombre del archivo** (por ejemplo `cancion.mp3`) cuando no coincide con el título, en la visualización y en las listas; en la vista Avanzada se muestra siempre.
+
+### Cambiado
+- **Las vistas cambian toda la app, no solo la visualización.** **Sencilla** es un reproductor clásico: oculta el contador de ejercicio, la velocidad, los modos, las transiciones, la visualización, el historial y los ajustes técnicos (Configuración muestra solo lo básico). **Completa** es la interfaz de siempre. **Avanzada** pone los controles en pantalla y ya no salta a Visualización al elegirla.
+- La fila «Color» de Visualización se llama **Tema** (cambia los colores de toda la app); los colores propios de cada visualización están en **Colores**.
+
+### Corregido
+- **Títulos cortados**: el nombre de la canción ya no se corta con «…» en la barra del reproductor, la cola, las listas ni las tarjetas. En Visualización el título aparece también sobre la animación, para leerlo aunque bajes por la pantalla.
+
 ## [0.3.1] — 2026-12-25
 
 ### Corregido
@@ -125,7 +140,8 @@ Primera versión pública.
 - En móvil, la cola vive en JavaScript: el avance con la WebView suspendida no está garantizado.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
-[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.1...HEAD
+[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.1.0...v0.2.0

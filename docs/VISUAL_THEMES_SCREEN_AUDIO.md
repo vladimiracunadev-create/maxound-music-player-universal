@@ -1,6 +1,6 @@
 # Temas visuales, visualización, pantalla activa y formatos de audio
 
-> Documento técnico de Maxound 0.3.1. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#11-visualización-y-temas).
+> Documento técnico de Maxound 0.4.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#11-visualización-y-temas).
 
 ## 1. Tres ajustes separados
 
@@ -30,6 +30,22 @@
 | Cosmos | Club | Campo de partículas |
 
 La vista Visualización se abre desde el botón ◉ del reproductor o el menú. Desde Configuración se puede sobrescribir la visualización automática por cualquiera de los 11 tipos o desactivarla. La intensidad afecta solo a la representación, jamás al volumen ni al procesamiento de sonido; calidad 12/20/30 fps (objetivos máximos, dependientes de rendimiento). Desactivar animación continua reduce la frecuencia de actualización y elimina la rotación autónoma; también se respeta la preferencia de movimiento reducido del sistema. Los temas de discoteca no incorporan destellos estroboscópicos. La pantalla completa depende de la disponibilidad de Fullscreen API; la vista sigue siendo utilizable sin ella.
+
+### Modos y colores por visualización
+
+Desde 0.4.0 cada visualización guarda su **modo** y su **paleta** en `preferences.visualStyles[tipo]` (`www/themes.js`: `PALETTES`, `visualModes`, `visualStyle`). Los valores desconocidos se descartan al cargar.
+
+| Modo | Qué hace | Dónde está disponible |
+|---|---|---|
+| Principal | El dibujo de siempre | Todas |
+| Espejo | Simétrico respecto al centro | Barras, LED, espectro continuo |
+| Picos brillantes | Barras con brillo y marcas de pico que caen despacio | Barras, LED |
+| Neón | Resplandor (`shadowBlur`) proporcional a la energía | Espectro, circular, fractales, osciloscopio, cintas, anillos, espiral, rejilla, partículas |
+| Estela | Desvanece el cuadro anterior (`destination-out`) en lugar de borrarlo | Osciloscopio, cintas, anillos, espiral, rejilla, partículas |
+| Relleno | Contorno cerrado y relleno translúcido | Espectro circular |
+| Bosque | Tres árboles en vez de uno | Árbol fractal |
+
+Las paletas son degradados lineales de dos tonos (Arcoíris usa seis). «Del tema» toma `--vis-a` y `--vis-b` del tema activo. Ningún modo produce destellos: la estela y el neón solo suavizan.
 
 ### Señal visual
 
