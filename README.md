@@ -34,7 +34,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 | **Qué no hace** | No sube nada, no rastrea, no pide micrófono y **nunca modifica tus archivos originales**. |
 | **Idiomas** | Español e inglés, con manual integrado. |
 
-<p align="center"><img src="docs/img/features.svg" alt="Funciones: biblioteca local, ecualizador, mezcla real, velocidad y BPM, contador de ejercicio, temas y visualizaciones, pantalla activa, privacidad" width="100%"></p>
+<p align="center"><img src="docs/img/features.svg" alt="Funciones: biblioteca local, carpetas por niveles, volumen uniforme, mezcla real, velocidad y BPM, contador de ejercicio, 11 visualizaciones, tres vistas, ecualizador, pantalla activa, historial real y privacidad" width="100%"></p>
 
 ## Funciones
 

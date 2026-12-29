@@ -45,9 +45,9 @@ const toc=[...md.matchAll(/^## (.*)$/gm)].map(m=>`<li><a href="#${slug(m[1])}">$
 const date=new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
 const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><base href="${pathToFileURL(path.join(root,'docs'))}/">
 <title>Manual de usuario · Maxound ${version}</title><style>
-@page{size:A4;margin:16mm 15mm 18mm}
+@page{size:A4;margin:16mm 15mm 18mm}@page cover{margin:0}
 body{font:10.5pt/1.55 "Noto Sans","Segoe UI",Helvetica,Arial,sans-serif;color:#1b2430;margin:0}
-.cover{height:257mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 30% 20%,#68e5bf33,transparent 45%),radial-gradient(circle at 80% 85%,#7a6cff2e,transparent 45%),#0a0f18;color:#eef3fb;margin:-16mm -15mm 0;padding:0 20mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover{page:cover;box-sizing:border-box;width:210mm;height:296mm;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 30% 20%,#68e5bf33,transparent 45%),radial-gradient(circle at 80% 85%,#7a6cff2e,transparent 45%),#0a0f18;color:#eef3fb;margin:0;padding:0 20mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cover svg{width:46mm;height:46mm;margin-bottom:10mm}.cover h1{font-size:34pt;margin:0;letter-spacing:-.02em}.cover .v{font-size:15pt;color:#8ff7d6;margin:4mm 0 12mm}.cover p{color:#b9c5d6;max-width:130mm;font-size:12pt}.cover .meta{margin-top:20mm;font-size:9.5pt;color:#8695aa}
 .toc{page-break-after:always}.toc h2{border:0}.toc ol{columns:2;column-gap:12mm;padding-left:0;list-style:none}.toc h2{page-break-before:avoid;margin-top:8mm}.intro p{color:#3d4a5c}.toc li{margin:2.2mm 0}.toc a{color:#1b2430;text-decoration:none}
 h2{font-size:17pt;color:#0b6e57;border-bottom:2px solid #68e5bf;padding-bottom:2mm;margin:0 0 4mm;page-break-before:always;page-break-after:avoid}

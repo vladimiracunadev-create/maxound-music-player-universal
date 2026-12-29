@@ -13,6 +13,11 @@ for(const icon of manifest.icons||[])if(!await exists('www/'+icon.src))problems.
 const version=(await readFile('VERSION','utf8')).trim(),read=p=>readFile(p,'utf8'),tomlVersion=s=>(s.match(/^version\s*=\s*"([^"]+)"/m)||[])[1];
 const versions={'package.json':JSON.parse(await read('package.json')).version,'src-tauri/tauri.conf.json':JSON.parse(await read('src-tauri/tauri.conf.json')).version,'www/sections.js':((await read('www/sections.js')).match(/APP_VERSION='([^']+)'/)||[])[1],'www/sw.js':(sw.match(/CACHE='maxound-app-([^']+)'/)||[])[1],'CITATION.cff':((await read('CITATION.cff')).match(/^version:\s*"([^"]+)"/m)||[])[1]};
 for(const p of ['rust/core/Cargo.toml','rust/native/Cargo.toml','rust/wasm/Cargo.toml','src-tauri/Cargo.toml'])versions[p]=tomlVersion(await read(p));
+// Images and docs that show the version must not fall behind (banner chip, diagram titles, site, README badge).
+for(const p of ['docs/img/banner.svg','docs/img/features.svg','docs/img/platforms.svg','docs/img/architecture.svg']){const s=await read(p);for(const m of s.matchAll(/(?<![\d.])0\.\d+\.\d+(?![\d.])/g))if(m[0]!==version)problems.push(p+' muestra la versión '+m[0]+'; VERSION dice '+version)}
+if(!(await read('README.md')).includes('versión-'+version+'-'))problems.push('README.md: la insignia de versión no dice '+version);
+if(!(await read('site/index.html')).includes('<span data-version>'+version+'</span>'))problems.push('site/index.html no muestra la versión '+version);
+for(const p of ['docs/USER_GUIDE.md'])if(!(await read(p)).includes('Maxound '+version))problems.push(p+' no dice Maxound '+version+' en su cabecera');
 if(!/^\d+\.\d+\.\d+$/.test(version))problems.push('VERSION no es SemVer: '+version);
 for(const [p,v] of Object.entries(versions))if(v!==version)problems.push(p+' declara la versión '+v+'; VERSION dice '+version);
 if(problems.length){for(const p of problems)console.error('✗ '+p);process.exit(1)}
