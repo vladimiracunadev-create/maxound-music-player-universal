@@ -24,7 +24,7 @@ Los cinco activan la conservación de tono y desactivan el aleatorio; mantienen 
 
 ### Modos personalizados
 
-Se pueden guardar hasta **100 modos** con nombre, velocidad, tono, repetición, aleatorio, mezcla y recorte de bordes, contador, volumen, EQ y orden de biblioteca. Si cambias un ajuste del modo activo, la interfaz indica que está personalizado. Un modo **no** cambia idioma, tema visual, paleta, pantalla activa ni privacidad, y **no** reinicia el contador.
+Se pueden guardar hasta **100 modos** con nombre, velocidad, tono, repetición, aleatorio, mezcla y recorte de bordes, contador, volumen, EQ y orden de biblioteca. Si cambias un ajuste del modo activo, la interfaz indica que está personalizado. Un modo **no** cambia idioma, tema visual, paleta, pantalla activa, privacidad ni volumen uniforme, y **no** reinicia el contador.
 
 ## 3. Implementación
 

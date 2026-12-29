@@ -21,7 +21,7 @@ La base `maxound-library-v1` usa la versión de esquema **2**. La rutina de actu
 
 ### Esquema SQLite
 
-La tabla `history` y su índice se crean de forma idempotente; el catálogo y la tabla clave-valor conservan su esquema. Cada fila guarda: identificador de visita, identificador de pista, título, artista, álbum, inicio, última muestra y número de *frames* con su frecuencia de muestreo. Los *frames* se convierten a milisegundos al consultar. Las consultas son paginadas. Los registros se conservan aunque se retire la pista de la biblioteca.
+La tabla `history` y su índice se crean de forma idempotente; en 0.5.0 se añade del mismo modo la tabla `loudness(id, lufs, peak)` del volumen uniforme; el catálogo y la tabla clave-valor conservan su esquema. Cada fila guarda: identificador de visita, identificador de pista, título, artista, álbum, inicio, última muestra y número de *frames* con su frecuencia de muestreo. Los *frames* se convierten a milisegundos al consultar. Las consultas son paginadas. Los registros se conservan aunque se retire la pista de la biblioteca.
 
 ## 2. Cómo se mide el tiempo escuchado
 
@@ -65,8 +65,8 @@ El puente Capacitor usa los estados que entrega el plugin nativo. Si el sistema 
 
 Se guardan por edición y se aplican al iniciar:
 
-- **Apariencia:** idioma, paleta clara/oscura/sistema, tema visual, visibilidad del contador.
-- **Escucha:** volumen, orden de biblioteca, aleatorio, repetición, restaurar pista y posición, transición, segundos, curva, recorte de silencios (umbral, duración mínima y máxima por borde), velocidad y conservación de tono.
+- **Apariencia:** vista (Sencilla, Completa o Avanzada), idioma, paleta clara/oscura/sistema, tema visual, visibilidad del contador.
+- **Escucha:** volumen, orden de biblioteca, aleatorio, repetición, restaurar pista y posición, transición, segundos, curva, recorte de silencios (umbral, duración mínima y máxima por borde), velocidad y conservación de tono, volumen uniforme (`mix.normalize`) y nivel de referencia (`mix.targetLufs`).
 - **Pantalla:** política de pantalla activa.
 - **Privacidad:** registro de historial.
 

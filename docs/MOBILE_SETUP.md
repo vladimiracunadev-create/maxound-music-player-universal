@@ -2,7 +2,7 @@
 
 > Documento técnico de Maxound 0.5.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
 
-El núcleo web es independiente. Los archivos de `native/` son el código de los plugins propios de Maxound; **no se distribuyen binarios** (APK, AAB o IPA). Capacitor 7 es la familia de versiones de referencia: valida la compatibilidad del SDK y del *toolchain* al instalar.
+El núcleo web es independiente. Los archivos de `native/` son el código de los plugins propios de Maxound; cada release incluye solo un **APK de depuración** (sin firma de publicación); no se distribuyen AAB ni IPA. Capacitor 7 es la familia de versiones de referencia: valida la compatibilidad del SDK y del *toolchain* al instalar.
 
 ## 1. Android
 
@@ -74,7 +74,7 @@ Puedes abrir o instalar la PWA en Android e iOS e importar música con el select
 
 ## 5. Pendientes antes de publicar en tiendas
 
-1. Compilar ambos *targets* y corregir incompatibilidades reales del plugin o del build.
+1. Compilar el *target* iOS, validar el APK en dispositivos reales y corregir incompatibilidades reales del plugin o del build.
 2. **Cola nativa autónoma:** hoy la cola vive en JavaScript; si el sistema suspende o destruye la WebView, el avance a la siguiente pista no está garantizado.
 3. Probar escaneo de miles de pistas, borrado externo, batería, revocación de permisos y memoria.
 4. Limpieza controlada de copias en el sandbox de iOS al retirar canciones.

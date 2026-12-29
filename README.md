@@ -30,7 +30,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 | | |
 |---|---|
 | **Para quién** | Quien tiene su música en archivos y quiere un reproductor moderno, privado y que funcione sin conexión; especialmente para mezclas largas y sesiones de ejercicio. |
-| **Dónde funciona** | Navegador (PWA instalable), Windows, macOS y Linux (Tauri + Rust), y fuentes para Android e iOS (Capacitor). |
+| **Dónde funciona** | Navegador (PWA instalable), Windows, macOS y Linux (Tauri + Rust), Android (APK de prueba) y fuentes para iOS (Capacitor). |
 | **Qué no hace** | No sube nada, no rastrea, no pide micrófono y **nunca modifica tus archivos originales**. |
 | **Idiomas** | Español e inglés, con manual integrado. |
 
@@ -38,7 +38,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 
 ## Funciones
 
-**Novedades 0.5** — **Volumen uniforme activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una vez según EBU R128 y recibe un único ajuste fijo, sin compresor (por canción, por álbum o desactivado; referencia −18 a −12 LUFS; protección de picos; lee ReplayGain). Además, **duración total de cada carpeta** en cualquier nivel, hasta días. → [USER_GUIDE.md](docs/USER_GUIDE.md#volumen-uniforme) · [MIXING.md](docs/MIXING.md#5-volumen-uniforme)
+**Novedades 0.5** — **Volumen uniforme activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una vez según EBU R128 y recibe un único ajuste fijo, sin compresor (por canción, por álbum o desactivado; referencia −18 a −12 LUFS; protección de picos; en la web lee ReplayGain de los MP3). Además, **duración total de cada carpeta** en cualquier nivel, en días, horas, minutos y segundos. → [USER_GUIDE.md](docs/USER_GUIDE.md#volumen-uniforme) · [MIXING.md](docs/MIXING.md#5-volumen-uniforme)
 
 **Novedades 0.4** — Las vistas **Sencilla, Completa y Avanzada cambian toda la app** (de un reproductor clásico a todos los controles en pantalla), **cada visualización tiene su modo y sus colores** en degradado, **transición con un toque** y **títulos completos** con el nombre del archivo.
 
@@ -81,7 +81,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <img src="docs/img/screenshots/escritorio-albumes.jpg" alt="Álbumes en escritorio" width="49%"> <img src="docs/img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón en escritorio" width="49%">
 </p>
 
-<sub>Edición web 0.4.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
+<sub>Edición web 0.5.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
 
 ## Empezar en un minuto
 
@@ -123,7 +123,7 @@ Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST
 
 <p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
 
-En 0.4.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+En 0.5.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
 
 ## Calidad
 
@@ -133,7 +133,7 @@ pnpm test        # pruebas Node: biblioteca, mezcla, sesión, historial, perfile
 pnpm rust:test   # pruebas Cargo del motor: DSP, tempo, silencio, FFT, catálogo SQLite, historial, formatos
 ```
 
-Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust estable y Rust 1.89 + WebAssembly + `cargo audit` de vulnerabilidades) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.4.1 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
+Cada *push* ejecuta [verify.yml](.github/workflows/verify.yml) (Node + Rust estable y Rust 1.89 + WebAssembly + `cargo audit` de vulnerabilidades) y cada cambio en `www/` o `site/` publica la portada y la PWA (en `/app/`) con [pages.yml](.github/workflows/pages.yml). Resultados de 0.5.0 en [VALIDATION.md](docs/VALIDATION.md) y correcciones de robustez en [STABILITY_AUDIT.md](docs/STABILITY_AUDIT.md).
 
 **Seguridad del repositorio:** alertas de seguridad de Dependabot y correcciones automáticas activas (GitHub avisa de cada CVE nuevo y abre un PR con la versión corregida), actualizaciones mensuales de Rust y GitHub Actions, auditoría `cargo audit` contra RustSec en cada *push*, y detección de secretos con bloqueo al subirlos. Detalle y cómo reportar una vulnerabilidad en [SECURITY.md](SECURITY.md).
 
@@ -146,7 +146,7 @@ Maxound **no envía** archivos, nombres, metadatos ni historial a ningún servid
 ```text
 site/         Página del producto (portada, descargas, capturas)
 www/          Interfaz común y PWA, publicada en /app/ (módulos ES sin dependencias)
-rust/core     maxound-core · DSP portable: cola, decks, curvas, silencio, WSOLA, EQ
+rust/core     maxound-core · DSP portable: cola, decks, curvas, silencio, WSOLA, EQ, sonoridad
 rust/native   maxound-native · Symphonia, CPAL, SQLite, FFmpeg, FFT, historial, CLI
 rust/wasm     maxound-wasm · curvas de fundido para el navegador
 src-tauri/    Aplicación de escritorio Tauri 2

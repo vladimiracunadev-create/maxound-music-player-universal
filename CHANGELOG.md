@@ -9,14 +9,14 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 ## [0.5.0] — 2026-12-29
 
 ### Añadido
-- **Volumen uniforme, activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una sola vez según **EBU R128 / ITU-R BS.1770** (la norma que usan Spotify, Apple Music, YouTube y la televisión) y recibe **una ganancia fija**, sin compresor: la dinámica queda intacta. En **Configuración → Escucha**:
+- **Volumen uniforme, activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una sola vez según **EBU R128 / ITU-R BS.1770** (la norma que usan Spotify, Apple Music, YouTube y la televisión) y recibe **una ganancia fija**, sin compresor: la dinámica queda intacta. En **Configuración → Escucha y reproducción**:
   - **Por canción** (recomendado), **Por álbum** (respeta las diferencias dentro de un disco) o **Desactivado**.
   - **Nivel de referencia**: −18, −16, −14 (estándar) o −12 LUFS.
   - Las canciones fuertes bajan; las suaves suben como máximo 6 dB y nunca por encima de −1 dBFS de pico, así que no hay distorsión.
-  - La medición corre en segundo plano, una canción a la vez (primero las próximas de la cola). Mientras una canción no está medida suena como siempre. El ajuste se aplica desde la canción siguiente.
+  - La medición corre en segundo plano, una canción a la vez (en web y Android, primero las próximas de la cola). Mientras una canción no está medida suena como siempre. El ajuste se aplica desde la canción siguiente.
   - Escritorio: medición y ganancia en el motor Rust, guardadas en SQLite. Web y Android: medición en el navegador, guardada con la canción; en Android, la subida usa `LoudnessEnhancer` del sistema.
-  - Lee las etiquetas **ReplayGain** de los MP3 (foobar2000, Mp3tag, beets…) y así no necesita medirlos.
-- **Duración total de cada carpeta**, en cualquier nivel y al abrirla, desde segundos hasta días (por ejemplo «2 d 18 h 40 min»).
+  - En la edición web, lee las etiquetas **ReplayGain** de los MP3 (foobar2000, Mp3tag, beets…) y así no necesita medirlos.
+- **Duración total de cada carpeta**, en cualquier nivel y al abrirla, en días, horas, minutos y segundos (por ejemplo «2 d 18 h 40 min 00 s»).
 
 ### Cambiado
 - Los modos de escucha (Ejercicio, Mezcla continua…) no cambian el volumen uniforme: es una preferencia aparte.

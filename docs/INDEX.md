@@ -20,7 +20,7 @@
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Arquitectura general, mapa del repositorio y decisiones |
 | [RUST_DESKTOP.md](RUST_DESKTOP.md) | Motor de audio Rust y aplicación Tauri 2 |
-| [MIXING.md](MIXING.md) | Crossfade, modo sin pausa y detección de silencios |
+| [MIXING.md](MIXING.md) | Crossfade, modo sin pausa, detección de silencios y volumen uniforme (EBU R128) |
 | [TEMPO_AND_MODES.md](TEMPO_AND_MODES.md) | Velocidad, BPM, WSOLA y modos de escucha |
 | [HISTORY_AND_SETTINGS.md](HISTORY_AND_SETTINGS.md) | Almacenamiento, historial, preferencias e idiomas |
 | [VISUAL_THEMES_SCREEN_AUDIO.md](VISUAL_THEMES_SCREEN_AUDIO.md) | Temas, visualizaciones, pantalla activa y formatos de audio |

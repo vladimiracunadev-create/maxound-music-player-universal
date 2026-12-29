@@ -1,6 +1,6 @@
 # Manual de usuario · Maxound 0.5.0
 
-El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.4.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
+El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.5.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
 **Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador](#10-ecualizador) · [11. Visualización y temas](#11-visualización-y-temas) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
 
@@ -86,7 +86,7 @@ Arriba de la pantalla eliges con un toque **cuánto muestra toda la app**, no so
 
 - **Canciones** muestra todas las pistas. Ordénalas por título, artista, álbum y pista, recientes o duración.
 - **Álbumes y Artistas** agrupan las pistas. Toca una tarjeta para ver su contenido y **← Volver** para regresar.
-- La **búsqueda** filtra por título, artista y álbum sin importar tildes ni mayúsculas.
+- La **búsqueda** filtra por título, artista, álbum y carpeta sin importar tildes ni mayúsculas.
 - **♫ Normal** abre las transiciones ([sección 8](#8-transiciones-entre-canciones)) y **⇄ Álbumes** mezcla por álbumes completos.
 
 ### Carpetas por niveles
@@ -103,7 +103,7 @@ Las carpetas aparecen cuando hay música: en Android después de pulsar **Escane
 - Las pestañas **Nivel 1, Nivel 2, Nivel 3…** muestran la profundidad. El número en cada pestaña indica cuántas carpetas hay en ese nivel.
 - **Nivel 1** es la carpeta principal y contiene **todas** las canciones. Si tu música está repartida en varias carpetas raíz (por ejemplo *Music* y *Download* en Android), cada una aparece en el nivel 1.
 - Cada nivel siguiente muestra las subcarpetas del anterior. Cada carpeta incluye también las canciones de sus subcarpetas, así que a mayor profundidad la cantidad de canciones baja o se mantiene.
-- Cada carpeta muestra su **nombre completo** (en varias líneas si es largo), su **ruta desde la raíz** (por ejemplo «Música › Acústico › Luna Ríos») y **cuántas canciones, cuánto dura en total y cuántas subcarpetas** tiene. La duración suma todas sus canciones, también las de sus subcarpetas, y llega hasta días (por ejemplo «2 d 18 h 40 min»); al abrir la carpeta se ve arriba, junto al número de canciones. Arriba se indica la ruta base común, por ejemplo `/home/ana/`.
+- Cada carpeta muestra su **nombre completo** (en varias líneas si es largo), su **ruta desde la raíz** (por ejemplo «Música › Acústico › Luna Ríos») y **cuántas canciones, cuánto dura en total y cuántas subcarpetas** tiene. La duración suma todas sus canciones, también las de sus subcarpetas, en días, horas, minutos y segundos (por ejemplo «2 d 18 h 40 min 00 s»); al abrir la carpeta se ve arriba, junto al número de canciones. Arriba se indica la ruta base común, por ejemplo `/home/ana/`.
 - **▶** reproduce la carpeta en orden (por carpeta, disco y pista) y **⇄** en aleatorio, sin entrar en ella.
 - Al abrir una carpeta ves la ruta (cada parte se toca para subir de nivel), **▶ En orden**, **⇄ Aleatorio**, sus subcarpetas y sus canciones.
 
@@ -202,7 +202,7 @@ En Crossfade eliges la duración y la curva (**lineal** o **suave**). Con **Omit
 ### Volumen uniforme
 
 <table><tr>
-<td align="center"><img src="img/screenshots/escritorio-configuracion-volumen-uniforme.jpg" alt="Volumen uniforme en Configuración" width="460"><br><sub>Configuración → Escucha</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-configuracion-volumen-uniforme.jpg" alt="Volumen uniforme en Configuración" width="460"><br><sub>Configuración → Escucha y reproducción</sub></td>
 </tr></table>
 
 Viene **activado**: todas las canciones suenan igual de fuertes, así no tienes que tocar el volumen entre una muy fuerte y otra muy suave. Maxound mide una vez cuán fuerte *se percibe* cada canción (norma EBU R128, la misma de Spotify, YouTube y la televisión) y le aplica un único ajuste fijo de principio a fin. No es un compresor: las partes suaves siguen suaves y las fuertes siguen fuertes dentro de la canción.
@@ -215,7 +215,7 @@ Viene **activado**: todas las canciones suenan igual de fuertes, así no tienes 
 
 **Nivel de referencia** (vistas Completa y Avanzada): −14 LUFS es el estándar; −18 deja más margen a las canciones suaves. Las canciones suaves suben como máximo 6 dB y nunca hasta saturar, así que no hay distorsión.
 
-La medición ocurre sola en segundo plano, una canción por vez y primero las que vienen en la cola. Debajo de la opción se ve el avance («Canciones medidas: 120 de 300»). Mientras una canción no está medida suena como siempre, y el cambio se aplica desde la canción siguiente para que no haya saltos. Los MP3 con etiquetas ReplayGain no necesitan medirse.
+La medición ocurre sola en segundo plano, una canción por vez (en web y Android, primero las que vienen en la cola). Debajo de la opción se ve el avance («Canciones medidas: 120 de 300»). Mientras una canción no está medida suena como siempre, y el cambio se aplica desde la canción siguiente para que no haya saltos. En la edición web, los MP3 con etiquetas ReplayGain no necesitan medirse. Disponible en web, escritorio y Android; en iOS está pendiente.
 
 ## 9. Velocidad, BPM y modos
 
@@ -272,7 +272,7 @@ Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal,
   - **Transición:** Normal, Sin pausa o Mezcla de 3, 5, 8 o 12 s.
 - En la vista Avanzada también ajustas la intensidad y la fluidez.
 - **El título se ve completo**, sin cortes, arriba de la pantalla y también sobre la animación, para leerlo aunque bajes. Si el archivo se llama distinto que la canción, verás también su nombre (por ejemplo `pista_07.mp3`).
-- **Si la visualización no se mueve en el celular:** las canciones escaneadas suenan con el reproductor de Android, que cuida la batería y la reproducción con la pantalla bloqueada pero no comparte las frecuencias del audio. La pantalla lo explica y ofrece **Activar visualización real**: con un toque, Maxound reproduce con el motor web, que sí las entrega. Con la pantalla bloqueada puede ser menos fiable; se desactiva en **Configuración → Visual → WebAudio visual en móvil**. En pausa, la visualización queda quieta hasta que pulses ▶.
+- **Si la visualización no se mueve en el celular:** las canciones escaneadas suenan con el reproductor de Android, que cuida la batería y la reproducción con la pantalla bloqueada pero no comparte las frecuencias del audio. La pantalla lo explica y ofrece **Activar visualización real**: con un toque, Maxound reproduce con el motor web, que sí las entrega. Con la pantalla bloqueada puede ser menos fiable; se desactiva en **Configuración → Temas visuales y animaciones → WebAudio visual en móvil**. En pausa, la visualización queda quieta hasta que pulses ▶.
 - La apariencia **clara, oscura o del sistema** es independiente del tema visual.
 - No hay destellos estroboscópicos y nunca se usa el micrófono.
 
@@ -318,10 +318,10 @@ Cada visita registra título, artista y álbum, fecha y hora de inicio y el tiem
 </tr></table>
 
 - **Modos de escucha:** aplicar o gestionar modos.
-- **Apariencia e idioma:** español o inglés; oscuro, claro o sistema; mostrar u ocultar el contador.
+- **Apariencia e idioma:** vista (Sencilla, Completa o Avanzada), español o inglés; oscuro, claro o sistema; mostrar u ocultar el contador.
 - **Temas visuales y animaciones:** tema, visualización, intensidad, calidad y animación continua.
 - **Pantalla activa:** la política de la [sección 12](#12-pantalla-activa).
-- **Escucha y reproducción:** velocidad, tono, volumen, orden, repetición, aleatorio, restaurar la última pista, transiciones, silencios y acceso al ecualizador.
+- **Escucha y reproducción:** velocidad, tono, volumen, orden, repetición, aleatorio, restaurar la última pista, transiciones, silencios, **volumen uniforme y nivel de referencia** y acceso al ecualizador.
 - **Formatos de audio:** qué códecs reconoce el motor en uso.
 - **Privacidad:** activar o desactivar el historial.
 
@@ -385,7 +385,7 @@ Más casos en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 - En escritorio, el análisis de silencios necesita que la duración sea conocida y que el archivo admita búsqueda. En web se limita a archivos de hasta 10 minutos y 24 MiB.
 - En Android, el ecualizador, el crossfade y las velocidades distintas de 1× usan el motor web dentro de la app. En modo Normal nativo el ecualizador web no se aplica.
 - En escritorio, el historial registra lo enviado al dispositivo de audio aunque el volumen esté a cero. En web y móvil es una estimación por eventos, menos precisa en segundo plano.
-- Los instaladores de escritorio y el APK de Android no están firmados: es normal un aviso del sistema la primera vez ([INSTALLATION.md](INSTALLATION.md)).
+- Los instaladores de escritorio no están firmados y el APK es de depuración (sin firma de publicación): es normal un aviso del sistema la primera vez ([INSTALLATION.md](INSTALLATION.md)).
 
 ---
 

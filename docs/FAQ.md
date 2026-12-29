@@ -28,7 +28,7 @@ No.
 ## Biblioteca
 
 **¿Borra mis archivos si retiro una canción?**
-No. *Retirar* solo la quita del índice de Maxound.
+No. **Quitar de la biblioteca** solo la retira del índice de Maxound.
 
 **¿Modifica las etiquetas de mis MP3?**
 No. Editar metadatos cambia solo el índice de Maxound.
@@ -45,7 +45,7 @@ En web, los que decodifique tu navegador (MP3, AAC/M4A, WAV, FLAC y Ogg en la ma
 ## Reproducción
 
 **¿Por qué todas las canciones suenan al mismo volumen?**
-Por el **volumen uniforme**, activo por defecto. Cada canción se mide una vez (EBU R128) y recibe un ajuste fijo de principio a fin; no comprime ni cambia su dinámica. Puedes elegir **Por álbum** o **Desactivado** en Configuración → Escucha.
+Por el **volumen uniforme**, activo por defecto. Cada canción se mide una vez (EBU R128) y recibe un ajuste fijo de principio a fin; no comprime ni cambia su dinámica. Puedes elegir **Por álbum** o **Desactivado** en Configuración → Escucha y reproducción.
 
 **¿El volumen uniforme cambia mis archivos?**
 No. Solo se guarda un número por canción (su sonoridad) en la biblioteca. Los archivos quedan intactos.
@@ -63,7 +63,7 @@ No. Introduces el BPM original de cada pista y Maxound calcula la velocidad para
 No. Cuenta solo el tiempo con música sonando, y el solapamiento de un crossfade una sola vez.
 
 **¿Sigue sonando con la pantalla bloqueada?**
-En escritorio, sí. En web y móvil depende del sistema y del navegador; en Android e iOS el modo Normal usa el reproductor nativo, pensado para segundo plano. La cola nativa autónoma está en la [hoja de ruta](../ROADMAP.md).
+En escritorio, sí. En web y móvil depende del sistema y del navegador; en Android el modo Normal usa el reproductor nativo, pensado para segundo plano (iOS aún no tiene compilación). La cola nativa autónoma está en la [hoja de ruta](../ROADMAP.md).
 
 **¿Por qué la visualización dice que no hay datos de audio en el celular?**
 El reproductor de Android, que usa Maxound para las canciones escaneadas, no entrega las frecuencias del audio. Toca **Activar visualización real** en la misma pantalla: Maxound pasará al motor web, que sí las entrega.
@@ -80,13 +80,13 @@ Aparece cuando el archivo dice algo que el título no, por ejemplo título «Tra
 ## Plataformas
 
 **En el celular, ¿cómo salgo de una ventana?**
-Con **×**, tocando fuera de la ventana o con el botón **Atrás** del teléfono. En Android, Atrás cierra primero la ventana, luego vuelve a la sección anterior y, en la pantalla principal, deja Maxound en segundo plano sin cortar la música. Detalle en el [manual](USER_GUIDE.md#17-volver-atrás-y-cerrar-ventanas).
+Con **×**, tocando fuera de la ventana o con el botón **Atrás** del teléfono. En Android, Atrás cierra primero la ventana, luego vuelve de un álbum o lista a su sección, después a **Canciones** y, por último, deja Maxound en segundo plano sin cortar la música. Detalle en el [manual](USER_GUIDE.md#17-volver-atrás-y-cerrar-ventanas).
 
 **¿Hay instaladores?**
-Sí. Cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) trae instaladores de Windows (`.msi`/`.exe`), macOS (`.dmg` universal) y Linux (`.deb`/`.rpm`/`.AppImage`), y un APK de prueba para Android, con instrucciones por plataforma. No están firmados, así que el sistema avisará la primera vez. iPhone y iPad usan la aplicación web.
+Sí. Cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) trae instaladores de Windows (`.msi`/`.exe`), macOS (`.dmg` universal) y Linux (`.deb`/`.rpm`/`.AppImage`), y un APK de prueba para Android, con instrucciones por plataforma. Los de escritorio no están firmados y el APK es de depuración, así que el sistema avisará la primera vez. iPhone y iPad usan la aplicación web.
 
 **¿Funciona en Chromebook?**
-Sí: como PWA desde Chrome (recomendado) o compilando la edición de escritorio en Linux (Crostini).
+Sí: como PWA desde Chrome (recomendado) o, en Chromebook Intel/AMD, instalando el `.deb` de la release en Linux (Crostini).
 
 **¿Por qué no hay app en Google Play ni App Store?**
 Falta validar las ediciones móviles en dispositivos reales. Ver [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).

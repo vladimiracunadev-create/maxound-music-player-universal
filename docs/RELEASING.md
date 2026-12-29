@@ -57,7 +57,7 @@ Los Chromebook con procesador ARM deben usar la opción A. Desde ChromeOS 145 el
 4. Si Play Protect avisa de una app no reconocida, elige **Más detalles → Instalar de todos modos** (es una compilación de depuración, no firmada para Google Play).
 5. Al pulsar **Escanear**, concede los permisos de **Música y audio** y **Notificaciones**.
 
-Es una compilación de prueba: el crossfade, la velocidad distinta de 1× y las visualizaciones usan el motor web dentro de la app, y la reproducción en segundo plano aún se está validando. Si algo falla, la aplicación web es la alternativa estable.
+Es una compilación de prueba: el ecualizador, el crossfade, la velocidad distinta de 1× y las visualizaciones usan el motor web dentro de la app, y la reproducción en segundo plano aún se está validando. Si algo falla, la aplicación web es la alternativa estable.
 
 ### 📱 iPhone y iPad
 
@@ -98,7 +98,7 @@ La versión del producto debe coincidir en **todos** estos archivos:
 | `www/sw.js` | nombre de la caché `CACHE` |
 | `CITATION.cff` | `version` y `date-released` |
 
-`pnpm check` falla si alguno de ellos no coincide con `VERSION`.
+`pnpm check` falla si alguna versión no coincide con `VERSION`; las fechas `RELEASE_DATE` y `date-released` se revisan a mano.
 
 ## Pasos para publicar
 
@@ -119,8 +119,8 @@ La versión del producto debe coincidir en **todos** estos archivos:
 
    ```bash
    gh release create vx.y.z --title "Maxound x.y.z" --notes-file notas.md   # notas.md según .github/RELEASE_TEMPLATE.md
+   gh release upload vx.y.z docs/Maxound-Manual-de-usuario.pdf          # manual en PDF
    ```
 
-   gh release upload vx.y.z docs/Maxound-Manual-de-usuario.pdf          # manual en PDF
 9. Al publicarse la *release*, `desktop-build.yml` y `android-build.yml` adjuntan los instaladores. Comprueba que estén todos: `gh release view vx.y.z`.
 10. La edición web se publica sola en GitHub Pages con cada *push* a `main` (`pages.yml`).

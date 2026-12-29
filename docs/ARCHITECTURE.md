@@ -22,6 +22,8 @@ www/                 Interfaz común (PWA): HTML, CSS y módulos ES
   library.js         Agrupación, orden, búsqueda sin tildes, shuffle por álbum
   metadata.js        ID3v1/v2, carátulas, huella rápida
   mixing.js          Ajustes de transición y detección de silencios
+  loudness.js        Volumen uniforme (EBU R128, ReplayGain)
+  audio-formats.js   Extensiones de audio admitidas
   session.js         Contador de ejercicio acumulado
   history.js         Historial de escucha por visita
   profiles.js        Velocidad, BPM y modos de escucha
@@ -32,7 +34,7 @@ www/                 Interfaz común (PWA): HTML, CSS y módulos ES
   native.js          Puente hacia los plugins Capacitor
   wasm-dsp.js · dsp.wasm                       Curvas Rust compiladas a WASM
   sw.js · manifest.json                        PWA offline e instalable
-rust/core            maxound-core: DSP portable (cola, decks, curvas, silencio, WSOLA, EQ)
+rust/core            maxound-core: DSP portable (cola, decks, curvas, silencio, WSOLA, EQ, sonoridad)
 rust/native          maxound-native: Symphonia, CPAL, SQLite, FFmpeg, FFT, historial, CLI
 rust/wasm            maxound-wasm: curvas para el navegador
 src-tauri/           Aplicación de escritorio Tauri 2 (IPC, selector, pantalla activa)

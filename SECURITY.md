@@ -4,8 +4,8 @@
 
 | Versión | Soporte |
 |---|---|
-| 0.4.x | ✅ Correcciones de seguridad |
-| < 0.4 | ❌ Actualiza a la última versión |
+| 0.5.x | ✅ Correcciones de seguridad |
+| < 0.5 | ❌ Actualiza a la última versión |
 
 ## Cómo reportar una vulnerabilidad
 

@@ -1,6 +1,6 @@
-# Validación · 0.4.1
+# Validación · 0.5.0
 
-> Resultados reales obtenidos el 24 y 25 de diciembre de 2026 para las versiones 0.1.0 a 0.4.1. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos entre el 24 y el 29 de diciembre de 2026 para las versiones 0.1.0 a 0.5.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
 ## 0. Novedades verificadas en 0.5.0
 
@@ -12,7 +12,9 @@
 | Catálogo de escritorio | Tabla `loudness`: pendientes, guardado, «no medible», nivel de álbum al resolver | ✅ (CI) |
 | App web real | Dos WAV importados: fuerte −8,6 LUFS y suave −29,7 LUFS medidos en segundo plano (igual que en Node); al reproducir, la fuerte baja a 0,43 de volumen y la suave pasa por WebAudio para subir 6 dB | ✅ |
 | ReplayGain | `TXXX` ID3v2.3 con ganancia y pico | ✅ |
-| Duración de carpetas | Suma por nivel, de segundos a días | ✅ |
+| Duración de carpetas | Suma por nivel en días, horas, minutos y segundos | ✅ |
+| Pruebas Node | `node --test` | ✅ 80/80 |
+| Motor Rust | `cargo test` en CI (estable y 1.89) | ✅ 36 pruebas |
 
 ## 0.1. Seguridad verificada en 0.4.1
 
@@ -89,18 +91,18 @@ ChromeOS con Linux (Crostini), Debian 13, Node.js 20.19, Rust/Cargo 1.85.1 del s
 
 ### Cobertura de las pruebas Node
 
-Biblioteca (agrupación, orden disco/pista, búsqueda sin tildes, shuffle por álbum, repetición, cola, ID3, huella) · contador de sesión (pausa, saltos, reinicio, restauración, almacenamiento inválido) · mezcla (curvas, silencio, límites de análisis, dos decks simulados, precarga anulada) · historial y preferencias (migración, paginación, borrado serializado) · velocidad, BPM y perfiles · temas, pantalla activa y formatos · recuperación (IndexedDB bloqueada, carga cancelada, resultados tardíos, permisos sin respuesta) · puente Rust simulado · *shell* PWA (precarga completa, traducciones, CSP, servidor de desarrollo).
+Sonoridad EBU R128, ganancia y ReplayGain · carpetas por niveles y duración total · biblioteca (agrupación, orden disco/pista, búsqueda sin tildes, shuffle por álbum, repetición, cola, ID3, huella) · contador de sesión (pausa, saltos, reinicio, restauración, almacenamiento inválido) · mezcla (curvas, silencio, límites de análisis, dos decks simulados, precarga anulada) · historial y preferencias (migración, paginación, borrado serializado) · velocidad, BPM y perfiles · temas, pantalla activa y formatos · recuperación (IndexedDB bloqueada, carga cancelada, resultados tardíos, permisos sin respuesta) · puente Rust simulado · *shell* PWA (precarga completa, traducciones, CSP, servidor de desarrollo).
 
 ### Cobertura de las pruebas Rust
 
-Curvas y ganancias (incluido NaN), WSOLA y varispeed con tonos sintéticos, recorte de silencio con guardia de 60 ms, mezcla por *frames*, FFT, historial por visita con poda acotada, cabeceras WAV malformadas sin *panic*, catálogo SQLite con WAV real (importación, duplicados, reapertura, edición, favoritos, listas, ruta movida, rutas no UTF-8).
+Medición EBU R128 y ganancia con tope y protección de picos · curvas y ganancias (incluido NaN), WSOLA y varispeed con tonos sintéticos, recorte de silencio con guardia de 60 ms, mezcla por *frames*, FFT, historial por visita con poda acotada, cabeceras WAV malformadas sin *panic*, catálogo SQLite con WAV real (importación, duplicados, reapertura, edición, favoritos, listas, ruta movida, rutas no UTF-8).
 
 ## 3. Integración continua
 
 | Workflow | Qué verifica | Cuándo |
 |---|---|---|
-| [`verify.yml`](../.github/workflows/verify.yml) | Pruebas Rust, compilación WASM, `pnpm check`, pruebas Node | Cada *push* y PR |
-| [`pages.yml`](../.github/workflows/pages.yml) | Publica `www/` en GitHub Pages | *Push* a `main` con cambios en `www/` |
+| [`verify.yml`](../.github/workflows/verify.yml) | Pruebas Rust (estable y 1.89), compilación WASM, `cargo audit`, `pnpm check`, pruebas Node | Cada *push* y PR |
+| [`pages.yml`](../.github/workflows/pages.yml) | Publica la portada (`site/`) y la PWA en `/app/`, con capturas y manual PDF | *Push* a `main` con cambios en `www/`, `site/`, capturas, manual o `rust/core`/`rust/wasm` |
 | [`desktop-build.yml`](../.github/workflows/desktop-build.yml) | `cargo tauri build --locked` en Ubuntu, macOS (universal) y Windows; adjunta instaladores a la release | Al publicar una release o a mano |
 | [`android-build.yml`](../.github/workflows/android-build.yml) | Proyecto Capacitor, integración del plugin (dos pasadas) y APK de depuración; lo adjunta a la release | Al publicar una release o a mano |
 
@@ -109,7 +111,7 @@ El estado actual aparece en las insignias del [README](../README.md) y en la pes
 ## 4. Pendiente de validar en hardware real
 
 - Ventana Tauri en Windows 11, macOS y Linux: arranque, selector, IPC, carátulas, restauración, salida de audio y pantalla activa nativa.
-- Android e iOS: compilación, permisos, pantalla bloqueada, interrupciones, auriculares, notificación, batería y bibliotecas grandes.
+- Android: uso en dispositivos reales; iOS: compilación. En ambos: permisos, pantalla bloqueada, interrupciones, auriculares, notificación, batería y bibliotecas grandes.
 - Prueba auditiva del crossfade y del tempo en altavoces reales; latencia.
 - Consumo de memoria y batería.
 

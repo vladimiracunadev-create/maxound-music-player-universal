@@ -12,7 +12,7 @@
 | **Sin pausa** | Precarga la siguiente pista y la inicia al terminar la actual. En web no hay superposición intencional y puede existir un pequeño retardo de decodificación; en escritorio el motor Rust enlaza las muestras. |
 | **Crossfade** | La pista entrante empieza hasta *T* segundos antes del final efectivo de la saliente (1–20 s). Durante *T* **ambas suenan de verdad**: la saliente baja y la entrante sube. |
 
-**Eliminar silencios** es una opción independiente: calcula límites de reproducción para los extremos silenciosos. No modifica el archivo, no elimina graves ni recorta silencios internos. Viene desactivada.
+**Omitir silencios** es una opción independiente: calcula límites de reproducción para los extremos silenciosos. No modifica el archivo, no elimina graves ni recorta silencios internos. Viene desactivada.
 
 **Con un toque (0.4.0):** la fila *Transición* de Visualización y de la vista Avanzada aplica Normal, Sin pausa o Crossfade de 3, 5, 8 o 12 s con la misma ruta que la ventana (`setMix` en `www/app.js`). Con el motor nativo de Android el cambio rige desde la próxima canción.
 
@@ -23,7 +23,7 @@
 
 En ambos casos las ganancias complementarias suman 1, para evitar el aumento coherente de amplitud de dos señales superpuestas. Las curvas están escritas en Rust (`maxound-core`) y se compilan a WebAssembly (`www/dsp.wasm`, < 1 KB) para que web y escritorio usen exactamente la misma fórmula; si WebAssembly no está disponible, se usa una implementación JavaScript equivalente verificada por pruebas.
 
-*T* se limita a la mitad de la duración efectiva de cada pista para proteger pistas breves. No es sincronización por BPM, *beatmatching* ni normalización de sonoridad: el fundido puede no casar ritmos o tonalidades.
+*T* se limita a la mitad de la duración efectiva de cada pista para proteger pistas breves. El fundido no es sincronización por BPM ni *beatmatching*: puede no casar ritmos o tonalidades. La igualación de sonoridad la hace el volumen uniforme (sección 5).
 
 **Ejemplo:** dos canciones de 4:00 y 5:00 con 6 s superpuestos dan 8:54 de escucha efectiva. El contador de ejercicio cuenta una sola vez los 6 s de mezcla. Si pausas, se pausan ambos decks. *Reiniciar* solo afecta al reloj acumulado.
 

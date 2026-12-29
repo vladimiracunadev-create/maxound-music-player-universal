@@ -49,7 +49,7 @@ Los Chromebook con procesador ARM deben usar la opción A. Desde ChromeOS 145 el
 4. Si Play Protect avisa de una app no reconocida, elige **Más detalles → Instalar de todos modos** (es una compilación de depuración, no firmada para Google Play).
 5. Al pulsar **Escanear**, concede los permisos de **Música y audio** y **Notificaciones**.
 
-Es una compilación de prueba: el crossfade, la velocidad distinta de 1× y las visualizaciones usan el motor web dentro de la app, y la reproducción en segundo plano aún se está validando. Si algo falla, la aplicación web es la alternativa estable.
+Es una compilación de prueba: el ecualizador, el crossfade, la velocidad distinta de 1× y las visualizaciones usan el motor web dentro de la app, y la reproducción en segundo plano aún se está validando. Si algo falla, la aplicación web es la alternativa estable.
 
 #### 📱 iPhone y iPad
 

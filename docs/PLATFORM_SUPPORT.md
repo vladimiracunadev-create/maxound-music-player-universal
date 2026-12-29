@@ -38,12 +38,12 @@
 
 ## 3. Verificación
 
-| Área | Verificado en 0.4.0 | Pendiente |
+| Área | Verificado en 0.5.0 | Pendiente |
 |---|---|---|
-| Lógica web (biblioteca, mezcla, sesión, historial, perfiles, temas, recuperación) | Pruebas Node | Prueba auditiva en navegadores reales |
-| Motor Rust (mezcla, tempo, silencio, FFT, catálogo, historial) | Pruebas Cargo con WAV real | Altavoces reales, latencia |
+| Lógica web (biblioteca, mezcla, sesión, historial, perfiles, temas, recuperación, sonoridad, carpetas) | Pruebas Node | Prueba auditiva en navegadores reales |
+| Motor Rust (mezcla, tempo, silencio, FFT, catálogo, historial, sonoridad EBU R128) | Pruebas Cargo con WAV real | Altavoces reales, latencia |
 | Ventana Tauri | Compila y se empaqueta en los 3 sistemas | Arranque y uso en Windows, macOS y Linux |
-| Android / iOS | Revisión estática del código | Build, pantalla bloqueada, interrupciones, batería |
+| Android / iOS | Android: APK de depuración compilado en CI. iOS: revisión estática del código | Uso en dispositivos, pantalla bloqueada, interrupciones, batería; build de iOS |
 
 Resultados exactos y comandos en [VALIDATION.md](VALIDATION.md).
 

@@ -4,8 +4,8 @@
 
 ## Hecho en 0.5.0
 
-- [x] **Volumen uniforme** activo por defecto (EBU R128 / ITU-R BS.1770): por canción, por álbum o desactivado, con nivel de referencia configurable, protección de picos y lectura de etiquetas ReplayGain. Adelantado desde 0.6.0.
-- [x] Duración total de cada carpeta, en cualquier nivel (hasta días).
+- [x] **Volumen uniforme** activo por defecto (EBU R128 / ITU-R BS.1770): por canción, por álbum o desactivado, con nivel de referencia configurable, protección de picos y lectura de ReplayGain en MP3 (edición web). Adelantado desde 0.6.0.
+- [x] Duración total de cada carpeta, en cualquier nivel (días, horas, minutos y segundos).
 
 ## Hecho en 0.4.1
 
@@ -38,7 +38,7 @@
 - [x] Interfaz móvil adaptable, botón Atrás, márgenes del sistema e icono comercial.
 - [x] Capturas y auditoría automática de todas las pantallas.
 
-## 0.4.x — estabilización
+## 0.5.x — estabilización
 
 - [ ] Validar la ventana Tauri en Windows 11, macOS y Linux (arranque, selector, IPC, carátulas, restauración y salida).
 - [ ] Validar el APK en varios teléfonos: pantalla bloqueada, interrupciones, auriculares y batería.
@@ -47,6 +47,7 @@
 
 ## 0.6.0 — móvil autónomo
 
+- [ ] Volumen uniforme en iOS.
 - [ ] **Cola nativa autónoma**: persistencia, repetición, aleatorio, controles y transición sin depender de la WebView.
 - [ ] Compilar iOS y corregir incompatibilidades reales del plugin y del build.
 - [ ] Limpieza controlada de copias en el sandbox de iOS al retirar canciones.

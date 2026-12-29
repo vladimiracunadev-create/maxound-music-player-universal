@@ -21,7 +21,7 @@ HTML/CSS/JavaScript (www/)
 
 | Crate | Ruta | Responsabilidad |
 |---|---|---|
-| `maxound-core` | `rust/core` | DSP portable sin dependencias: cola, decks, curvas, silencio, WSOLA, EQ. |
+| `maxound-core` | `rust/core` | DSP portable sin dependencias: cola, decks, curvas, silencio, WSOLA, EQ, sonoridad (EBU R128). |
 | `maxound-native` | `rust/native` | Decodificación, salida CPAL (`device`), catálogo SQLite (`library`), FFmpeg, FFT, historial. Incluye las CLI `maxound-play` y `maxound-render`. |
 | `maxound-wasm` | `rust/wasm` | Curvas de fundido compiladas a `www/dsp.wasm` para la edición web. |
 | `maxound-desktop` | `src-tauri` | Aplicación Tauri 2: comandos IPC, selector de archivos, pantalla activa. |
@@ -70,12 +70,12 @@ cargo tauri dev
 cargo tauri build
 ```
 
-Los artefactos quedan en `src-tauri/target/release/` y `src-tauri/target/release/bundle/` (Linux: `.deb`/AppImage; macOS: `.app`/`.dmg`; Windows: MSI/NSIS). Los instaladores no están firmados: la firma de código es responsabilidad de quien distribuya. El *workflow* manual [`desktop-build.yml`](../.github/workflows/desktop-build.yml) compila los tres sistemas en GitHub Actions.
+Los artefactos quedan en `src-tauri/target/release/` y `src-tauri/target/release/bundle/` (Linux: `.deb`/`.rpm`/AppImage; macOS: `.app`/`.dmg`; Windows: MSI/NSIS). Los instaladores no están firmados: la firma de código es responsabilidad de quien distribuya. El *workflow* manual [`desktop-build.yml`](../.github/workflows/desktop-build.yml) compila los tres sistemas en GitHub Actions.
 
 ## 4. Biblioteca y migración
 
 1. Importa archivos o carpetas con el selector nativo. No se agregan directorios automáticamente.
-2. SQLite guarda rutas, metadatos, favoritos, listas y configuración en el directorio de datos de la aplicación; no guarda PCM ni copias. No muevas ni borres los originales: si mueves una canción idéntica, vuelve a importarla para reparar la ruta.
+2. SQLite guarda rutas, metadatos, favoritos, listas, configuración y la sonoridad medida de cada pista en el directorio de datos de la aplicación; no guarda PCM ni copias. No muevas ni borres los originales: si mueves una canción idéntica, vuelve a importarla para reparar la ruta.
 3. La huella es SHA-256 del archivo completo; la edición web usa otra huella, por lo que los identificadores no coinciden entre ediciones. Exporta desde la edición de origen antes de cambiar.
 4. El contador acumulado se guarda cada 5 s y al salir. En una transición se cuenta una sola muestra temporal; no aumenta en pausa ni con *frames* de *underrun*. Un cierre forzado puede perder los segundos desde el último punto de control.
 5. Se guardan la selección y la posición; al abrir, no suena nada sin una acción del usuario.

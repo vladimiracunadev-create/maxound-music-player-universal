@@ -10,6 +10,7 @@
 | Metadatos y carátulas | IndexedDB o SQLite local | **No** |
 | Listas, favoritos, cola | IndexedDB o SQLite local | **No** |
 | Historial de escucha | IndexedDB o SQLite local | **No** |
+| Sonoridad medida de cada canción (volumen uniforme) | IndexedDB o SQLite local | **No** |
 | Preferencias y contador | IndexedDB, `localStorage` o SQLite local | **No** |
 
 ## Qué no hace Maxound
@@ -36,7 +37,7 @@ GitHub sirve los archivos estáticos de la aplicación y, como cualquier servido
 
 ## Tus controles
 
-- Desactivar el historial en **Configuración → Privacidad**.
+- Desactivar el historial en **Configuración → Historial y privacidad**.
 - Borrar el historial (con confirmación) en **Historial**.
 - Exportar tus datos en JSON (índice, listas e historial).
 - Eliminar todo: borra los datos del sitio en el navegador o desinstala la app.

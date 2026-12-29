@@ -62,7 +62,7 @@ Pendientes conocidos del motor: la apertura de la siguiente pista ocurre en el h
 | `scripts/install-native.mjs` | Idempotente por entrada: no duplica permisos, servicios ni `UIBackgroundModes`; mensajes claros si falta el proyecto o si `MainActivity` ya define `onCreate` |
 | Workflows | `permissions: contents: read`, grupos de concurrencia, tiempos límite, caché de Cargo y compilación de escritorio con `--locked` |
 
-La aplicación Tauri requiere Rust 1.92+ por sus dependencias actuales; su compilación se verifica en GitHub Actions (ver [VALIDATION.md](VALIDATION.md)). El código Android e iOS se revisó estáticamente; falta compilarlo y probarlo en dispositivos.
+La aplicación Tauri requiere Rust 1.92+ por sus dependencias actuales; su compilación se verifica en GitHub Actions (ver [VALIDATION.md](VALIDATION.md)). (Estado en 0.1.0; desde 0.2.0 el APK de Android se compila en CI. Falta probarlo en teléfonos y compilar iOS.)
 
 ## 4 bis. Revisión de 0.2.0 — interfaz móvil y recorrido de todas las pantallas
 
