@@ -14,7 +14,8 @@ export function createVisualView(ctx){
  clock.id='visualElapsed';clock.setAttribute('aria-label',L('Tiempo acumulado de ejercicio','Accumulated workout time'));clock.setAttribute('aria-live','off');now.id='visualTrack';artist.id='visualArtist';running.id='visualRunning';
  const order=button(ctx.orderText(),ctx.order,'order-state visual-order');order.id='visualOrder';
  const file=el('div','visual-file');file.id='visualFile';
- timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,file,order,timerBox);
+ const queue=el('div','visual-queue');queue.id='visualQueue';queue.hidden=true;
+ timerBox.append(clockLabel,clock,running,button(L('Reiniciar','Reset'),ctx.reset));details.append(now,artist,file,queue,order,timerBox);
  const display=el('div','visual-display'),canvas=el('canvas','visual-canvas'),info=el('div','visual-info'),caption=el('span','visual-caption'),source=el('span','visual-source');canvas.setAttribute('aria-hidden','true');canvas.id='visualCanvas';info.append(caption,source);
  // Explains an empty canvas in plain words and, on the phone, offers the fix in one tap.
  const hint=el('div','visual-hint'),hintText=el('p',''),hintAction=button(L('Activar visualización real','Turn on live visualization'),()=>ctx.enableLive?.(),'primary');hint.hidden=true;hint.setAttribute('role','status');hint.append(hintText,hintAction);

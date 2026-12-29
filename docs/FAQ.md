@@ -27,6 +27,9 @@ No.
 
 ## Biblioteca
 
+**¿Puedo escuchar varias carpetas a la vez?**
+Sí. En **Carpetas**, marca **☐** las que quieras del mismo nivel y pulsa **▶ Escuchar juntas** o **⇄ Aleatorio**. Visualización muestra luego la carpeta de cada canción y cuántas llevas escuchadas.
+
 **¿Borra mis archivos si retiro una canción?**
 No. **Quitar de la biblioteca** solo la retira del índice de Maxound.
 
@@ -57,6 +60,18 @@ Usan la señal real del audio, igual que Visualización. En el celular, las canc
 No. Las skins de Maxound son originales; los archivos de pieles de otros programas tienen sus propios autores y licencias.
 
 ## Reproducción
+
+**¿Por qué suena más bajo cuando subo muchas bandas del ecualizador?**
+Porque Maxound baja el volumen general exactamente lo que sube la curva, para que nunca sature. Con 18 bandas las vecinas se suman, así que el ajuste puede ser mayor. Sube el volumen principal si hace falta.
+
+**¿Qué es el crossfeed y cuándo usarlo?**
+Con audífonos, cada oído oye solo su canal y el sonido parece estar «dentro de la cabeza». El crossfeed lleva un poco de los graves de un lado al otro, como pasa con parlantes. Úsalo solo con audífonos: está en **Ecualizador → Audífonos**.
+
+**¿El temporizador de apagado sigue con la pantalla apagada?**
+En Android sí: la parada por minutos la hace el servicio de reproducción. En el navegador y el escritorio funciona mientras Maxound esté abierto, aunque esté minimizado. Al cerrar la app el temporizador se cancela.
+
+**¿Por qué no aparece el icono en la bandeja en Linux?**
+Necesita AppIndicator. Los paquetes .deb y .rpm lo instalan; en GNOME puede hacer falta la extensión «AppIndicator». Sin él, Maxound funciona igual, solo sin icono.
 
 **¿Por qué todas las canciones suenan al mismo volumen?**
 Por el **volumen uniforme**, activo por defecto. Cada canción se mide una vez (EBU R128) y recibe un ajuste fijo de principio a fin; no comprime ni cambia su dinámica. Puedes elegir **Por álbum** o **Desactivado** en Configuración → Escucha y reproducción.

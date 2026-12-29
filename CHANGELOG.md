@@ -6,6 +6,25 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.7.0] — 2026-12-29
+
+### Añadido
+- **Ecualizador de 7, 10 o 18 bandas**: la curva se conserva al cambiar de bandas y el volumen general baja exactamente lo que sube la curva (pico real), para que nunca sature. Nuevo preajuste «Audífonos».
+- **Crossfeed para audífonos** (suave, medio o fuerte; tipo Bauer/bs2b) en la web y en el escritorio. Desactivado por defecto.
+- **Temporizador de apagado** (⏾): 15 a 120 minutos, otra cantidad o al terminar la canción, con bajada suave; en Android lo maneja el servicio de reproducción.
+- **Escritorio**: teclas multimedia y controles del sistema (SMTC, MPRIS y «Ahora suena»), icono en la bandeja y mini reproductor siempre visible.
+- **Escuchar varias carpetas juntas**: en Carpetas, en cualquier nivel, se marcan ☐ las que quieras (o todas) y una barra muestra cuántas carpetas, canciones y duración total, con **▶ Escuchar juntas** (en el orden de la lista) y **⇄ Aleatorio**.
+- **Visualización muestra la carpeta y las canciones escuchadas**: carpeta de la canción, qué carpetas suenan, «Canción 5 de 120» y cuántas llevas escuchadas (cuenta tras 30 s o la mitad de la canción). En la vista Avanzada también en los datos en vivo.
+- La auditoría de pantallas revisa también selectores, campos y tarjetas de cada sección.
+- Enlace a la hoja de ruta en la fila principal del README.
+
+### Corregido
+- Guardar la configuración ya no reinicia la skin elegida.
+- En el celular, los selectores de Vista, Idioma y Tema de Configuración se salían por la derecha de la pantalla: el texto largo de «Completa · todas las funciones» ensanchaba toda la tarjeta.
+
+### Cambiado
+- La hoja de ruta se corre: móvil autónomo pasa a 0.8.0; se suman letras, karaoke y las demás funciones comparadas con otros reproductores.
+
 ## [0.6.0] — 2026-12-29
 
 ### Añadido

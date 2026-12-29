@@ -1,6 +1,6 @@
 # Ediciones móviles (Android e iOS con Capacitor 7)
 
-> Documento técnico de Maxound 0.6.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
+> Documento técnico de Maxound 0.7.0. Estado por función en [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
 
 El núcleo web es independiente. Los archivos de `native/` son el código de los plugins propios de Maxound; cada release incluye solo un **APK de depuración** (sin firma de publicación); no se distribuyen AAB ni IPA. Capacitor 7 es la familia de versiones de referencia: valida la compatibilidad del SDK y del *toolchain* al instalar.
 

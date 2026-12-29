@@ -99,5 +99,7 @@ public class MaxoundNativePlugin extends Plugin {
  @PluginMethod public void pause(PluginCall c){if(PlaybackService.instance==null)c.resolve();else action(c,"pause");}
  @PluginMethod public void seek(PluginCall c){action(c,"seek");}
  @PluginMethod public void setVolume(PluginCall c){action(c,"volume");}
+ /** Temporizador de apagado por minutos: ms restantes, o -1 para cancelarlo. */
+ @PluginMethod public void sleep(PluginCall c){if(PlaybackService.instance==null){c.resolve();return;}try{Intent i=new Intent(getContext(),PlaybackService.class).setAction("sleep").putExtra("ms",(long)Math.round(c.getDouble("ms",-1.0)));getContext().startService(i);c.resolve();}catch(Exception e){c.reject(e.getMessage());}}
  @PluginMethod public void stop(PluginCall c){if(PlaybackService.instance==null)c.resolve();else action(c,"stop");}
 }

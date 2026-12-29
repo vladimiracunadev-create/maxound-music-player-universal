@@ -45,6 +45,8 @@ const AUDIT=`(()=>{const W=innerWidth,H=innerHeight,out=[];const vis=e=>{const s
  for(const e of scope){if(!vis(e))continue;const r=e.getBoundingClientRect();if(e.closest('nav,.history-table-wrap,.cards'))continue;
   if(r.right>W+1||r.left<-1)out.push((e.id||e.className||e.tagName)+' sale de la pantalla ('+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,30)+')');
   if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).textOverflow!=='ellipsis')out.push('texto cortado en botón: '+e.textContent.trim().slice(0,40));}
+ // Contenido de cada sección (selects, campos, tarjetas): nada puede pasar el borde derecho.
+ if(!document.getElementById('dialog').open)for(const e of document.querySelectorAll('#content select,#content input,#content button,#content .section-card,#content .setting-row')){if(!vis(e)||e.closest('nav,.history-table-wrap,.cards,.level-tabs'))continue;const r=e.getBoundingClientRect();if(r.right>W+1)out.push('contenido fuera de pantalla: '+(e.tagName+' '+(e.closest('.setting-row')?.querySelector('label')?.textContent||e.textContent||'')).trim().slice(0,40))}
  const d=document.getElementById('dialog');if(d.open){const r=d.getBoundingClientRect();if(r.bottom>H+1||r.top<-1)out.push('la ventana no cabe en la pantalla');const c=d.querySelector('.dialog-heading button').getBoundingClientRect();if(c.top<0||c.bottom>H)out.push('el botón cerrar no es visible');}
  return out})()`;
 async function shot(name){await sleep(500);await js(`(()=>{const s=document.getElementById('status');if(s)s.hidden=true;return true})()`);for(const x of await js(AUDIT))issues.push(name+': '+x);const {data}=await send('Page.captureScreenshot',{format:'jpeg',quality:80});await writeFile(path.join(out,name+'.jpg'),Buffer.from(data,'base64'));console.log('  ✓',name+'.jpg')}
@@ -96,6 +98,13 @@ try{
   await tryStep('modos',async()=>{await click('#modeOpen');await s('ventana-modos');await closeAll()});
   await tryStep('transiciones',async()=>{await click('#mixOpen');await s('ventana-transiciones');await closeAll()});
   await tryStep('ecualizador',async()=>{await click('#eqOpen');await s('ventana-ecualizador');await closeAll()});
+  await tryStep('ecualizador 18',async()=>{await click('#eqOpen');await sleep(300);
+   await js(`(()=>{const [count]=document.querySelectorAll('#dialog select');count.value='18';count.dispatchEvent(new Event('change'));return true})()`);await sleep(300);
+   await js(`(()=>{const sels=document.querySelectorAll('#dialog select');sels[1].value='Rock';sels[1].dispatchEvent(new Event('change'));const xf=sels[sels.length-1];xf.value='medium';xf.dispatchEvent(new Event('change'));return true})()`);await sleep(600);
+   await s('ecualizador-18');
+   await js(`(()=>{const sels=document.querySelectorAll('#dialog select');sels[0].value='7';sels[0].dispatchEvent(new Event('change'));sels[1].value='Plano';sels[1].dispatchEvent(new Event('change'));const xf=sels[sels.length-1];xf.value='off';xf.dispatchEvent(new Event('change'));return true})()`);await sleep(400);await closeAll()});
+  await tryStep('temporizador',async()=>{await click('#sleepOpen');await sleep(300);await s('ventana-temporizador');await dialogButton('30 min');await sleep(1200);await s('temporizador-activo');await click('#sleepOpen');await sleep(300);await dialogButton('Desactivar temporizador');await sleep(300);await closeAll()});
+  if(prefix==='escritorio')await tryStep('mini reproductor',async()=>{await view('Canciones');await viewport(460,132,false,2);await js(`(()=>{document.documentElement.classList.add('mini-player');return true})()`);await sleep(600);await s('mini-reproductor');await js(`(()=>{document.documentElement.classList.remove('mini-player');return true})()`);await viewport(1440,900,false,1);await sleep(500)});
   await tryStep('biblioteca',async()=>{await click('#backupOpen');await s('ventana-biblioteca');await closeAll()});
   await tryStep('pantalla activa',async()=>{await click('#wakeOpen');await sleep(300);if(await js(`document.getElementById('dialog').open`))await s('ventana-pantalla-activa');await closeAll()});
   await tryStep('menu cancion',async()=>{await view('Canciones');await rowButton('Opciones');await s('ventana-menu-cancion');await dialogButton('Editar metadatos');await s('ventana-editar-metadatos');await closeAll()});
@@ -103,6 +112,9 @@ try{
   await tryStep('albumes',async()=>{await view('Álbumes');await s('albumes');await click('.group-card');await sleep(500);await s('album-detalle')});
   await tryStep('artistas',async()=>{await view('Artistas');await s('artistas')});
   await tryStep('carpetas',async()=>{await view('Carpetas');await s('carpetas');await clickText('.level-tabs button','Nivel 2');await sleep(400);await s('carpetas-nivel-2');await clickText('.level-tabs button','Nivel 3');await sleep(400);await s('carpetas-nivel-3');await click('.folder-open');await sleep(500);await s('carpeta-detalle')});
+  await tryStep('carpetas seleccion',async()=>{await view('Carpetas');await clickText('.level-tabs button','Nivel 2');await sleep(400);
+   await js(`(()=>{const c=[...document.querySelectorAll('.folder-check')].slice(0,2);c.forEach(b=>b.click());return c.length})()`);await sleep(400);await s('carpetas-seleccion');
+   await clickText('.folder-pick-actions button','Escuchar juntas');await sleep(1500);await view('Visualización',1800);await s('visualizacion-carpetas');await view('Canciones')});
   await tryStep('orden',async()=>{await view('Canciones');await click('#orderState');await s('ventana-orden');await dialogButton('Aleatorio');await dialogButton('Todo');await closeAll();await s('orden-aleatorio');await click('#orderState');await dialogButton('En orden');await dialogButton('Sin repetir');await closeAll()});
   await tryStep('listas',async()=>{
    await view('Listas');await s('listas');

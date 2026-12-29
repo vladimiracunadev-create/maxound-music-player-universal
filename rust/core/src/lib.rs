@@ -7,6 +7,6 @@ pub mod player;
 pub mod silence;
 pub mod tempo;
 
-pub use dsp::{Curve, Equalizer, Frame, BANDS};
+pub use dsp::{Crossfeed, Curve, EqGains, Equalizer, Frame, BANDS, BANDS_10, BANDS_18};
 pub use player::{level_gain, AudioSource, Factory, Level, Mixer, Mode, Normalize, Options, Rendered, Repeat, Track};
 pub type AudioResult<T> = Result<T, String>;

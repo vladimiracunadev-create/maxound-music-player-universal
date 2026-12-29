@@ -1,8 +1,8 @@
-# Manual de usuario · Maxound 0.6.0
+# Manual de usuario · Maxound 0.7.0
 
 El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.6.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
-**Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador](#10-ecualizador) · [11. Visualización, temas y skins](#11-visualización-temas-y-skins) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
+**Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador y audífonos](#10-ecualizador-y-audífonos) · [11. Visualización, temas y skins](#11-visualización-temas-y-skins) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
 
 ---
 
@@ -116,6 +116,21 @@ Las carpetas aparecen cuando hay música: en Android después de pulsar **Escane
 - **▶** reproduce la carpeta en orden (por carpeta, disco y pista) y **⇄** en aleatorio, sin entrar en ella.
 - Al abrir una carpeta ves la ruta (cada parte se toca para subir de nivel), **▶ En orden**, **⇄ Aleatorio**, sus subcarpetas y sus canciones.
 
+#### Escuchar varias carpetas juntas
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-carpetas-seleccion.jpg" alt="Dos carpetas seleccionadas" width="230"><br><sub>Dos carpetas seleccionadas</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-carpetas-seleccion.jpg" alt="Selección de carpetas en escritorio" width="460"><br><sub>En escritorio</sub></td>
+</tr></table>
+
+En cualquier nivel, marca **☐** junto a las carpetas que quieras (o **Seleccionar todas**). Abajo aparece una barra con **cuántas carpetas, cuántas canciones y cuánto duran en total**, y los botones:
+
+- **▶ Escuchar juntas:** las reproduce una tras otra, en el orden de la lista y cada una en su orden propio.
+- **⇄ Aleatorio:** mezcla todas sus canciones.
+- **×** quita la selección.
+
+Al cambiar de nivel la selección se limpia, porque solo se juntan carpetas del mismo nivel (así ninguna canción se repite).
+
 ### Favoritos
 
 <table><tr>
@@ -136,7 +151,37 @@ Toca **♡** junto a una canción, o en el reproductor, para marcarla. El coraz�
 - Controles: aleatorio **⇄**, anterior **⏮**, reproducir/pausa, siguiente **⏭** y repetición **↻** (desactivada, toda la cola o una canción).
 - Arrastra la **barra de posición** para moverte dentro de la canción. El tiempo transcurrido queda a la izquierda y la duración a la derecha.
 - **Cola:** muestra la canción actual y las siguientes. **×** quita una pista y **Limpiar** vacía la cola. En el celular se cierra con **×** o con el botón **Atrás** del teléfono.
-- Las teclas multimedia, la pantalla de bloqueo y la notificación funcionan cuando la plataforma lo permite.
+- Las teclas multimedia, la pantalla de bloqueo y la notificación funcionan en el celular y en el navegador; en el escritorio, ver [Escritorio: teclas multimedia, bandeja y mini reproductor](#escritorio-teclas-multimedia-bandeja-y-mini-reproductor).
+
+### Temporizador de apagado
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-ventana-temporizador.jpg" alt="Ventana Temporizador de apagado" width="240"><br><sub>Ventana Temporizador de apagado</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-temporizador-activo.jpg" alt="Temporizador activo con la cuenta atrás en la barra" width="460"><br><sub>Activo: la cuenta atrás se ve en el botón ⏾</sub></td>
+</tr></table>
+
+Pulsa **⏾**, junto al botón de velocidad (en el celular, en la fila de abajo del reproductor), y elige:
+
+- **15, 30, 45, 60, 90 o 120 minutos**, o escribe otra cantidad (1 a 720) en **Otro** y pulsa **Iniciar**.
+- **Al terminar la canción:** se detiene cuando acaba la canción que suena, sin pasar a la siguiente. Si eliges otra canción a mano, el temporizador pasa a esa. Con crossfade se detiene antes de que empiece a oírse la siguiente.
+
+Antes de pausar, la música **baja con suavidad**: los últimos 30 segundos al usar minutos y los últimos 4 al terminar la canción. **Tu volumen guardado no cambia.** Mientras está activo, el botón muestra la cuenta atrás (por ejemplo **⏾ 23:41**) o **⏾ ♪**. Para cancelarlo, abre **⏾** y pulsa **Desactivar temporizador**. El temporizador no se guarda: al cerrar Maxound se cancela.
+
+En **Android**, la parada por minutos la hace el propio servicio de reproducción, así que **funciona con la pantalla apagada**.
+
+### Escritorio: teclas multimedia, bandeja y mini reproductor
+
+<table><tr>
+<td align="center"><img src="img/screenshots/escritorio-mini-reproductor.jpg" alt="Mini reproductor" width="460"><br><sub>Mini reproductor (460 × 132), siempre visible</sub></td>
+</tr></table>
+
+En la aplicación de escritorio (Windows, macOS y Linux):
+
+- **Teclas multimedia y controles del sistema:** las teclas ⏯ ⏮ ⏭ del teclado o de los audífonos, el panel multimedia de **Windows**, el control de música de **GNOME/KDE** (MPRIS) y **«Ahora suena»** de **macOS** muestran la canción actual y manejan Maxound: reproducir, pausar, anterior, siguiente y mover la posición. Funcionan también con la ventana minimizada.
+- **Icono en la bandeja:** con clic derecho (en macOS, en la barra de menús) ofrece **Mostrar Maxound, Reproducir / pausa, Anterior, Siguiente, Mini reproductor y Salir**. Un clic izquierdo trae la ventana al frente. Cerrar la ventana sigue cerrando Maxound por completo.
+- **Mini reproductor:** pulsa **⧉** en la barra del reproductor (o **Mini reproductor** en la bandeja). La ventana queda en una franja pequeña con la canción, los controles y la barra de posición, **siempre visible** sobre las demás ventanas. **⤒** activa o quita el «siempre visible» y **⤢** vuelve a la ventana completa, con su tamaño y posición anteriores.
+
+En Linux el icono de la bandeja necesita AppIndicator (los paquetes .deb y .rpm lo instalan; en GNOME puede requerir la extensión «AppIndicator»). Si no está, Maxound funciona igual, solo que sin icono.
 
 ### Orden de escucha
 
@@ -246,14 +291,28 @@ Si conoces el BPM de una pista, escríbelo en **BPM original**: queda asociado a
 
 Pulsa **Modo** en el reproductor: **Simple, Ejercicio, Ejercicio veloz, Relajación o Mezcla continua**. Para crear uno propio, ajusta velocidad, tono, volumen, ecualizador, mezcla y repetición y pulsa **Guardar ajustes actuales como modo**. Cambiar de modo no borra biblioteca, historial, listas ni contador, y no cambia tema, idioma ni privacidad. Tabla completa en [TEMPO_AND_MODES.md](TEMPO_AND_MODES.md).
 
-## 10. Ecualizador
+## 10. Ecualizador y audífonos
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-ventana-ecualizador.jpg" alt="Ecualizador" width="240"><br><sub>Celular</sub></td>
 <td align="center"><img src="img/screenshots/escritorio-ventana-ecualizador.jpg" alt="Ecualizador en escritorio" width="460"><br><sub>Escritorio</sub></td>
 </tr></table>
 
-Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal, Acústico y Rock) y preamplificación contra la saturación. En escritorio se abre desde **Ecualizador**, en la columna izquierda. En el celular, desde **Configuración → Abrir ecualizador** o **Biblioteca → Ecualizador**.
+En escritorio se abre desde **Ecualizador**, en la columna izquierda. En el celular, desde **Configuración → Abrir ecualizador** o **Biblioteca → Ecualizador**.
+
+- **Bandas:** elige **7** (60 Hz a 12 kHz, las de siempre), **10** (31 Hz a 16 kHz, una por octava) o **18** (55 Hz a 20 kHz, media octava, como los ecualizadores clásicos de escritorio). Al cambiar de número de bandas **la curva se conserva**: Maxound la reparte en las bandas nuevas para que suene parecido.
+- **Preajustes:** Plano, Graves, Vocal, Acústico, Rock y Audífonos, adaptados a las bandas elegidas.
+- **Sin saturación:** si subes bandas, Maxound **baja el volumen general exactamente lo que sube la curva** (calcula el pico real, incluida la suma de bandas vecinas). Por eso, con muchas bandas arriba, la música puede sonar algo más baja: es normal y evita la distorsión.
+
+<table><tr>
+<td align="center"><img src="img/screenshots/escritorio-ecualizador-18.jpg" alt="Ecualizador de 18 bandas con crossfeed" width="520"><br><sub>18 bandas y crossfeed</sub></td>
+</tr></table>
+
+### Audífonos (crossfeed)
+
+En la misma ventana, **Crossfeed: Desactivado, Suave, Medio o Fuerte**. Con audífonos, cada oído escucha solo su canal y la música parece sonar «dentro de la cabeza». El crossfeed lleva un poco de los graves de cada lado al otro, con un pequeño retraso, como pasa al escuchar con parlantes: el sonido se siente más natural y cansa menos en sesiones largas. **Úsalo solo con audífonos**; con parlantes no aporta. Por defecto está desactivado.
+
+El ecualizador y el crossfeed funcionan en la edición web y en el escritorio. En Android se aplican cuando la app usa el motor web (crossfade, velocidad distinta de 1× o visualización con sonido web); en modo Normal nativo no.
 
 ## 11. Visualización, temas y skins
 
@@ -271,7 +330,12 @@ Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal,
 <td align="center"><img src="img/screenshots/movil-visualizacion-titulo-largo.jpg" alt="Título largo completo" width="240"><br><sub>Título largo completo, también sobre la animación</sub></td>
 </tr></table>
 
-- **Visualización** (en la navegación o con **◉**) muestra la canción, el orden de escucha, un contador grande y una de **11 visualizaciones** que reaccionan a la señal real: barras, espectro continuo, osciloscopio, circular, árbol fractal, espiral fractal, rejilla neón, cintas, LED, anillos y partículas. **Pantalla completa** amplía la vista.
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-visualizacion-carpetas.jpg" alt="Visualización con carpeta y canciones escuchadas" width="240"><br><sub>Carpeta, posición en la cola y canciones escuchadas</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-visualizacion-carpetas.jpg" alt="Visualización en escritorio con carpeta" width="460"><br><sub>En escritorio</sub></td>
+</tr></table>
+
+- **Visualización** (en la navegación o con **◉**) muestra la canción, **la carpeta de la canción (▱), qué carpetas estás escuchando, en qué canción vas («Canción 5 de 120») y cuántas llevas escuchadas**, el orden de escucha, un contador grande y una de **11 visualizaciones** que reaccionan a la señal real: barras, espectro continuo, osciloscopio, circular, árbol fractal, espiral fractal, rejilla neón, cintas, LED, anillos y partículas. **Pantalla completa** amplía la vista. Una canción cuenta como escuchada cuando suena 30 segundos o la mitad de su duración; el contador vuelve a cero al empezar una cola nueva.
 - En **Configuración → Temas visuales y animaciones** eliges entre **16 diseños**: Clásico, Ejercicio, Ejercicio veloz, Ejercicio nocturno, Discoteca, Neón, Universo fractal, Psicodelia, Aurora, Océano, Retro 80, Vinilo, Estudio, Minimalista, Alto contraste y Cosmos. También eliges la visualización, su intensidad y su fluidez (12, 20 o 30 fps).
 - **Con un toque:** debajo de la visualización hay cinco filas que se aplican y se guardan al instante:
   - **Estilo:** Según tema, Desactivada, Barras, Espectro, Osciloscopio, Circular, Árbol y Espiral fractal, Rejilla neón, Cintas, LED, Anillos y Partículas.
@@ -436,7 +500,7 @@ Más casos en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 ## 19. Límites prácticos
 
 - En escritorio, el análisis de silencios necesita que la duración sea conocida y que el archivo admita búsqueda. En web se limita a archivos de hasta 10 minutos y 24 MiB.
-- En Android, el ecualizador, el crossfade y las velocidades distintas de 1× usan el motor web dentro de la app. En modo Normal nativo el ecualizador web no se aplica.
+- En Android, el ecualizador, el crossfeed, el crossfade y las velocidades distintas de 1× usan el motor web dentro de la app. En modo Normal nativo no se aplican.
 - En escritorio, el historial registra lo enviado al dispositivo de audio aunque el volumen esté a cero. En web y móvil es una estimación por eventos, menos precisa en segundo plano.
 - Los instaladores de escritorio no están firmados y el APK es de depuración (sin firma de publicación): es normal un aviso del sistema la primera vez ([INSTALLATION.md](INSTALLATION.md)).
 

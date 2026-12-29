@@ -2,7 +2,7 @@ use crate::{
     dsp::gains,
     silence::{self, Bounds, Silence},
     tempo::{speed, Tempo},
-    AudioResult, Curve, Equalizer, Frame,
+    AudioResult, Crossfeed, Curve, EqGains, Equalizer, Frame,
 };
 pub const BLOCK: usize = 256;
 
@@ -76,7 +76,9 @@ pub struct Options {
     pub silence: Silence,
     pub repeat: Repeat,
     pub volume: f32,
-    pub eq: [f32; 7],
+    pub eq: EqGains,
+    /// Nivel de crossfeed para audífonos (0 = desactivado), ver [`Crossfeed::set`].
+    pub crossfeed: f32,
     pub playback_rate: f32,
     pub preserve_pitch: bool,
     pub normalize: Normalize,
@@ -91,7 +93,8 @@ impl Default for Options {
             silence: Silence::default(),
             repeat: Repeat::Off,
             volume: 0.8,
-            eq: [0.; 7],
+            eq: EqGains::default(),
+            crossfeed: 0.,
             playback_rate: 1.,
             preserve_pitch: true,
             normalize: Normalize::Track,
@@ -193,6 +196,7 @@ pub struct Mixer<F: Factory> {
     queue: Vec<Track>,
     options: Options,
     eq: Equalizer,
+    crossfeed: Crossfeed,
     current: Option<Deck>,
     next: Option<Deck>,
     fade: Option<Fade>,
@@ -207,6 +211,7 @@ impl<F: Factory> Mixer<F> {
             queue: Vec::new(),
             options: Options::default(),
             eq: Equalizer::new(rate),
+            crossfeed: Crossfeed::new(rate),
             current: None,
             next: None,
             fade: None,
@@ -245,6 +250,9 @@ impl<F: Factory> Mixer<F> {
         }
         if self.options.eq != options.eq {
             self.eq.set(options.eq)
+        }
+        if self.options.crossfeed != options.crossfeed {
+            self.crossfeed.set(options.crossfeed)
         }
         let change_preload = self.options.mode != options.mode
             || self.options.repeat != options.repeat
@@ -413,7 +421,7 @@ impl<F: Factory> Mixer<F> {
         outgoing: Option<usize>,
     ) -> Rendered {
         Rendered {
-            audio: self.eq.process(frame.scale(self.options.volume)),
+            audio: self.crossfeed.process(self.eq.process(frame.scale(self.options.volume))),
             queue_index: index,
             position: pos,
             duration: dur.unwrap_or(0),

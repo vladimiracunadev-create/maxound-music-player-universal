@@ -1,6 +1,6 @@
 # Solución de problemas
 
-> Maxound 0.6.0. Si tu caso no aparece aquí, abre un [issue](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new/choose) con los datos que pide la plantilla.
+> Maxound 0.7.0. Si tu caso no aparece aquí, abre un [issue](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new/choose) con los datos que pide la plantilla.
 
 ## Web / PWA
 

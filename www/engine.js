@@ -2,8 +2,9 @@ import {deadline,CancelledError} from './async-control.js';
 import {playbackSpeed} from './profiles.js';
 import {native,platform} from './native.js';
 import {get} from './db.js';
+import {EQ_LAYOUTS,eqCount,eqGains,eqPeakDb,filterType} from './eq.js';
 import {mixSettings,overlapSeconds,fadeGains,gainCurves,analyzeSilence,canAnalyze} from './mixing.js';
-export const bands=[60,150,400,1000,2400,6000,12000];
+export const bands=EQ_LAYOUTS[7].bands;
 const overlapEnded=(d,end)=>d.audio.ended||d.audio.paused||d.audio.currentTime>=end-.03;
 
 /**
@@ -13,7 +14,7 @@ const overlapEnded=(d,end)=>d.audio.ended||d.audio.paused||d.audio.currentTime>=
  */
 export class Engine{
  constructor(audio,events,options={}){
-  this.events=events;this.mode='web';this.volume=.8;this.filters=[];
+  this.events=events;this.mode='web';this.volume=.8;this.filters=[];this.eq=Array(7).fill(0);this.crossfeed=0;this.xf=null;
   // Volume normalization: the app supplies one fixed linear gain per track (1 = original level).
   this.gainFor=()=>1;
   this.settings=mixSettings();this.visualEnabled=false;this.forceVisualWeb=false;this.analyser=null;this.playbackRate=1;this.preservePitch=true;this.makeAudio=options.makeAudio||(()=>new Audio());
@@ -117,12 +118,8 @@ export class Engine{
   if(!Context)return false;
   this.ctx=new Context();this.bus=this.ctx.createGain();
   for(const d of this.decks)this.connectDeck(d);
-  let n=this.bus;
-  for(const [i,f] of bands.entries()){
-   const b=this.ctx.createBiquadFilter();b.type=i===0?'lowshelf':i===bands.length-1?'highshelf':'peaking';b.frequency.value=f;b.Q.value=1;b.gain.value=0;n.connect(b);n=b;this.filters.push(b);
-  }
   this.preamp=this.ctx.createGain();this.master=this.ctx.createGain();
-  this.master.gain.value=this.volume;n.connect(this.preamp);this.preamp.connect(this.master);this.master.connect(this.ctx.destination);
+  this.master.gain.value=this.volume;this.buildEQ(this.eq.length);this.applyEQ();this.routeCrossfeed();this.master.connect(this.ctx.destination);
   if(this.visualEnabled)this.attachAnalyser();
   await deadline(this.ctx.resume(),this.timeout,'WebAudio no respondió.');return true;
  }
@@ -274,9 +271,44 @@ export class Engine{
  }
  async setEQ(gains){
   if(this.mode==='native')throw new Error('El ecualizador de WebAudio se aplica únicamente a la reproducción web.');
+  this.eq=eqGains(gains);
   await this.graph();
-  this.filters.forEach((f,i)=>f.gain.value=Number(gains[i]||0));
-  if(this.preamp)this.preamp.gain.value=10**(-Math.max(0,...gains)/20);
+  if(this.filters.length!==this.eq.length)this.buildEQ(this.eq.length);
+  this.applyEQ();
+ }
+ // bus → N filtros (7, 10 o 18) → preamp. Se reconstruye solo si cambia el número de bandas.
+ buildEQ(count){
+  const {bands:fs,q}=EQ_LAYOUTS[eqCount(count)];
+  try{this.bus.disconnect()}catch{}
+  for(const f of this.filters){try{f.disconnect()}catch{}}
+  this.filters=[];let n=this.bus;
+  fs.forEach((f,i)=>{const b=this.ctx.createBiquadFilter();b.type=filterType(i,fs.length);b.frequency.value=Math.min(f,this.ctx.sampleRate*.45);b.Q.value=q;b.gain.value=0;n.connect(b);n=b;this.filters.push(b)});
+  n.connect(this.preamp);
+ }
+ applyEQ(){
+  this.filters.forEach((f,i)=>f.gain.value=Number(this.eq[i]||0));
+  // Baja el volumen general según el pico real de la curva, para que nunca sature.
+  if(this.preamp)this.preamp.gain.value=10**(-eqPeakDb(this.eq,this.ctx?.sampleRate||48000)/20);
+ }
+ // Crossfeed para audífonos entre preamp y master; desactivado, queda fuera del camino.
+ async setCrossfeed(level){
+  const k=Number(level);this.crossfeed=Number.isFinite(k)?Math.min(.8,Math.max(0,k)):0;
+  if(this.mode==='native')return;
+  if(this.ctx)this.routeCrossfeed();else if(this.crossfeed>0)await this.graph();
+ }
+ routeCrossfeed(){
+  const k=this.crossfeed,c=this.ctx;
+  if(k>0&&!this.xf){
+   const input=c.createGain();input.channelCount=2;input.channelCountMode='explicit';input.channelInterpretation='speakers';
+   const split=c.createChannelSplitter(2),merge=c.createChannelMerger(2),pole=Math.exp(-2*Math.PI*700/c.sampleRate);
+   const lowpass=()=>{if(c.createIIRFilter)return c.createIIRFilter([1-pole],[1,-pole]);const b=c.createBiquadFilter();b.type='lowpass';b.frequency.value=700;b.Q.value=.5;return b};
+   const direct=[c.createGain(),c.createGain()],cross=[c.createGain(),c.createGain()];input.connect(split);
+   for(const ch of [0,1]){split.connect(direct[ch],ch);direct[ch].connect(merge,0,ch);const lp=lowpass(),d=c.createDelay(.01);d.delayTime.value=.0003;split.connect(lp,ch);lp.connect(d);d.connect(cross[ch]);cross[ch].connect(merge,0,1-ch)}
+   merge.connect(this.master);this.xf={input,direct,cross};
+  }
+  try{this.preamp.disconnect()}catch{}
+  if(k>0){for(const g of this.xf.direct)g.gain.value=1/(1+k);for(const g of this.xf.cross)g.gain.value=k/(1+k);this.preamp.connect(this.xf.input)}
+  else this.preamp.connect(this.master);
  }
  startTicker(){if(!this.playTicker)this.playTicker=setInterval(()=>this.tick(),80)}
  stopTicker(){if(this.playTicker){clearInterval(this.playTicker);this.playTicker=null}}

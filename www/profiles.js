@@ -1,4 +1,5 @@
 import {mixSettings} from './mixing.js';
+import {eqGains} from './eq.js';
 import {L} from './i18n.js';
 export const MIN_RATE=.5,MAX_RATE=2;
 export const RATE_STEPS=[.5,.75,1,1.25,1.5,1.75,2];
@@ -25,7 +26,7 @@ export function captureProfile(state,prefs){return {
  repeat:['off','all','one'].includes(state.repeat)?state.repeat:'off',shuffle:!!state.shuffle,
  mix:profileMix(state.mix),showSession:prefs.showSession!==false,
  volume:Number.isFinite(state.volume)?Math.min(1,Math.max(0,state.volume)):.8,
- eq:Array.isArray(state.eq)?Array.from({length:7},(_,i)=>Math.min(12,Math.max(-12,Number(state.eq[i])||0))):Array(7).fill(0),
+ eq:eqGains(state.eq),
  sort:['title','artist','album','recent','duration'].includes(state.sort)?state.sort:'title'
 }}
 export function restoreProfiles(raw){

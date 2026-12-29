@@ -6,14 +6,14 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.6.0-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.7.0-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![PWA](https://img.shields.io/badge/PWA-offline-5A0FC8?logo=pwa&logoColor=white)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/)
 [![Sin telemetría](https://img.shields.io/badge/telemetría-ninguna-2bb592)](PRIVACY.md)
 
-[**▶ Página del producto y descargas**](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) · [Abrir la app web](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/) · [Manual en PDF](https://vladimiracunadev-create.github.io/maxound-music-player-universal/Maxound-Manual-de-usuario.pdf) · [Instalación](docs/INSTALLATION.md) · [Manual](docs/USER_GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Estado por plataforma](docs/PLATFORM_SUPPORT.md) · [Documentación](docs/INDEX.md)
+[**▶ Página del producto y descargas**](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) · [Abrir la app web](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/) · [Manual en PDF](https://vladimiracunadev-create.github.io/maxound-music-player-universal/Maxound-Manual-de-usuario.pdf) · [Instalación](docs/INSTALLATION.md) · [Manual](docs/USER_GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Estado por plataforma](docs/PLATFORM_SUPPORT.md) · [**Hoja de ruta**](ROADMAP.md) · [Documentación](docs/INDEX.md)
 
 <img src="assets/brand/maxound-icon.svg" alt="Icono de Maxound" width="96">
 
@@ -38,6 +38,8 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 
 ## Funciones
 
+**Novedades 0.7** — **Ecualizador de 7, 10 o 18 bandas** que nunca satura (baja el volumen general justo lo que sube la curva) y **crossfeed para audífonos** (suave, medio o fuerte), **temporizador de apagado** (15 a 120 minutos, los que elijas o al terminar la canción, con bajada suave; en Android funciona con la pantalla apagada) y, en el **escritorio**, **teclas multimedia y controles del sistema** (panel de Windows, MPRIS de Linux y «Ahora suena» de macOS), **icono en la bandeja** y **mini reproductor siempre visible**. Además, **varias carpetas del mismo nivel se escuchan juntas**, y Visualización muestra **la carpeta y cuántas canciones llevas escuchadas**. → [Manual: audífonos y temporizador](docs/USER_GUIDE.md#10-ecualizador-y-audífonos) · [Qué viene después](ROADMAP.md)
+
 **Novedades 0.6** — **Skins**: el reproductor se viste como un **equipo Hi-Fi de los 80, un tocadiscos, un casete o una radio de válvulas**, cada uno con su paleta de colores y una cara que se mueve con la canción real (vinilo que gira, carretes, dial, vúmetros y ojo mágico con la señal). Se cambian con un toque en cualquier momento, sin cortar la música, y se adaptan a las vistas Sencilla, Completa y Avanzada. Por defecto, ninguna. Además, una **bienvenida de 11 pantallas**. → [Manual: Skins](docs/USER_GUIDE.md#skins)
 
 **Novedades 0.5** — **Volumen uniforme activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una vez según EBU R128 y recibe un único ajuste fijo, sin compresor (por canción, por álbum o desactivado; referencia −18 a −12 LUFS; protección de picos; en la web lee ReplayGain de los MP3). Además, **duración total de cada carpeta** en cualquier nivel, en días, horas, minutos y segundos. → [USER_GUIDE.md](docs/USER_GUIDE.md#volumen-uniforme) · [MIXING.md](docs/MIXING.md#5-volumen-uniforme)
@@ -48,7 +50,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 
 **Biblioteca** — Importa archivos y carpetas; navega por canciones, álbumes, artistas, carpetas por niveles, favoritos y listas; búsqueda sin tildes; metadatos ID3 y carátulas; detección de duplicados; edición del índice sin tocar el archivo; exportación JSON.
 
-**Reproducción** — Cola persistente, aleatorio por canción o por álbum, repetición, ecualizador de 7 bandas con *presets*, controles del sistema y restauración de la última posición.
+**Reproducción** — Cola persistente, aleatorio por canción o por álbum, repetición, ecualizador de 7, 10 o 18 bandas con *presets* y crossfeed para audífonos, temporizador de apagado, teclas multimedia y controles del sistema (también en el escritorio), mini reproductor e icono en la bandeja (escritorio) y restauración de la última posición.
 
 **Mezcla real** — Modos *Normal*, *Sin pausa* y *Crossfade* de 1 a 20 s en el que **las dos pistas suenan a la vez** con ganancias complementarias. Recorte opcional de silencios en los extremos. → [MIXING.md](docs/MIXING.md)
 
@@ -83,7 +85,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <img src="docs/img/screenshots/escritorio-albumes.jpg" alt="Álbumes en escritorio" width="49%"> <img src="docs/img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón en escritorio" width="49%">
 </p>
 
-<sub>Edición web 0.6.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
+<sub>Edición web 0.7.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
 
 ## Empezar en un minuto
 
@@ -125,7 +127,7 @@ Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST
 
 <p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
 
-En 0.6.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+En 0.7.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
 
 ## Calidad
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 868" width="1200" height="868" role="img" aria-labelledby="t d">
-<title id="t">Estado por plataforma de Maxound 0.6.0</title>
+<title id="t">Estado por plataforma de Maxound 0.7.0</title>
 <desc id="d">Matriz de funciones por edición: Web/PWA, escritorio Rust, Android e iOS, con su estado de verificación.</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1018"/><stop offset="1" stop-color="#121a28"/></linearGradient><style>
 .h{font-weight:700;font-size:22px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#edf2fa}
@@ -8,7 +8,7 @@
 .p{font-weight:600;font-size:13px;font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
 </style></defs>
 <rect width="1200" height="868" rx="20" fill="url(#bg)"/>
-<text x="40" y="52" class="h">Estado por plataforma · 0.6.0</text>
+<text x="40" y="52" class="h">Estado por plataforma · 0.7.0</text>
 <text x="40" y="78" class="s">Transparencia primero: qué está verificado y qué está escrito o compilado pero pendiente de probar en hardware real.</text>
 <text x="478" y="128" text-anchor="middle" class="t">Web / PWA</text><text x="672" y="128" text-anchor="middle" class="t">Escritorio Rust</text><text x="868" y="128" text-anchor="middle" class="t">Android</text><text x="1062" y="128" text-anchor="middle" class="t">iOS</text>
 <rect x="40" y="146" width="1120" height="44" rx="8" fill="#141a26"/>
@@ -34,7 +34,7 @@
 <rect x="802" y="308" width="132" height="26" rx="13" fill="#1f2b3f" stroke="#3a5a85"/><text x="868" y="326" text-anchor="middle" class="p" fill="#a9c8f5">APK compilado</text>
 <rect x="996" y="308" width="132" height="26" rx="13" fill="#2a1d22" stroke="#6b3a48"/><text x="1062" y="326" text-anchor="middle" class="p" fill="#f0a8bc">Pendiente</text>
 <rect x="40" y="350" width="1120" height="44" rx="8" fill="#141a26"/>
-<text x="60" y="378" class="s" style="fill:#cfd8e6">Ecualizador 7 bandas</text>
+<text x="60" y="378" class="s" style="fill:#cfd8e6">Ecualizador 18 bandas y crossfeed</text>
 <rect x="412" y="359" width="132" height="26" rx="13" fill="#1e382e" stroke="#366555"/><text x="478" y="377" text-anchor="middle" class="p" fill="#9ff0cf">Probado</text>
 <rect x="606" y="359" width="132" height="26" rx="13" fill="#1e382e" stroke="#366555"/><text x="672" y="377" text-anchor="middle" class="p" fill="#9ff0cf">Probado</text>
 <rect x="802" y="359" width="132" height="26" rx="13" fill="#1b2638" stroke="#334766"/><text x="868" y="377" text-anchor="middle" class="p" fill="#9fb8de">Vía WebAudio</text>
@@ -77,6 +77,6 @@
 <rect x="606" y="716" width="132" height="26" rx="13" fill="#1c212b" stroke="#323a48"/><text x="672" y="734" text-anchor="middle" class="p" fill="#7c879a">No aplica</text>
 <rect x="802" y="716" width="132" height="26" rx="13" fill="#1f2b3f" stroke="#3a5a85"/><text x="868" y="734" text-anchor="middle" class="p" fill="#a9c8f5">APK compilado</text>
 <rect x="996" y="716" width="132" height="26" rx="13" fill="#1c212b" stroke="#323a48"/><text x="1062" y="734" text-anchor="middle" class="p" fill="#7c879a">No aplica</text>
-<text x="40" y="788" class="s">Probado: pruebas automáticas superadas (85 Node + 36 Rust) · (APK) compilado: se compila en CI y se adjunta a cada release; falta validarlo en hardware real.</text>
+<text x="40" y="788" class="s">Probado: pruebas automáticas superadas (93 Node + 39 Rust) · (APK) compilado: se compila en CI y se adjunta a cada release; falta validarlo en hardware real.</text>
 <text x="40" y="812" class="s">Vía WebAudio: usa el motor web dentro de la app móvil · Fuente lista: código incluido, sin compilar · Pendiente: aún no implementado · No aplica.</text>
 </svg>

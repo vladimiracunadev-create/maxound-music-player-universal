@@ -459,3 +459,49 @@ small.file-name.same,.trackrow small.file-name.same{display:none}:root[data-ui="
 .skin-preview{display:block;aspect-ratio:132/56;border-radius:6px;overflow:hidden}
 .skin-preview[data-device="none"]{display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:22px}
 .skin-head{margin:14px 0 2px;font-size:15px}
+/* 0.7.0 — temporizador, ecualizador de 7/10/18 bandas y mini reproductor de escritorio */
+.quick-playback #sleepOpen{font-variant-numeric:tabular-nums}
+.quick-playback #sleepOpen.active,.mini-only.active{border-color:var(--accent);color:var(--accent)}
+.sleep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
+.sleep-grid button:last-child{grid-column:1/-1}
+.sleep-custom{display:flex;align-items:center;gap:8px;margin-bottom:12px}.sleep-custom input{width:84px;flex:none}
+.sleep-status{font-weight:650}
+.eq-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 12px}
+.eq-bands{display:grid;gap:4px}
+.eq-bands[data-count="18"] .band{grid-template-columns:72px 1fr 50px;font-size:13px}
+@media (min-width:720px){.eq-bands[data-count="18"]{grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,auto);grid-auto-flow:column;column-gap:24px}}
+.eq-subtitle{margin:18px 0 4px;font-size:16px}
+.mini-only{display:none}
+html.mini-player body{min-width:0;overflow:hidden}
+html.mini-player #app,html.mini-player .session-bar,html.mini-player .quick-playback,html.mini-player #deviceMini,html.mini-player #favNow,html.mini-player #orderState,html.mini-player #shuffle,html.mini-player #repeat,html.mini-player #mute,html.mini-player #volume,html.mini-player .skin-open,html.mini-player .skin-open-top,html.mini-player #mobileSettings,html.mini-player #queueToggle,html.mini-player #miniOpen{display:none!important}
+html.mini-player .player{inset:0;height:100vh;padding:8px 12px;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;gap:4px 10px;align-content:center}
+html.mini-player .player .track-info{grid-column:1!important;grid-row:1!important;display:flex;min-width:0}
+html.mini-player .player .extras{grid-column:2!important;grid-row:1!important;display:flex;gap:4px}
+html.mini-player .player .transport{grid-column:1/-1!important;grid-row:2!important;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+html.mini-player #miniArt{display:grid!important;width:40px;height:40px;flex:none}
+html.mini-player .mini-only{display:inline-flex}
+html.mini-player .transport .buttons button{padding:4px 8px}
+/* Configuración: ninguna fila puede ensanchar la tarjeta más allá de la pantalla. */
+.section-card{grid-template-columns:minmax(0,1fr)}
+.section-card>*{min-width:0}
+.setting-row>*{min-width:0;max-width:100%}
+.setting-row select{flex:0 1 auto}
+/* Carpetas: selección de varias del mismo nivel */
+.folder-row{grid-template-columns:auto minmax(0,1fr) auto auto}
+.folder-check{min-width:40px;min-height:44px;padding:0;font-size:20px;line-height:1;color:var(--muted)}
+.folder-row.picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.folder-row.picked .folder-check{color:var(--accent)}
+.folder-pick-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}
+.folder-pick-bar{position:sticky;top:10px;z-index:4;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;border:1px solid var(--accent);border-radius:12px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.folder-pick-text{font-weight:650;min-width:0}
+.folder-pick-actions{display:flex;flex-wrap:wrap;gap:8px}
+.folder-pick-actions button:not(.primary){border:1px solid var(--line)}
+/* Visualización: carpeta, posición en la cola y canciones escuchadas */
+.visual-queue{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--muted);min-width:0}
+.visual-queue span{overflow-wrap:anywhere}
+.visual-queue .visual-folder{color:var(--ink);font-weight:600}
+.visual-queue .visual-count{font-variant-numeric:tabular-nums}
+@media (max-width:700px){.folder-pick-bar{top:72px}}
+.eq-pair{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#dialog .sleep-custom input,.dialog-body .sleep-custom input{width:96px;max-width:96px;flex:0 0 96px;min-width:0}
+.visual-queue{justify-content:center;text-align:center}

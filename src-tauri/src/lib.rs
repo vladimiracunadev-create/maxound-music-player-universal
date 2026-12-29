@@ -1,6 +1,7 @@
 //! Desktop IPC adapter. The WebView never receives arbitrary filesystem paths.
 mod screen;
-use maxound_core::{silence::Silence, AudioResult, Curve, Mode, Normalize, Options, Repeat};
+mod system;
+use maxound_core::{silence::Silence, AudioResult, Curve, EqGains, Mode, Normalize, Options, Repeat};
 use maxound_native::visual::Signal;
 use maxound_native::{
     device::{DevicePlayer, Status},
@@ -95,7 +96,11 @@ struct Inputs {
     max_trim: f32,
     repeat: String,
     volume: f32,
-    eq: [f32; 7],
+    /// 7, 10 o 18 ganancias en dB; otra longitud es una curva plana.
+    eq: Vec<f32>,
+    /// Nivel de crossfeed para audífonos, 0 = desactivado.
+    #[serde(default)]
+    crossfeed: f32,
     #[serde(default = "default_rate")]
     playback_rate: f32,
     #[serde(default = "default_preserve")]
@@ -143,7 +148,8 @@ impl From<Inputs> for Options {
                 _ => Repeat::Off,
             },
             volume: x.volume,
-            eq: x.eq,
+            eq: EqGains::new(&x.eq),
+            crossfeed: x.crossfeed,
             playback_rate: x.playback_rate,
             preserve_pitch: x.preserve_pitch,
             normalize: match x.normalize.as_str() {
@@ -428,7 +434,23 @@ pub fn run() {
                 .flatten()
                 .and_then(|v| v.get("recordHistory").and_then(Value::as_bool))
                 .unwrap_or(true);
+            let english = catalog
+                .get("settings", "preferences")
+                .ok()
+                .flatten()
+                .and_then(|v| v.get("language").and_then(Value::as_str).map(|l| l == "en"))
+                .unwrap_or(false);
             app.manage(Mutex::new(screen::Screen::default()));
+            app.manage(system::Events::default());
+            app.manage(system::Mini::default());
+            system::init_media(app.handle());
+            // Si en Linux falta la biblioteca AppIndicator, el reproductor debe seguir funcionando.
+            let handle = app.handle().clone();
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| system::init_tray(&handle, english))) {
+                Ok(Err(e)) => eprintln!("Maxound: icono en la bandeja no disponible: {e}"),
+                Err(_) => eprintln!("Maxound: icono en la bandeja no disponible"),
+                Ok(Ok(())) => {}
+            }
             app.manage(AppState {
                 catalog: Mutex::new(catalog),
                 device: Mutex::new(None),
@@ -472,6 +494,9 @@ pub fn run() {
             rust_visual_enabled,
             rust_visual,
             screen::rust_keep_screen,
+            system::rust_media_update,
+            system::rust_media_events,
+            system::rust_mini,
             rust_play,
             rust_pause,
             rust_stop,

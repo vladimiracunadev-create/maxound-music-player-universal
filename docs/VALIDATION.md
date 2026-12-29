@@ -1,8 +1,25 @@
-# Validación · 0.6.0
+# Validación · 0.7.0
 
-> Resultados reales obtenidos entre el 24 y el 29 de diciembre de 2026 para las versiones 0.1.0 a 0.6.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos entre el 24 y el 29 de diciembre de 2026 para las versiones 0.1.0 a 0.7.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
-## 0. Novedades verificadas en 0.6.0
+## 0. Novedades verificadas en 0.7.0
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Ecualizador 7/10/18: bandas iguales en web y Rust | La prueba lee `dsp.rs` y compara con `eq.js` | ✅ Node |
+| Ecualizador: nunca satura | Pico real de la curva (Node) y seno a escala completa con todas las bandas en +12 dB (Rust) ≤ escala completa | ✅ Node y Cargo |
+| Ecualizador: cambiar de bandas conserva la curva | Interpolación logarítmica 7 → 18 y 10 → 7 | ✅ Node |
+| Ecualizador de 18 bandas en Chrome | Cambiar a 18 bandas y Rock, recargar: se conserva; reproduce sin errores | ✅ |
+| Crossfeed | Rust: desactivado es exacto, mono conserva su nivel, un bajo a la izquierda llega a la derecha. Chrome: suena con crossfeed Medio sin errores | ✅ Cargo y Chrome |
+| Temporizador por minutos | Bajada los últimos 30 s y parada al llegar a cero; límite 720 min | ✅ Node |
+| Temporizador al terminar la canción | Chrome: se detuvo en 0:11 de 0:12 sin pasar a la siguiente; parada antes del crossfade (Node) | ✅ |
+| Teclas multimedia, bandeja y mini reproductor | Compila en Windows, macOS y Linux (CI). Diseño del mini reproductor a 460 × 132 en oscuro, claro y Hi-Fi 80 | ✅ compilación y diseño · ⏳ uso real en cada escritorio |
+| Temporizador en Android con pantalla apagada | Código en el servicio de reproducción | ⏳ prueba en teléfono |
+| Varias carpetas juntas | Orden de la lista, sin repetir canciones (Node); selección, barra y reproducción en el recorrido de capturas | ✅ |
+| Visualización con carpeta y escuchadas | Recorrido de capturas en celular y escritorio | ✅ |
+| Configuración en el celular | Antes, Vista, Idioma y Tema terminaban en 382 px con pantalla de 375 px; ahora nada pasa del borde (Chrome 375 px) y la auditoría lo revisa en cada captura | ✅ |
+
+## 0.1. Novedades verificadas en 0.6.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -15,7 +32,7 @@
 | Bienvenida | 11 pantallas, Anterior / Siguiente / Saltar | ✅ |
 | Pruebas Node | `node --test` | ✅ 85/85 |
 
-## 0.0. Novedades verificadas en 0.5.0
+## 0.2. Novedades verificadas en 0.5.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -29,7 +46,7 @@
 | Pruebas Node | `node --test` | ✅ 80/80 |
 | Motor Rust | `cargo test` en CI (estable y 1.89) | ✅ 36 pruebas |
 
-## 0.1. Seguridad verificada en 0.4.1
+## 0.3. Seguridad verificada en 0.4.1
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -38,7 +55,7 @@
 | Motor con la nueva versión mínima | Job `msrv` de CI con Rust 1.89 y job `core` con Rust estable | ✅ (ver ejecución de la release) |
 | Auditoría automática | Job `audit` de CI con `cargo audit` | ✅ |
 
-## 0.2. Novedades verificadas en 0.4.0
+## 0.4. Novedades verificadas en 0.4.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -47,7 +64,7 @@
 | Todas las pantallas | `scripts/screenshots.mjs`: 97 capturas, nuevas de modos (espejo, estela), filas de opciones, título largo, vista Sencilla con su Configuración y vista Avanzada con su barra | ✅ Auditoría sin problemas. La revisión a ojo detectó y se corrigieron: botones de la barra Avanzada sin forma, nombre de archivo repetido cuando ya contiene el título, leyenda de Visualización que no cambiaba con el estilo y avisos de estado en las capturas |
 | Títulos | Canción con título de 60 caracteres sin espacios en la barra, la cola, las listas y Visualización | ✅ Se ve completo en varias líneas, sin «…» |
 
-## 0.3. Correcciones verificadas en 0.3.1
+## 0.5. Correcciones verificadas en 0.3.1
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -56,7 +73,7 @@
 | Pruebas Node y verificación | `node --test`, `node scripts/check.mjs` | ✅ 69/69 · versión 0.3.1 en todos los manifiestos |
 | Cierre desde Recientes en Android | Compilación del APK en CI | ✅ Compila. La prueba en el teléfono queda pendiente |
 
-## 0.4. Novedades verificadas en 0.3.0
+## 0.6. Novedades verificadas en 0.3.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
@@ -67,7 +84,7 @@
 | Todas las pantallas, incluidas las nuevas | `scripts/screenshots.mjs`: bienvenida, carpetas por niveles con nombres largos sin espacios y rutas profundas, orden de escucha, tres vistas y visualización de un toque | ✅ Auditoría sin problemas. Detectó y se corrigieron: selectores de estilo y color fuera de la pantalla, pestañas de nivel cortadas, controles de la vista Avanzada fuera de la vista y el selector de vistas ausente en Visualización y Configuración |
 | Página del producto | Armada con `scripts/build-site.mjs`, revisada en celular y escritorio | ✅ Descargas resueltas desde la última release |
 
-## 0.5. Novedades verificadas en 0.2.0
+## 0.7. Novedades verificadas en 0.2.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|

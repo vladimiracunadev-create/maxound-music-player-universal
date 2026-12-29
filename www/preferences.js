@@ -1,9 +1,10 @@
 import {visualPrefs,applyTheme} from './themes.js';
 import {devicePref} from './devices.js';
-export const DEFAULT_PREFERENCES=Object.freeze({id:'preferences',language:'es',theme:'dark',recordHistory:true,rememberPosition:true,showSession:true,uiMode:'full',device:'none',...visualPrefs()});
+import {crossfeedPref} from './eq.js';
+export const DEFAULT_PREFERENCES=Object.freeze({id:'preferences',language:'es',theme:'dark',recordHistory:true,rememberPosition:true,showSession:true,uiMode:'full',device:'none',crossfeed:'off',...visualPrefs()});
 export function preferences(raw={}){
  raw=raw&&typeof raw==='object'?raw:{};
- return {id:'preferences',language:['es','en'].includes(raw.language)?raw.language:'es',theme:['dark','light','system'].includes(raw.theme)?raw.theme:'dark',recordHistory:raw.recordHistory!==false,rememberPosition:raw.rememberPosition!==false,showSession:raw.showSession!==false,uiMode:['simple','full','advanced'].includes(raw.uiMode)?raw.uiMode:'full',device:devicePref(raw.device),...visualPrefs(raw)};
+ return {id:'preferences',language:['es','en'].includes(raw.language)?raw.language:'es',theme:['dark','light','system'].includes(raw.theme)?raw.theme:'dark',recordHistory:raw.recordHistory!==false,rememberPosition:raw.rememberPosition!==false,showSession:raw.showSession!==false,uiMode:['simple','full','advanced'].includes(raw.uiMode)?raw.uiMode:'full',device:devicePref(raw.device),crossfeed:crossfeedPref(raw.crossfeed),...visualPrefs(raw)};
 }
 export function applyAppearance(p,doc=document){
  doc.documentElement.lang=p.language;

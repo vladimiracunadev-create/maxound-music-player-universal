@@ -19,3 +19,8 @@ export function folderBase(tracks){let common=null;for(const t of tracks){const 
 export function folderLevels(tracks,base=folderBase(tracks)){const levels=[];for(const t of tracks){const rel=folderParts(t.folder).slice(base);for(let d=1;d<=rel.length;d++){const m=levels[d-1]||(levels[d-1]=new Map()),key=rel.slice(0,d).join('/');if(!m.has(key))m.set(key,{key,depth:d,name:rel[d-1],path:rel.slice(0,d),tracks:[],folders:new Set()});const g=m.get(key);g.tracks.push(t);if(d<rel.length)g.folders.add(rel[d])}}return levels.map(m=>[...m.values()].map(g=>({...g,subfolders:g.folders.size,folders:undefined})).sort((a,b)=>compare(a.key,b.key)))}
 export function folderRoot(tracks,base=folderBase(tracks)){const p=tracks.length?folderParts(tracks[0].folder).slice(0,base):[];return p.join('/')}
 export function folderOrder(tracks){return [...tracks].sort((a,b)=>compare(a.folder,b.folder)||(a.disc||1)-(b.disc||1)||(a.track||0)-(b.track||0)||compare(a.title,b.title))}
+// Varias carpetas del mismo nivel escuchadas juntas: en el orden de la lista, cada una en su
+// orden propio y sin repetir canciones.
+export function folderSelection(groups,keys){const want=new Set(keys),seen=new Set(),out=[];for(const g of groups){if(!want.has(g.key))continue;for(const t of folderOrder(g.tracks))if(!seen.has(t.id)){seen.add(t.id);out.push(t)}}return out}
+// Ruta de la carpeta de una canción, relativa a la carpeta base de la biblioteca.
+export function folderLabel(t,base=0){return t?folderParts(t.folder).slice(base).join(' › '):''}
