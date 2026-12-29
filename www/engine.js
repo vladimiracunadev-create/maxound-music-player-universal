@@ -14,6 +14,8 @@ const overlapEnded=(d,end)=>d.audio.ended||d.audio.paused||d.audio.currentTime>=
 export class Engine{
  constructor(audio,events,options={}){
   this.events=events;this.mode='web';this.volume=.8;this.filters=[];
+  // Volume normalization: the app supplies one fixed linear gain per track (1 = original level).
+  this.gainFor=()=>1;
   this.settings=mixSettings();this.visualEnabled=false;this.forceVisualWeb=false;this.analyser=null;this.playbackRate=1;this.preservePitch=true;this.makeAudio=options.makeAudio||(()=>new Audio());
   this.mediaGet=options.mediaGet||((id)=>get('media',id));
   this.makeUrl=options.makeUrl||((blob)=>URL.createObjectURL(blob));
@@ -105,7 +107,7 @@ export class Engine{
  connectDeck(d){
   if(d.node)return;
   d.source=this.ctx.createMediaElementSource(d.audio);
-  d.node=this.ctx.createGain();d.node.gain.value=d.gain;
+  d.node=this.ctx.createGain();d.node.gain.value=d.gain*(d.norm||1);
   d.audio.volume=1;
   d.source.connect(d.node);d.node.connect(this.bus);
  }
@@ -133,10 +135,12 @@ export class Engine{
   if(!enabled&&this.analyser){try{this.master.disconnect(this.analyser)}catch{}this.analyser=null}
   if(enabled){if(this.ctx)this.attachAnalyser();else if(this.mode==='web'&&this.wantsPlay)this.graph().catch(()=>{})}
  }
+ normFor(track){try{const g=Number(this.gainFor(track));return Number.isFinite(g)&&g>0?Math.min(2,g):1}catch{return 1}}
  setGain(d,value){
-  d.gain=value;
-  if(d.node){const p=d.node.gain;p.cancelScheduledValues(0);p.setValueAtTime(value,this.ctx.currentTime)}
-  else d.audio.volume=this.volume*value;
+  d.gain=value;const g=value*(d.norm||1);
+  if(d.node){const p=d.node.gain;p.cancelScheduledValues(0);p.setValueAtTime(g,this.ctx.currentTime)}
+  // Without WebAudio an element can only attenuate; boosting needs the graph (see play()).
+  else d.audio.volume=Math.min(1,this.volume*g);
  }
  seekDeck(d,seconds){this.historySample(d);try{d.audio.currentTime=Math.max(0,Number(seconds)||0)}catch{}this.historySample(d,true)}
  clearDeck(d){
@@ -145,7 +149,7 @@ export class Engine{
   d.clearing=true;d.audible=false;
   d.audio.pause();d.audio.removeAttribute('src');d.audio.load();
   if(d.url){this.revokeUrl(d.url);d.url=null}
-  d.track=null;d.token=null;d.bounds=null;this.setGain(d,1);
+  d.track=null;d.token=null;d.bounds=null;d.norm=1;this.setGain(d,1);
   d.clearing=false;
  }
  async webAsset(track){
@@ -177,7 +181,8 @@ export class Engine{
     }
    }
    if(!valid()){if(asset.owned)this.revokeUrl(asset.src);return false}
-   this.clearDeck(d);d.track=track;d.historyKey='web-'+(++this.historySequence);d.token=token;d.bounds=bounds;
+   this.clearDeck(d);d.track=track;d.historyKey='web-'+(++this.historySequence);d.token=token;d.bounds=bounds;d.norm=this.normFor(track);this.setGain(d,d.gain);
+   if(d.norm>1&&!this.ctx&&this.wantsPlay)this.graph().catch(()=>{});
    if(asset.owned)d.url=asset.src;
    d.audio.src=asset.src;this.configureRate(d.audio);d.audio.load();
    if(bounds?.start>0)this.seekDeck(d,bounds.start);
@@ -209,7 +214,7 @@ export class Engine{
   const g=++this.generation;await this.pause();if(g!==this.generation)throw new CancelledError();this.nativeHistorySample(this.nativeHistory?.position||0,false,true);this.transitioning=false;this.invalidatePrepared();
   this.fade=null;this.events.mix?.(null);for(const d of this.decks)this.clearDeck(d);this.active=0;this.endedSent=false;
   const useNative=track.source==='native'&&native&&this.settings.mode==='normal'&&!this.settings.trimSilence&&this.playbackRate===1&&!this.forceVisualWeb;
-  if(useNative){this.mode='native';this.nativeHistory={key:'native-'+(++this.historySequence),track,position:0};await deadline(native.load({uri:track.uri,id:track.id,title:track.title,artist:track.artist||'',album:track.album||''}),this.timeout,'La carga móvil no respondió.');if(g!==this.generation)throw new CancelledError();await deadline(native.setVolume({volume:this.volume}),this.timeout,'El volumen móvil no respondió.');return}
+  if(useNative){this.mode='native';this.nativeHistory={key:'native-'+(++this.historySequence),track,position:0};await deadline(native.load({uri:track.uri,id:track.id,title:track.title,artist:track.artist||'',album:track.album||'',gain:this.normFor(track)}),this.timeout,'La carga móvil no respondió.');if(g!==this.generation)throw new CancelledError();await deadline(native.setVolume({volume:this.volume}),this.timeout,'El volumen móvil no respondió.');return}
   if(native)await deadline(native.stop(),this.timeout,'El motor móvil no respondió.').catch(()=>{});
   if(g!==this.generation)throw new CancelledError();this.mode='web';
   if(!await this.loadDeck(this.decks[0],track,null,()=>g===this.generation))throw new CancelledError();
@@ -220,7 +225,7 @@ export class Engine{
   const g=this.generation,attempt=++this.playAttempt;
   this.wantsPlay=true;this.endedSent=false;for(const d of this.decks)this.configureRate(d.audio);
   try{
-   if(this.settings.mode==='crossfade'||this.ctx||this.visualEnabled){
+   if(this.settings.mode==='crossfade'||this.ctx||this.visualEnabled||this.decks.some(d=>(d.norm||1)>1)){
     try{if(await this.graph()===false&&this.settings.mode==='crossfade')this.events.mixStatus?.('WebAudio no está disponible. Se usará una transición sin mezcla.')}catch(e){this.events.mixStatus?.('WebAudio no está disponible.');if(this.ctx?.state==='suspended')throw e}
    }
    if(g!==this.generation||attempt!==this.playAttempt||!this.wantsPlay)throw new CancelledError();
@@ -264,7 +269,7 @@ export class Engine{
  async setVolume(v){
   this.volume=v;
   if(this.master)this.master.gain.value=v;
-  else for(const d of this.decks)d.audio.volume=v*d.gain;
+  else for(const d of this.decks)d.audio.volume=Math.min(1,v*d.gain*(d.norm||1));
   if(this.mode==='native')await native.setVolume({volume:v});
  }
  async setEQ(gains){
@@ -349,7 +354,7 @@ export class Engine{
   if(remaining<=.025){this.finishFade();return}
   if(f.out.node&&f.in.node){
    const [a,b]=gainCurves(p,f.curve);const now=this.ctx.currentTime;
-   for(const [d,v] of [[f.out,a],[f.in,b]]){d.node.gain.cancelScheduledValues(0);d.node.gain.setValueCurveAtTime(v,now,remaining)}
+   for(const [d,v] of [[f.out,a],[f.in,b]]){const n=d.norm||1;if(n!==1)for(let i=0;i<v.length;i++)v[i]*=n;d.node.gain.cancelScheduledValues(0);d.node.gain.setValueCurveAtTime(v,now,remaining)}
   }else{const [a,b]=fadeGains(p,f.curve);this.setGain(f.out,a);this.setGain(f.in,b)}
  }
  freezeFade(){

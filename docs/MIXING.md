@@ -1,6 +1,6 @@
 # Transiciones musicales: diseño e investigación
 
-> Documento técnico de Maxound 0.4.1. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#8-transiciones-entre-canciones).
+> Documento técnico de Maxound 0.5.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#8-transiciones-entre-canciones).
 
 <p align="center"><img src="img/crossfade.svg" alt="Curvas de crossfade suave y lineal entre una pista saliente y una entrante" width="900"></p>
 
@@ -51,13 +51,33 @@ El solapamiento y la duración se calculan por *frames* de salida: dos pistas de
 
 En modo Normal con archivos nativos se mantiene MediaPlayer / AVAudioPlayer. Los modos de mezcla usan dos elementos WebAudio dentro de la WebView: Android convierte la URI de MediaStore con `Capacitor.convertFileSrc` e iOS expone solo la ruta de un archivo verificado dentro del sandbox. Con pantalla bloqueada o aplicación suspendida se requieren pruebas en dispositivo real; ver [MOBILE_SETUP.md](MOBILE_SETUP.md).
 
-## 5. Presupuesto de memoria
+## 5. Volumen uniforme
+
+Normalización de sonoridad **activa por defecto** (`mix.normalize`: `track` | `album` | `off`; `mix.targetLufs`: −18, −16, −14 o −12). No es un compresor ni un AGC: cada pista recibe **una ganancia fija** calculada una vez, así que su dinámica interna no cambia.
+
+**Medición** — Sonoridad integrada según ITU-R BS.1770-4 / EBU R128: filtro de ponderación K (*shelf* de +4 dB sobre ~1,7 kHz y paso alto de ~38 Hz, coeficientes calculados para cualquier frecuencia de muestreo), bloques de 400 ms con 75 % de solapamiento, compuerta absoluta de −70 LUFS y relativa de −10 LU. También se guarda el pico de muestra.
+
+| Motor | Dónde se mide | Dónde se guarda | Cómo se aplica |
+|---|---|---|---|
+| Escritorio | `rust/core/src/loudness.rs`, hilo de fondo con su propia conexión SQLite, decodificando a 44,1 kHz | tabla `loudness(id, lufs, peak)` | `Deck` multiplica cada *frame* por la ganancia (`player.rs`, `level_gain`) |
+| Web | `www/loudness.js`: `decodeAudioData` a 16 kHz (8 kHz en archivos muy largos, para no pasar de ~64 MB) | campo `loudness` de la pista en IndexedDB | ganancia del deck en WebAudio; sin grafo, solo atenuación con `audio.volume` |
+| Android (modo Normal) | igual que la web, leyendo el archivo con `convertFileSrc` | igual que la web | `MediaPlayer.setVolume` para bajar y `LoudnessEnhancer` para subir |
+
+**Ganancia** — `ganancia_dB = referencia − LUFS`, limitada a **+6 dB** y, si sube, a que el pico quede en **−1 dBFS** como máximo. En la web el pico medido a baja frecuencia de muestreo lleva 1 dB extra de margen. En modo **álbum** se usa la media de energía de las pistas medidas del mismo álbum y artista (`10·log10(media(10^(L/10)))`), como ReplayGain.
+
+**ReplayGain** — En la web se leen `TXXX:REPLAYGAIN_TRACK_GAIN/PEAK` de los MP3; con referencia de −18 LUFS, `LUFS = −18 − ganancia`.
+
+**Cuándo cambia** — La ganancia se fija al cargar cada pista. Un cambio de ajuste o una medición nueva se aplican desde la pista siguiente, nunca a mitad de una canción. En crossfade, las curvas de fundido se multiplican por la ganancia de cada deck.
+
+**Prueba de referencia** — EBU Tech 3341: un seno de 1 kHz a −23 dBFS mide −23,0 LUFS (pruebas en `loudness.rs` y `tests/loudness.test.mjs`, a 8, 16, 44,1 y 48 kHz).
+
+## 6. Presupuesto de memoria
 
 - No se decodifica la lista completa: dos elementos y un candidato.
 - El análisis de silencio tiene límites de duración y tamaño.
 - En Rust, como máximo dos decodificadores activos y buffers de 256 *frames* por deck.
 
-## 6. Referencias consultadas
+## 7. Referencias consultadas
 
 - AIMP para PC, funciones: <https://aimp.ru/?do=features&os=windows> — distingue efectos de mezcla, fundidos, pausa entre pistas, normalización y supresión de silencio.
 - AIMP v4.60, notas del desarrollador: <https://aimp.ru/blogs/?language=en&p=805> — parametriza umbral de señal silenciosa y duración mínima.
@@ -66,7 +86,7 @@ En modo Normal con archivos nativos se mantiene MediaPlayer / AVAudioPlayer. Los
 
 Estas referencias sirven para comparar funciones, no implican que Maxound replique una implementación interna de terceros. No se copió código, arte ni interfaz.
 
-## 7. Cómo probarlo
+## 8. Cómo probarlo
 
 - `pnpm test` evalúa curvas, límites de análisis y una simulación controlada de dos decks.
 - `pnpm rust:test` verifica la mezcla por *frames* en el núcleo Rust.

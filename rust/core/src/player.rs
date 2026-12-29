@@ -6,11 +6,43 @@ use crate::{
 };
 pub const BLOCK: usize = 256;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Track {
     pub id: String,
     pub path: String,
     pub title: String,
+    /// Measured loudness; None plays at its original level.
+    pub level: Option<Level>,
+}
+/// Integrated loudness of a track (and of its album) in LUFS, sample peak in dBFS.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Level {
+    pub track_lufs: f32,
+    pub album_lufs: Option<f32>,
+    pub peak_db: f32,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Normalize {
+    Off,
+    #[default]
+    Track,
+    Album,
+}
+/// Most a quiet track is lifted, on top of the -1 dBFS peak guard.
+pub const MAX_BOOST_DB: f64 = 6.;
+pub fn level_gain(level: Option<Level>, options: &Options) -> f32 {
+    let Some(l) = level else { return 1. };
+    let lufs = match options.normalize {
+        Normalize::Off => return 1.,
+        Normalize::Track => l.track_lufs,
+        Normalize::Album => l.album_lufs.unwrap_or(l.track_lufs),
+    };
+    crate::loudness::gain(
+        lufs as f64,
+        10f32.powf(l.peak_db / 20.),
+        options.target_lufs.clamp(-30., -5.) as f64,
+        MAX_BOOST_DB,
+    )
 }
 pub trait AudioSource: Send {
     /// Write at most output.len() stereo frames at the engine's sample rate.
@@ -47,6 +79,8 @@ pub struct Options {
     pub eq: [f32; 7],
     pub playback_rate: f32,
     pub preserve_pitch: bool,
+    pub normalize: Normalize,
+    pub target_lufs: f32,
 }
 impl Default for Options {
     fn default() -> Self {
@@ -60,6 +94,8 @@ impl Default for Options {
             eq: [0.; 7],
             playback_rate: 1.,
             preserve_pitch: true,
+            normalize: Normalize::Track,
+            target_lufs: -14.,
         }
     }
 }
@@ -77,6 +113,8 @@ struct Deck {
     bounds: Bounds,
     pos: u64,
     tempo: Tempo,
+    level: Option<Level>,
+    gain: f32,
 }
 impl Deck {
     fn open(
@@ -108,6 +146,8 @@ impl Deck {
         }
         Ok(Self {
             index,
+            level: track.level,
+            gain: level_gain(track.level, &options),
             source,
             bounds,
             pos: bounds.start,
@@ -135,7 +175,7 @@ impl Deck {
     fn next(&mut self) -> AudioResult<Option<Frame>> {
         let f = self.tempo.next(&mut *self.source)?;
         self.pos = self.tempo.position();
-        Ok(f)
+        Ok(f.map(|f| if self.gain == 1. { f } else { f.scale(self.gain) }))
     }
     fn set_tempo(&mut self, rate: f32, preserve: bool) {
         self.tempo.set(rate, preserve)
@@ -195,11 +235,13 @@ impl<F: Factory> Mixer<F> {
         options.overlap_seconds = options.overlap_seconds.clamp(1., 20.);
         options.volume = options.volume.clamp(0., 1.);
         options.playback_rate = speed(options.playback_rate);
+        // A new gain takes effect on the next track: changing it mid-song is audible.
         if let Some(d) = self.current.as_mut() {
             d.set_tempo(options.playback_rate, options.preserve_pitch)
         }
         if let Some(d) = self.next.as_mut() {
-            d.set_tempo(options.playback_rate, options.preserve_pitch)
+            d.set_tempo(options.playback_rate, options.preserve_pitch);
+            d.gain = level_gain(d.level, &options)
         }
         if self.options.eq != options.eq {
             self.eq.set(options.eq)
@@ -489,6 +531,7 @@ mod tests {
                 id: id.into(),
                 path: id.into(),
                 title: id.into(),
+                level: None,
             })
             .collect()
     }
@@ -559,5 +602,24 @@ mod tests {
         .unwrap();
         assert!(b.start >= 920 && b.start <= 960);
         assert!(b.end.unwrap() >= 9040 && b.end.unwrap() <= 9080);
+    }
+}
+
+#[cfg(test)]
+mod level_tests {
+    use super::*;
+    fn db(g: f32) -> f32 {
+        20. * g.log10()
+    }
+    #[test]
+    fn normalization_modes() {
+        let l = Some(Level { track_lufs: -8., album_lufs: Some(-10.), peak_db: 0. });
+        let mut o = Options::default();
+        assert!((db(level_gain(l, &o)) + 6.).abs() < 1e-3);
+        o.normalize = Normalize::Album;
+        assert!((db(level_gain(l, &o)) + 4.).abs() < 1e-3);
+        o.normalize = Normalize::Off;
+        assert_eq!(level_gain(l, &o), 1.);
+        assert_eq!(level_gain(None, &Options::default()), 1.);
     }
 }

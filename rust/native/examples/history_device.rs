@@ -19,6 +19,7 @@ fn main() {
                 .to_string_lossy()
                 .into_owned(),
             path,
+            level: None,
         })
         .collect();
     assert_eq!(tracks.len(), 2, "Provide two 10-second files");

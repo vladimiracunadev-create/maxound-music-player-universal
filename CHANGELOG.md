@@ -6,6 +6,22 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.5.0] — 2026-12-29
+
+### Añadido
+- **Volumen uniforme, activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una sola vez según **EBU R128 / ITU-R BS.1770** (la norma que usan Spotify, Apple Music, YouTube y la televisión) y recibe **una ganancia fija**, sin compresor: la dinámica queda intacta. En **Configuración → Escucha**:
+  - **Por canción** (recomendado), **Por álbum** (respeta las diferencias dentro de un disco) o **Desactivado**.
+  - **Nivel de referencia**: −18, −16, −14 (estándar) o −12 LUFS.
+  - Las canciones fuertes bajan; las suaves suben como máximo 6 dB y nunca por encima de −1 dBFS de pico, así que no hay distorsión.
+  - La medición corre en segundo plano, una canción a la vez (primero las próximas de la cola). Mientras una canción no está medida suena como siempre. El ajuste se aplica desde la canción siguiente.
+  - Escritorio: medición y ganancia en el motor Rust, guardadas en SQLite. Web y Android: medición en el navegador, guardada con la canción; en Android, la subida usa `LoudnessEnhancer` del sistema.
+  - Lee las etiquetas **ReplayGain** de los MP3 (foobar2000, Mp3tag, beets…) y así no necesita medirlos.
+- **Duración total de cada carpeta**, en cualquier nivel y al abrirla, desde segundos hasta días (por ejemplo «2 d 18 h 40 min»).
+
+### Cambiado
+- Los modos de escucha (Ejercicio, Mezcla continua…) no cambian el volumen uniforme: es una preferencia aparte.
+- Hoja de ruta: la normalización, prevista para 0.6.0, se adelanta a esta versión; el móvil autónomo pasa a 0.6.0.
+
 ## [0.4.1] — 2026-12-28
 
 ### Seguridad
@@ -150,7 +166,8 @@ Primera versión pública.
 - En móvil, la cola vive en JavaScript: el avance con la WebView suspendida no está garantizado.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
-[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.1...HEAD
+[Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.0...v0.3.1

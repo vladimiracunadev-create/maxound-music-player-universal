@@ -44,6 +44,15 @@ En web, los que decodifique tu navegador (MP3, AAC/M4A, WAV, FLAC y Ogg en la ma
 
 ## Reproducción
 
+**¿Por qué todas las canciones suenan al mismo volumen?**
+Por el **volumen uniforme**, activo por defecto. Cada canción se mide una vez (EBU R128) y recibe un ajuste fijo de principio a fin; no comprime ni cambia su dinámica. Puedes elegir **Por álbum** o **Desactivado** en Configuración → Escucha.
+
+**¿El volumen uniforme cambia mis archivos?**
+No. Solo se guarda un número por canción (su sonoridad) en la biblioteca. Los archivos quedan intactos.
+
+**Acabo de importar música y aún no se nota el volumen uniforme.**
+La medición avanza sola en segundo plano, una canción por vez; Configuración muestra cuántas van. Una canción sin medir suena como siempre, y el ajuste se aplica desde la canción siguiente.
+
 **¿El crossfade es real?**
 Sí: durante la transición suenan las dos pistas a la vez, con ganancias complementarias.
 

@@ -10,6 +10,8 @@ export function parseID3(data){const a=data instanceof Uint8Array?data:new Uint8
   while(i+10<=end){const id=decoder.decode(a.subarray(i,i+4));if(!/^[A-Z0-9]{4}$/.test(id))break;const size=v===4?synchsafe(a,i+4):u32(a,i+4),flags=a[i+9];i+=10;if(size<1||i+size>end)break;let b=a.subarray(i,i+size);i+=size;if((v===3&&(flags&0xe0))||(v===4&&(flags&0x4d)))continue;
     if((a[5]&0x80)||(v===4&&(flags&2))){let cleanBytes=[];for(let j=0;j<b.length;j++){cleanBytes.push(b[j]);if(b[j]===255&&b[j+1]===0)j++}b=Uint8Array.from(cleanBytes)}
     const key={TIT2:'title',TPE1:'artist',TPE2:'albumArtist',TALB:'album',TRCK:'track',TPOS:'disc',TCON:'genre',TDRC:'year',TYER:'year'}[id];if(key){let text=decodeText(b);tags[key]=['track','disc'].includes(key)?Number.parseInt(text,10)||0:text}
+    // ReplayGain written by foobar2000, Mp3tag, beets…: TXXX "REPLAYGAIN_TRACK_GAIN" = "-6.50 dB".
+    if(id==='TXXX'&&b.length>2){const e=b[0],p=skipTerminated(b,1,e);const desc=decodeText(b.subarray(0,p),e,1).toUpperCase(),value=decodeText(b.subarray(p-1),e,1);if(desc==='REPLAYGAIN_TRACK_GAIN')tags.rgTrackGain=value;else if(desc==='REPLAYGAIN_TRACK_PEAK')tags.rgTrackPeak=value}
     if(id==='APIC'&&b.length>5){let p=1;while(p<b.length&&b[p]!==0)p++;let mime=latin.decode(b.subarray(1,p));p++;const type=b[p++];p=skipTerminated(b,p,b[0]);if((!image||type===3)&&['image/jpeg','image/png','image/webp'].includes(mime)&&p<b.length&&b.length-p<5*1024*1024)image=new Blob([b.subarray(p)],{type:mime})}
   }return {tags,image}
 }

@@ -1,6 +1,6 @@
 import {rustGains} from './wasm-dsp.js';
 /** Mixing settings and pure DSP helpers. No original file is modified. */
-export const DEFAULT_MIX = Object.freeze({mode:'normal', seconds:6, curve:'linear', trimSilence:false, thresholdDb:-55, minSilence:.3, maxTrim:10});
+export const DEFAULT_MIX = Object.freeze({mode:'normal', seconds:6, curve:'linear', trimSilence:false, thresholdDb:-55, minSilence:.3, maxTrim:10, normalize:'track', targetLufs:-14});
 export const SILENCE_LIMITS=Object.freeze({maxBytes:24*1024*1024,maxSeconds:600,analysisRate:8000});
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const num=(v,fallback,min,max)=>Number.isFinite(Number(v))?clamp(Number(v),min,max):fallback;
@@ -9,7 +9,9 @@ export function mixSettings(settings={}) {
   return {mode:['normal','gapless','crossfade'].includes(settings.mode)?settings.mode:'normal',
     seconds:num(settings.seconds,6,1,20),curve:settings.curve==='smooth'?'smooth':'linear',
     trimSilence:settings.trimSilence===true,thresholdDb:num(settings.thresholdDb,-55,-75,-30),
-    minSilence:num(settings.minSilence,.3,.15,2),maxTrim:num(settings.maxTrim,10,1,20)};
+    minSilence:num(settings.minSilence,.3,.15,2),maxTrim:num(settings.maxTrim,10,1,20),
+    normalize:['track','album','off'].includes(settings.normalize)?settings.normalize:'track',
+    targetLufs:[-18,-16,-14,-12].includes(Number(settings.targetLufs))?Number(settings.targetLufs):-14};
 }
 export function mixLabel(settings){
   return settings.mode==='crossfade'?'Mezcla '+settings.seconds+' s':settings.mode==='gapless'?'Sin pausa':'Normal';

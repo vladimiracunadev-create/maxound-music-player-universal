@@ -1,4 +1,4 @@
-# Manual de usuario · Maxound 0.4.1
+# Manual de usuario · Maxound 0.5.0
 
 El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.4.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
@@ -103,7 +103,7 @@ Las carpetas aparecen cuando hay música: en Android después de pulsar **Escane
 - Las pestañas **Nivel 1, Nivel 2, Nivel 3…** muestran la profundidad. El número en cada pestaña indica cuántas carpetas hay en ese nivel.
 - **Nivel 1** es la carpeta principal y contiene **todas** las canciones. Si tu música está repartida en varias carpetas raíz (por ejemplo *Music* y *Download* en Android), cada una aparece en el nivel 1.
 - Cada nivel siguiente muestra las subcarpetas del anterior. Cada carpeta incluye también las canciones de sus subcarpetas, así que a mayor profundidad la cantidad de canciones baja o se mantiene.
-- Cada carpeta muestra su **nombre completo** (en varias líneas si es largo), su **ruta desde la raíz** (por ejemplo «Música › Acústico › Luna Ríos») y **cuántas canciones y subcarpetas** tiene. Arriba se indica la ruta base común, por ejemplo `/home/ana/`.
+- Cada carpeta muestra su **nombre completo** (en varias líneas si es largo), su **ruta desde la raíz** (por ejemplo «Música › Acústico › Luna Ríos») y **cuántas canciones, cuánto dura en total y cuántas subcarpetas** tiene. La duración suma todas sus canciones, también las de sus subcarpetas, y llega hasta días (por ejemplo «2 d 18 h 40 min»); al abrir la carpeta se ve arriba, junto al número de canciones. Arriba se indica la ruta base común, por ejemplo `/home/ana/`.
 - **▶** reproduce la carpeta en orden (por carpeta, disco y pista) y **⇄** en aleatorio, sin entrar en ella.
 - Al abrir una carpeta ves la ruta (cada parte se toca para subir de nivel), **▶ En orden**, **⇄ Aleatorio**, sus subcarpetas y sus canciones.
 
@@ -198,6 +198,24 @@ Para el ajuste fino pulsa **♫ Normal** junto a la biblioteca o abre **Bibliote
 | Crossfade | Las dos canciones suenan a la vez durante 1–20 s: una baja y la otra sube. |
 
 En Crossfade eliges la duración y la curva (**lineal** o **suave**). Con **Omitir silencios** se saltan los silencios del principio y del final. El audio original nunca se modifica, la pausa detiene ambas pistas y el contador no cuenta dos veces el solapamiento. Más detalle en [MIXING.md](MIXING.md).
+
+### Volumen uniforme
+
+<table><tr>
+<td align="center"><img src="img/screenshots/escritorio-configuracion-volumen-uniforme.jpg" alt="Volumen uniforme en Configuración" width="460"><br><sub>Configuración → Escucha</sub></td>
+</tr></table>
+
+Viene **activado**: todas las canciones suenan igual de fuertes, así no tienes que tocar el volumen entre una muy fuerte y otra muy suave. Maxound mide una vez cuán fuerte *se percibe* cada canción (norma EBU R128, la misma de Spotify, YouTube y la televisión) y le aplica un único ajuste fijo de principio a fin. No es un compresor: las partes suaves siguen suaves y las fuertes siguen fuertes dentro de la canción.
+
+| Opción | Qué hace |
+|---|---|
+| Por canción (recomendado) | Cada canción al mismo nivel. Ideal para listas mezcladas y aleatorio. |
+| Por álbum | Todo el disco sube o baja junto: una balada sigue sonando más suave que la canción siguiente, como lo quiso el artista. |
+| Desactivado | Cada canción con su volumen original. |
+
+**Nivel de referencia** (vistas Completa y Avanzada): −14 LUFS es el estándar; −18 deja más margen a las canciones suaves. Las canciones suaves suben como máximo 6 dB y nunca hasta saturar, así que no hay distorsión.
+
+La medición ocurre sola en segundo plano, una canción por vez y primero las que vienen en la cola. Debajo de la opción se ve el avance («Canciones medidas: 120 de 300»). Mientras una canción no está medida suena como siempre, y el cambio se aplica desde la canción siguiente para que no haya saltos. Los MP3 con etiquetas ReplayGain no necesitan medirse.
 
 ## 9. Velocidad, BPM y modos
 

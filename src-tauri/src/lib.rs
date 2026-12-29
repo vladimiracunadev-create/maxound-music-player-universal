@@ -1,6 +1,6 @@
 //! Desktop IPC adapter. The WebView never receives arbitrary filesystem paths.
 mod screen;
-use maxound_core::{silence::Silence, AudioResult, Curve, Mode, Options, Repeat};
+use maxound_core::{silence::Silence, AudioResult, Curve, Mode, Normalize, Options, Repeat};
 use maxound_native::visual::Signal;
 use maxound_native::{
     device::{DevicePlayer, Status},
@@ -100,6 +100,16 @@ struct Inputs {
     playback_rate: f32,
     #[serde(default = "default_preserve")]
     preserve_pitch: bool,
+    #[serde(default = "default_normalize")]
+    normalize: String,
+    #[serde(default = "default_target")]
+    target_lufs: f32,
+}
+fn default_normalize() -> String {
+    "track".into()
+}
+fn default_target() -> f32 {
+    -14.
 }
 fn default_rate() -> f32 {
     1.
@@ -136,7 +146,55 @@ impl From<Inputs> for Options {
             eq: x.eq,
             playback_rate: x.playback_rate,
             preserve_pitch: x.preserve_pitch,
+            normalize: match x.normalize.as_str() {
+                "off" => Normalize::Off,
+                "album" => Normalize::Album,
+                _ => Normalize::Track,
+            },
+            target_lufs: x.target_lufs,
         }
+    }
+}
+#[tauri::command(async)]
+fn rust_loudness_progress(s: State<AppState>) -> AudioResult<Value> {
+    let (measured, total) = lock(&s.catalog)?.loudness_progress()?;
+    Ok(json!({"measured": measured, "total": total}))
+}
+/// Measures one track at a time on its own SQLite connection, so playback and
+/// the UI never wait for it. A failure stores "unmeasurable" and the track
+/// simply plays at its original level.
+fn loudness_worker(db_path: std::path::PathBuf) {
+    let Ok(db) = Catalog::open(&db_path) else { return };
+    // Files that are missing right now (unplugged drive) are skipped until later.
+    let mut skipped = std::collections::HashSet::new();
+    loop {
+        let pending = db.loudness_pending(256).unwrap_or_default();
+        let Some((id, path)) = pending.iter().find(|(id, _)| !skipped.contains(id)).cloned() else {
+            thread::sleep(Duration::from_secs(if pending.is_empty() { 20 } else { 120 }));
+            skipped.clear();
+            continue;
+        };
+        let value = std::panic::catch_unwind(|| {
+            let mut source = maxound_native::decoder::open_audio(std::path::Path::new(&path), 44_100)?;
+            maxound_core::loudness::measure(&mut *source, 44_100)
+        })
+        .unwrap_or_else(|_| Err("panic".into()));
+        match value {
+            Ok(v) => {
+                if let Err(e) = db.set_loudness(&id, v) {
+                    eprintln!("Maxound loudness: {e}");
+                    thread::sleep(Duration::from_secs(20));
+                }
+            }
+            // Missing file (unplugged drive): retry on a later start instead of forgetting.
+            Err(_) if !std::path::Path::new(&path).exists() => {
+                skipped.insert(id);
+            }
+            Err(_) => {
+                let _ = db.set_loudness(&id, None);
+            }
+        }
+        thread::sleep(Duration::from_millis(150));
     }
 }
 #[tauri::command(async)]
@@ -379,6 +437,10 @@ pub fn run() {
                 history_enabled: AtomicBool::new(history_enabled),
                 visual_enabled: AtomicBool::new(false),
             });
+            let db_path = dir.join("maxound.sqlite3");
+            thread::Builder::new()
+                .name("maxound-loudness".into())
+                .spawn(move || loudness_worker(db_path))?;
             let handle = app.handle().clone();
             thread::spawn(move || loop {
                 thread::sleep(Duration::from_secs(5));
@@ -394,6 +456,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             rust_index,
+            rust_loudness_progress,
             rust_import,
             rust_update_track,
             rust_remove_track,

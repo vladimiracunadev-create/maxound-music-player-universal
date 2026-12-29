@@ -31,6 +31,7 @@ fn run() -> AudioResult<()> {
             id: tracks.len().to_string(),
             title,
             path,
+            level: None,
         })
     }
     if tracks.is_empty() {

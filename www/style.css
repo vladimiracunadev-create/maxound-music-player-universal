@@ -419,3 +419,4 @@ small.file-name.same,.trackrow small.file-name.same{display:none}:root[data-ui="
 .pro-bar .chip.selected{background:var(--accent,#73e5ba);color:#08121a;border-color:transparent;font-weight:700}
 @media (max-width:700px){.pro-bar .picker-label{min-width:0;width:100%}.pro-bar .chip{padding:4px 9px;font-size:12px;min-height:30px}}
 :root[data-ui="simple"] .track-label strong{font-size:14px}
+.loudness-progress{margin:6px 0 2px;font-size:13px;color:var(--muted)}

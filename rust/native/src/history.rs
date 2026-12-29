@@ -176,6 +176,7 @@ mod tests {
             id: "a".into(),
             title: "A".into(),
             path: "a".into(),
+            level: None,
         }];
         let mut v = Visits::new();
         let mut prunes = 0;
@@ -207,11 +208,13 @@ mod tests {
                 id: "a".into(),
                 title: "A".into(),
                 path: "a".into(),
+                level: None,
             },
             Track {
                 id: "b".into(),
                 title: "B".into(),
                 path: "b".into(),
+                level: None,
             },
         ];
         let mut v = Visits::new();

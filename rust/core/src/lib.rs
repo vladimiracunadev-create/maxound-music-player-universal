@@ -2,10 +2,11 @@
 //! silence detection, equalization and queue state. No platform or allocator
 //! dependencies in the DSP kernel. Open/decode I/O belongs on a worker thread.
 pub mod dsp;
+pub mod loudness;
 pub mod player;
 pub mod silence;
 pub mod tempo;
 
 pub use dsp::{Curve, Equalizer, Frame, BANDS};
-pub use player::{AudioSource, Factory, Mixer, Mode, Options, Rendered, Repeat, Track};
+pub use player::{level_gain, AudioSource, Factory, Level, Mixer, Mode, Normalize, Options, Rendered, Repeat, Track};
 pub type AudioResult<T> = Result<T, String>;

@@ -6,7 +6,7 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.4.1-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.5.0-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
@@ -37,6 +37,8 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <p align="center"><img src="docs/img/features.svg" alt="Funciones: biblioteca local, ecualizador, mezcla real, velocidad y BPM, contador de ejercicio, temas y visualizaciones, pantalla activa, privacidad" width="100%"></p>
 
 ## Funciones
+
+**Novedades 0.5** — **Volumen uniforme activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una vez según EBU R128 y recibe un único ajuste fijo, sin compresor (por canción, por álbum o desactivado; referencia −18 a −12 LUFS; protección de picos; lee ReplayGain). Además, **duración total de cada carpeta** en cualquier nivel, hasta días. → [USER_GUIDE.md](docs/USER_GUIDE.md#volumen-uniforme) · [MIXING.md](docs/MIXING.md#5-volumen-uniforme)
 
 **Novedades 0.4** — Las vistas **Sencilla, Completa y Avanzada cambian toda la app** (de un reproductor clásico a todos los controles en pantalla), **cada visualización tiene su modo y sus colores** en degradado, **transición con un toque** y **títulos completos** con el nombre del archivo.
 

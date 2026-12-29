@@ -3,7 +3,7 @@
 use crate::decoder::inspect_audio;
 use crate::formats::allowed;
 use base64::{engine::general_purpose::STANDARD, Engine as _};
-use maxound_core::{AudioResult, Track};
+use maxound_core::{loudness::Loudness, AudioResult, Level, Track};
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -131,6 +131,7 @@ impl Catalog {
             duration REAL NOT NULL,size INTEGER NOT NULL,added INTEGER NOT NULL,favorite INTEGER NOT NULL DEFAULT 0,
             cover INTEGER NOT NULL DEFAULT 0,edited INTEGER NOT NULL DEFAULT 0);
             CREATE INDEX IF NOT EXISTS tracks_album ON tracks(album,artist,disc,track);
+            CREATE TABLE IF NOT EXISTS loudness(id TEXT PRIMARY KEY,lufs REAL,peak REAL);
             CREATE TABLE IF NOT EXISTS kv(store TEXT NOT NULL,id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(store,id));
             CREATE TABLE IF NOT EXISTS history(id TEXT PRIMARY KEY,track_id TEXT NOT NULL,title TEXT NOT NULL,artist TEXT NOT NULL,album TEXT NOT NULL,started_at INTEGER NOT NULL,last_at INTEGER NOT NULL,frames INTEGER NOT NULL,rate INTEGER NOT NULL);
             CREATE INDEX IF NOT EXISTS history_date ON history(started_at DESC,id);").map_err(|e|e.to_string())?;
@@ -147,13 +148,74 @@ impl Catalog {
         Ok(rows)
     }
     pub fn resolve(&self, id: &str) -> AudioResult<Track> {
+        let (id, path, title, album, artist, lufs, peak) = self
+            .db
+            .query_row(
+                "SELECT t.id,t.path,t.title,t.album,CASE WHEN t.album_artist<>'' THEN t.album_artist ELSE t.artist END,l.lufs,l.peak
+                 FROM tracks t LEFT JOIN loudness l ON l.id=t.id WHERE t.id=?1",
+                [id],
+                |r| Ok((r.get::<_, String>(0)?, r.get(1)?, r.get(2)?, r.get::<_, String>(3)?, r.get::<_, String>(4)?, r.get::<_, Option<f64>>(5)?, r.get::<_, Option<f64>>(6)?)),
+            )
+            .map_err(|e| e.to_string())?;
+        let level = match (lufs, peak) {
+            (Some(lufs), Some(peak)) => Some(Level {
+                track_lufs: lufs as f32,
+                album_lufs: self.album_lufs(&album, &artist)?.map(|v| v as f32),
+                peak_db: peak as f32,
+            }),
+            _ => None,
+        };
+        Ok(Track { id, path, title, level })
+    }
+    /// Album loudness: energy mean of its measured tracks (ReplayGain-style
+    /// approximation of measuring the album as one programme).
+    fn album_lufs(&self, album: &str, artist: &str) -> AudioResult<Option<f64>> {
+        if album.trim().is_empty() {
+            return Ok(None);
+        }
+        let mut q = self
+            .db
+            .prepare_cached(
+                "SELECT l.lufs FROM tracks t JOIN loudness l ON l.id=t.id WHERE t.album=?1
+                 AND (CASE WHEN t.album_artist<>'' THEN t.album_artist ELSE t.artist END)=?2 AND l.lufs IS NOT NULL",
+            )
+            .map_err(|e| e.to_string())?;
+        let values = q
+            .query_map(params![album, artist], |r| r.get::<_, f64>(0))
+            .map_err(|e| e.to_string())?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+        Ok(album_mean(&values))
+    }
+    /// Tracks not measured yet (oldest first). Unmeasurable ones are stored with
+    /// NULL loudness so they are not retried on every start.
+    pub fn loudness_pending(&self, limit: usize) -> AudioResult<Vec<(String, String)>> {
+        let mut q = self
+            .db
+            .prepare("SELECT t.id,t.path FROM tracks t LEFT JOIN loudness l ON l.id=t.id WHERE l.id IS NULL ORDER BY t.added LIMIT ?1")
+            .map_err(|e| e.to_string())?;
+        let rows = q
+            .query_map([limit as i64], |r| Ok((r.get(0)?, r.get(1)?)))
+            .map_err(|e| e.to_string())?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+        Ok(rows)
+    }
+    pub fn set_loudness(&self, id: &str, value: Option<Loudness>) -> AudioResult<()> {
+        let (lufs, peak) = match value {
+            Some(l) => (Some(l.lufs), Some(if l.peak > 0. { 20. * (l.peak as f64).log10() } else { -120. })),
+            None => (None, None),
+        };
         self.db
-            .query_row("SELECT id,path,title FROM tracks WHERE id=?1", [id], |r| {
-                Ok(Track {
-                    id: r.get(0)?,
-                    path: r.get(1)?,
-                    title: r.get(2)?,
-                })
+            .execute("INSERT OR REPLACE INTO loudness(id,lufs,peak) VALUES(?1,?2,?3)", params![id, lufs, peak])
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
+    /// (measured, total) for the settings screen.
+    pub fn loudness_progress(&self) -> AudioResult<(u64, u64)> {
+        self.db
+            .query_row("SELECT (SELECT count(*) FROM tracks t JOIN loudness l ON l.id=t.id),(SELECT count(*) FROM tracks)", [], |r| {
+                Ok((r.get::<_, i64>(0)?.max(0) as u64, r.get::<_, i64>(1)?.max(0) as u64))
             })
             .map_err(|e| e.to_string())
     }
@@ -376,6 +438,25 @@ mod tests {
         assert_eq!(db.history_page(0, 20, "").unwrap()["total"], 0);
     }
     #[test]
+    fn loudness_storage_resolve_and_album_mean() {
+        let db = Catalog::open(Path::new(":memory:")).unwrap();
+        for (id, album) in [("a", "Disco"), ("b", "Disco"), ("c", "")] {
+            db.db.execute("INSERT INTO tracks(id,path,title,artist,album,album_artist,folder,track,disc,genre,year,duration,size,added) VALUES(?1,?1,?1,'X',?2,'','',0,0,'','',1,1,0)", params![id, album]).unwrap();
+        }
+        assert_eq!(db.loudness_pending(10).unwrap().len(), 3);
+        db.set_loudness("a", Some(Loudness { lufs: -10., peak: 1. })).unwrap();
+        db.set_loudness("b", Some(Loudness { lufs: -20., peak: 0.5 })).unwrap();
+        db.set_loudness("c", None).unwrap();
+        assert!(db.loudness_pending(10).unwrap().is_empty());
+        assert_eq!(db.loudness_progress().unwrap(), (3, 3));
+        let a = db.resolve("a").unwrap().level.unwrap();
+        assert_eq!(a.track_lufs, -10.);
+        assert!(a.peak_db.abs() < 1e-6);
+        // Energy mean of -10 and -20 LUFS is about -12.6, not the plain average -15.
+        assert!((a.album_lufs.unwrap() + 12.596).abs() < 0.01);
+        assert!(db.resolve("c").unwrap().level.is_none());
+    }
+    #[test]
     fn persistent_kv_and_store_scope() {
         let db = Catalog::open(Path::new(":memory:")).unwrap();
         let value = serde_json::json!({"id":"a","name":"Gym","tracks":["x"]});
@@ -386,4 +467,11 @@ mod tests {
         db.delete("playlists", "a").unwrap();
         assert!(db.all("playlists").unwrap().is_empty());
     }
+}
+pub fn album_mean(values: &[f64]) -> Option<f64> {
+    if values.is_empty() {
+        return None;
+    }
+    let energy = values.iter().map(|v| 10f64.powf(v / 10.)).sum::<f64>() / values.len() as f64;
+    Some(10. * energy.log10())
 }

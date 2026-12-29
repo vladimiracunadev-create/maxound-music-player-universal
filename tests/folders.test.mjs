@@ -9,3 +9,17 @@ test('raíces distintas (Android) quedan como varias carpetas de nivel 1',()=>{c
 test('rutas de Windows y sin carpeta',()=>{assert.deepEqual(folderParts('C:\\Users\\a\\Music'),['C:','Users','a','Music']);assert.deepEqual(folderParts(''),['Importados'])});
 test('la base fija evita que la búsqueda cambie las claves',()=>{const base=folderBase(lib);const only=folderLevels(lib.filter(x=>x.id===3),base);assert.equal(only[0][0].key,'Música');assert.equal(only[2][0].key,'Música/Rock/Los Prisioneros')});
 test('orden por carpeta y pista',()=>assert.deepEqual(folderOrder(lib).map(x=>x.id),[5,4,3,2,1]));
+test('duración total de una carpeta, en cualquier nivel',async()=>{
+  const {totalDuration,folderLevels}=await import('../www/library.js');
+  assert.equal(totalDuration([]),'');
+  assert.equal(totalDuration([{duration:30}]),'30 s');
+  assert.equal(totalDuration([{duration:200},{duration:250},{duration:NaN}]),'8 min');
+  assert.equal(totalDuration(Array.from({length:40},()=>({duration:200}))),'2 h 13 min');
+  // Bibliotecas grandes: 1000 canciones de 4 min = 2 d 18 h 40 min.
+  assert.equal(totalDuration(Array.from({length:1000},()=>({duration:240}))),'2 d 18 h 40 min');
+  assert.equal(totalDuration([{duration:86400}]),'1 d 00 h 00 min');
+  const ts=[{folder:'M/Rock/A',duration:600},{folder:'M/Rock/B',duration:1200},{folder:'M/Pop',duration:60}];
+  const [l1,l2]=folderLevels(ts,0);
+  assert.equal(totalDuration(l1[0].tracks),'31 min');
+  assert.equal(totalDuration(l2.find(g=>g.name==='Rock').tracks),'30 min');
+});

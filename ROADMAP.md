@@ -1,6 +1,11 @@
 # Hoja de ruta
 
-> Estado al publicar **0.4.1** (28-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+> Estado al publicar **0.5.0** (29-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+
+## Hecho en 0.5.0
+
+- [x] **Volumen uniforme** activo por defecto (EBU R128 / ITU-R BS.1770): por canción, por álbum o desactivado, con nivel de referencia configurable, protección de picos y lectura de etiquetas ReplayGain. Adelantado desde 0.6.0.
+- [x] Duración total de cada carpeta, en cualquier nivel (hasta días).
 
 ## Hecho en 0.4.1
 
@@ -40,20 +45,20 @@
 - [ ] Ejecutar la auditoría de pantallas (`scripts/screenshots.mjs`) y los *smoke tests* en integración continua.
 - [ ] Corregir lo que aparezca en las primeras pruebas de usuarios.
 
-## 0.5.0 — móvil autónomo
+## 0.6.0 — móvil autónomo
 
 - [ ] **Cola nativa autónoma**: persistencia, repetición, aleatorio, controles y transición sin depender de la WebView.
 - [ ] Compilar iOS y corregir incompatibilidades reales del plugin y del build.
 - [ ] Limpieza controlada de copias en el sandbox de iOS al retirar canciones.
 
-## 0.6.0 — calidad de audio
+## 0.7.0 — calidad de audio
 
 - [ ] Remuestreador de mayor calidad (sinc / polifásico) en el motor Rust.
-- [ ] Normalización de sonoridad (ReplayGain / EBU R128) opcional.
+- [ ] Sonoridad con *true peak* (sobremuestreo ×4) y lectura de ReplayGain en FLAC, Ogg y MP4.
 - [ ] Crossfade nativo de dos decks en Android e iOS.
 - [ ] Carátulas embebidas también a través del *fallback* FFmpeg.
 
-## 0.7.0 — biblioteca
+## 0.8.0 — biblioteca
 
 - [ ] Metadatos completos para FLAC/Vorbis/MP4 en la edición web; ID3v2.2.
 - [ ] Hash completo opcional en web e importación/exportación cruzada entre ediciones.
