@@ -1,8 +1,21 @@
-# Validación · 0.5.0
+# Validación · 0.6.0
 
-> Resultados reales obtenidos entre el 24 y el 29 de diciembre de 2026 para las versiones 0.1.0 a 0.5.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
+> Resultados reales obtenidos entre el 24 y el 29 de diciembre de 2026 para las versiones 0.1.0 a 0.6.0. Lo que no se ejecutó se indica como pendiente; ningún resultado se da por bueno sin haberlo corrido.
 
-## 0. Novedades verificadas en 0.5.0
+## 0. Novedades verificadas en 0.6.0
+
+| Comprobación | Cómo | Resultado |
+|---|---|---|
+| Skins: preferencia y valores por defecto | «Ninguna» por defecto; un valor desconocido vuelve a «Ninguna» | ✅ Node |
+| Skins: dibujo | Las cuatro skins en tamaño barra y grande, sin valores vacíos | ✅ Node |
+| Skins: movimiento | Brazo, cinta y progreso según el avance; agujas en reposo sin señal | ✅ Node |
+| Cambio sin cortar la música | Chrome: cambiar de skin mientras suena; el tiempo siguió avanzando (0:06 → 0:08) | ✅ |
+| Señal real en las agujas | Chrome: con Hi-Fi 80 la luz SEÑAL se enciende y la aguja se mueve con la FFT; con «Ninguna» se vuelve al acento original | ✅ |
+| Tres vistas y celular | Chrome a 1152 px y a 375 px, apariencia clara y oscura: nada se sale de la pantalla; en el celular ◧ va junto a las vistas | ✅ |
+| Bienvenida | 11 pantallas, Anterior / Siguiente / Saltar | ✅ |
+| Pruebas Node | `node --test` | ✅ 85/85 |
+
+## 0.0. Novedades verificadas en 0.5.0
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|

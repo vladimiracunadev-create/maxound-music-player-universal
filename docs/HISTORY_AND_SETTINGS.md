@@ -1,6 +1,6 @@
 # Historial, preferencias e idiomas
 
-> Documento técnico de Maxound 0.5.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#13-historial-de-escucha).
+> Documento técnico de Maxound 0.6.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#13-historial-de-escucha).
 
 ## 1. Qué se guarda y dónde
 
@@ -65,7 +65,7 @@ El puente Capacitor usa los estados que entrega el plugin nativo. Si el sistema 
 
 Se guardan por edición y se aplican al iniciar:
 
-- **Apariencia:** vista (Sencilla, Completa o Avanzada), idioma, paleta clara/oscura/sistema, tema visual, visibilidad del contador.
+- **Apariencia:** vista (Sencilla, Completa o Avanzada), idioma, paleta clara/oscura/sistema, tema visual, skin (`device`: `none` por defecto, `hifi80`, `turntable`, `cassette` o `valve`), visibilidad del contador.
 - **Escucha:** volumen, orden de biblioteca, aleatorio, repetición, restaurar pista y posición, transición, segundos, curva, recorte de silencios (umbral, duración mínima y máxima por borde), velocidad y conservación de tono, volumen uniforme (`mix.normalize`) y nivel de referencia (`mix.targetLufs`).
 - **Pantalla:** política de pantalla activa.
 - **Privacidad:** registro de historial.

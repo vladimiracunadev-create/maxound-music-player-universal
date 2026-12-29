@@ -1,8 +1,8 @@
-# Manual de usuario · Maxound 0.5.0
+# Manual de usuario · Maxound 0.6.0
 
-El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.5.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
+El manual también está dentro de la aplicación, en español e inglés (sección **Manual de usuario**), y funciona sin conexión. Las capturas de este documento son de la versión 0.6.0, con canciones de demostración generadas para la ocasión. Hay una versión en PDF para descargar desde la [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/#manual) y en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest).
 
-**Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador](#10-ecualizador) · [11. Visualización y temas](#11-visualización-y-temas) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
+**Contenido:** [1. Primer inicio](#1-primer-inicio) · [2. La pantalla principal](#2-la-pantalla-principal) · [3. Las tres vistas](#3-las-tres-vistas) · [4. Biblioteca](#4-biblioteca) · [5. Reproducción y cola](#5-reproducción-y-cola) · [6. Menú de canción y metadatos](#6-menú-de-canción-y-metadatos) · [7. Listas de reproducción](#7-listas-de-reproducción) · [8. Transiciones entre canciones](#8-transiciones-entre-canciones) · [9. Velocidad, BPM y modos](#9-velocidad-bpm-y-modos) · [10. Ecualizador](#10-ecualizador) · [11. Visualización, temas y skins](#11-visualización-temas-y-skins) · [12. Pantalla activa](#12-pantalla-activa) · [13. Historial de escucha](#13-historial-de-escucha) · [14. Configuración](#14-configuración) · [15. Respaldo de biblioteca](#15-respaldo-de-biblioteca) · [16. Manual y Acerca de](#16-manual-y-acerca-de) · [17. Volver atrás y cerrar ventanas](#17-volver-atrás-y-cerrar-ventanas) · [18. Recuperación de errores](#18-recuperación-de-errores) · [19. Límites prácticos](#19-límites-prácticos)
 
 ---
 
@@ -17,13 +17,22 @@ El manual también está dentro de la aplicación, en español e inglés (secci�
 
 ### Bienvenida
 
-La primera vez que abres Maxound aparece una bienvenida de cinco pantallas cortas: cómo empezar, las carpetas por niveles, el orden de escucha, las tres vistas y la visualización. Pulsa **Siguiente**, **Anterior** o **Saltar**. Para volver a verla: **Manual de usuario → Ver bienvenida** o **Configuración → Apariencia e idioma → Ver bienvenida otra vez**.
+La primera vez que abres Maxound aparece una bienvenida de **11 pantallas cortas**: cómo empezar, carpetas por niveles, orden de escucha, las tres vistas, skins, visualización, volumen uniforme, transiciones, velocidad y ejercicio, ecualizador e historial, y privacidad y respaldo. Pulsa **Siguiente**, **Anterior** o **Saltar**. Para volver a verla: **Manual de usuario → Ver bienvenida** o **Configuración → Apariencia e idioma → Ver bienvenida otra vez**. Si ya usabas una versión anterior, se muestra una vez para presentar las novedades.
 
 <table><tr>
-<td align="center"><img src="img/screenshots/movil-bienvenida-1.jpg" alt="Bienvenida: cómo empezar" width="190"><br><sub>Cómo empezar</sub></td>
-<td align="center"><img src="img/screenshots/movil-bienvenida-2.jpg" alt="Bienvenida: carpetas" width="190"><br><sub>Carpetas por niveles</sub></td>
-<td align="center"><img src="img/screenshots/movil-bienvenida-4.jpg" alt="Bienvenida: vistas" width="190"><br><sub>Tres vistas</sub></td>
-<td align="center"><img src="img/screenshots/movil-bienvenida-5.jpg" alt="Bienvenida: visualización" width="190"><br><sub>Visualización</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-1.jpg" alt="Bienvenida: cómo empezar" width="150"><br><sub>1. Cómo empezar</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-2.jpg" alt="Bienvenida: carpetas por niveles" width="150"><br><sub>2. Carpetas por niveles</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-3.jpg" alt="Bienvenida: en orden o aleatorio" width="150"><br><sub>3. En orden o aleatorio</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-4.jpg" alt="Bienvenida: tres vistas" width="150"><br><sub>4. Tres vistas</sub></td>
+</tr><tr>
+<td align="center"><img src="img/screenshots/movil-bienvenida-5.jpg" alt="Bienvenida: skins" width="150"><br><sub>5. Skins</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-6.jpg" alt="Bienvenida: visualización" width="150"><br><sub>6. Visualización</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-7.jpg" alt="Bienvenida: volumen uniforme" width="150"><br><sub>7. Volumen uniforme</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-8.jpg" alt="Bienvenida: transiciones" width="150"><br><sub>8. Transiciones</sub></td>
+</tr><tr>
+<td align="center"><img src="img/screenshots/movil-bienvenida-9.jpg" alt="Bienvenida: velocidad y ejercicio" width="150"><br><sub>9. Velocidad y ejercicio</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-10.jpg" alt="Bienvenida: ecualizador e historial" width="150"><br><sub>10. Ecualizador e historial</sub></td>
+<td align="center"><img src="img/screenshots/movil-bienvenida-11.jpg" alt="Bienvenida: privado y con respaldo" width="150"><br><sub>11. Privado y con respaldo</sub></td>
 </tr></table>
 
 > **Dónde quedan tus canciones.** En la edición web se guarda una copia local en el navegador. En escritorio solo se guarda la ruta del archivo original. Android usa la biblioteca del sistema y iOS copia el archivo al espacio de la app. **Conserva siempre tus originales:** el navegador puede borrar datos si se limpia el sitio o falta espacio.
@@ -246,7 +255,7 @@ Pulsa **Modo** en el reproductor: **Simple, Ejercicio, Ejercicio veloz, Relajaci
 
 Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal, Acústico y Rock) y preamplificación contra la saturación. En escritorio se abre desde **Ecualizador**, en la columna izquierda. En el celular, desde **Configuración → Abrir ecualizador** o **Biblioteca → Ecualizador**.
 
-## 11. Visualización y temas
+## 11. Visualización, temas y skins
 
 <table><tr>
 <td align="center"><img src="img/screenshots/movil-visualizacion.jpg" alt="Visualización en el celular" width="240"><br><sub>Espectro, tema Clásico</sub></td>
@@ -277,6 +286,50 @@ Siete bandas, de 60 Hz a 12 kHz, con ajustes predefinidos (Plano, Graves, Vocal,
 - No hay destellos estroboscópicos y nunca se usa el micrófono.
 
 <p align="center"><img src="img/screenshots/escritorio-tema-claro.jpg" alt="Escritorio en apariencia clara" width="80%"><br><sub>Escritorio en apariencia clara</sub></p>
+
+### Skins
+
+Una **skin** viste el reproductor como un aparato de verdad, con **su propia paleta de colores** para toda la app. La cara del aparato se mueve con la canción que suena:
+
+| Skin | Cómo se ve y qué se mueve |
+|---|---|
+| **Hi-Fi 80** | Aluminio, pantalla LCD verde con el tiempo y el título, y dos vúmetros de aguja (bajos y agudos). |
+| **Tocadiscos** | Madera; el vinilo gira a 33⅓ rpm solo mientras suena y el brazo avanza del borde al centro con la canción. |
+| **Casete** | Los carretes giran y la cinta pasa del carrete izquierdo al derecho según el avance. |
+| **Radio de válvulas** | El dial avanza con la canción, la luz se entibia al reproducir y el ojo mágico se abre con la fuerza de la música (la señal real). |
+
+- **Cambiar de skin es inmediato y no corta la música**, suene algo o no: pulsa **◧** en la barra del reproductor (en el teléfono está arriba, junto a **Sencilla · Completa · Avanzada**) y elige con un toque. También en **Configuración → Temas visuales y animaciones → Skins**.
+- **Por defecto no hay skin.** «Ninguna» deja Maxound como siempre, con el tema visual que elegiste.
+- **En las tres vistas:** en el computador, **Sencilla** muestra el aparato en grande sobre la lista, **Completa** lo lleva en la barra del reproductor y **Avanzada** en los dos sitios, junto a los controles avanzados. En el teléfono se muestra sobre la lista en las tres vistas, para que nada se salga de la pantalla. El aparato grande aparece en la biblioteca (canciones, álbumes, artistas, carpetas, favoritos y listas), no en Configuración, Historial, Manual, Acerca de ni Visualización.
+- **Movimiento real:** el giro, el brazo, la cinta y el dial siguen la canción. Las agujas y el ojo mágico usan la misma señal que **Visualización**; si no hay señal (por ejemplo, canciones escaneadas que suenan con el reproductor de Android), quedan en reposo y la luz **SEÑAL** se apaga. Nunca se inventa movimiento.
+- Si pediste **movimiento reducido** al sistema o desactivaste **Animación continua**, el aparato se queda quieto pero sigue mostrando el tiempo y el avance.
+- Una skin no cambia el sonido: el volumen, el ecualizador y las transiciones siguen igual.
+
+<table><tr>
+<td align="center"><img src="img/screenshots/escritorio-skin-hifi80.jpg" alt="Skin Hi-Fi 80 en el escritorio" width="460"><br><sub>Hi-Fi 80 en la barra del reproductor (vista Completa)</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-skin-sencilla.jpg" alt="Skin en la vista Sencilla" width="460"><br><sub>Vista Sencilla: el aparato en grande</sub></td>
+</tr><tr>
+<td align="center"><img src="img/screenshots/escritorio-skin-avanzada.jpg" alt="Skin en la vista Avanzada" width="460"><br><sub>Vista Avanzada: aparato, barra y controles</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-ventana-skins.jpg" alt="Elegir skin" width="460"><br><sub>Elegir skin con un toque (◧)</sub></td>
+</tr></table>
+
+<table><tr>
+<td align="center"><img src="img/screenshots/movil-skin-hifi80.jpg" alt="Hi-Fi 80 en el celular" width="170"><br><sub>Hi-Fi 80</sub></td>
+<td align="center"><img src="img/screenshots/movil-skin-tocadiscos.jpg" alt="Tocadiscos en el celular" width="170"><br><sub>Tocadiscos</sub></td>
+<td align="center"><img src="img/screenshots/movil-skin-casete.jpg" alt="Casete en el celular" width="170"><br><sub>Casete</sub></td>
+<td align="center"><img src="img/screenshots/movil-skin-radio.jpg" alt="Radio de válvulas en el celular" width="170"><br><sub>Radio de válvulas</sub></td>
+</tr><tr>
+<td align="center"><img src="img/screenshots/movil-ventana-skins.jpg" alt="Elegir skin en el celular" width="170"><br><sub>Elegir skin (◧ junto a las vistas)</sub></td>
+<td align="center"><img src="img/screenshots/movil-skin-sencilla.jpg" alt="Skin en la vista Sencilla en el celular" width="170"><br><sub>Vista Sencilla</sub></td>
+<td align="center"><img src="img/screenshots/movil-skin-avanzada.jpg" alt="Skin en la vista Avanzada en el celular" width="170"><br><sub>Vista Avanzada</sub></td>
+<td></td>
+</tr></table>
+
+<table><tr>
+<td align="center"><img src="img/screenshots/escritorio-skin-tocadiscos.jpg" alt="Tocadiscos en el escritorio" width="300"><br><sub>Tocadiscos en la barra</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-skin-casete.jpg" alt="Casete en el escritorio" width="300"><br><sub>Casete en la barra</sub></td>
+<td align="center"><img src="img/screenshots/escritorio-skin-radio.jpg" alt="Radio de válvulas en el escritorio" width="300"><br><sub>Radio de válvulas en la barra</sub></td>
+</tr></table>
 
 ## 12. Pantalla activa
 
@@ -319,13 +372,13 @@ Cada visita registra título, artista y álbum, fecha y hora de inicio y el tiem
 
 - **Modos de escucha:** aplicar o gestionar modos.
 - **Apariencia e idioma:** vista (Sencilla, Completa o Avanzada), español o inglés; oscuro, claro o sistema; mostrar u ocultar el contador.
-- **Temas visuales y animaciones:** tema, visualización, intensidad, calidad y animación continua.
+- **Temas visuales y animaciones:** skins (se aplican al instante, sin guardar), tema, visualización, intensidad, calidad, animación continua y WebAudio visual en móvil.
 - **Pantalla activa:** la política de la [sección 12](#12-pantalla-activa).
 - **Escucha y reproducción:** velocidad, tono, volumen, orden, repetición, aleatorio, restaurar la última pista, transiciones, silencios, **volumen uniforme y nivel de referencia** y acceso al ecualizador.
 - **Formatos de audio:** qué códecs reconoce el motor en uso.
 - **Privacidad:** activar o desactivar el historial.
 
-Pulsa **Guardar configuración** para aplicar los cambios. **Restablecer ajustes** pide confirmación y conserva biblioteca, listas, historial y contador.
+Pulsa **Guardar configuración** para aplicar los cambios (las skins y la vista se aplican al instante). **Restablecer ajustes** pide confirmación y conserva biblioteca, listas, historial y contador.
 
 ### Formatos adicionales (escritorio)
 

@@ -1,11 +1,12 @@
 # Temas visuales, visualización, pantalla activa y formatos de audio
 
-> Documento técnico de Maxound 0.5.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#11-visualización-y-temas).
+> Documento técnico de Maxound 0.6.0. Para el uso diario consulta el [manual de usuario](USER_GUIDE.md#11-visualización-temas-y-skins).
 
-## 1. Tres ajustes separados
+## 1. Ajustes separados
 
 - **Modo de escucha:** velocidad, repetición, crossfade, EQ y visibilidad del contador según el modo activo. Un modo no cambia el tema visual o la política de pantalla.
 - **Tema visual:** paleta de acentos, disposición de la vista de visualización y animación predeterminada. La paleta clara/oscura/del sistema permanece separada. Seleccionar un tema no altera la reproducción, el contador acumulado ni los archivos.
+- **Skin:** viste el reproductor como un aparato (ver [§2.1](#21-skins)). Tiene su propia paleta, que se superpone al tema visual mientras está activa; con «Ninguna» (por defecto) manda el tema.
 - **Pantalla activa:** solicitud de mantener el display encendido, independiente de tema y perfil.
 
 ## 2. Temas incluidos
@@ -54,6 +55,22 @@ Rust: FFT radix-2 de 2.048 muestras con ventana Hann, 32 bandas aproximadamente 
 Web: AnalyserNode después de la ganancia de salida; FFT de 2.048, 32 bandas y onda reducida. La visualización no conecta una segunda ruta a los altavoces, solo una rama de análisis. Se desconecta fuera de la vista. Las curvas geométricas y fractales reaccionan a energía/frecuencias, no simulan música cuando no hay señal. Si no hay señal, la vista lo explica («Esperando el audio…» o, en Android, «Sin datos de audio del reproductor de Android» con **Activar visualización real**).
 
 Capacitor Android/iOS: el modo nativo normal se conserva para no comprometer reproducción y control de segundo plano. No se captura audio mediante micrófono ni se solicita permiso de grabación para obtener frecuencias. Activa opcionalmente WebAudio visual en móvil si quieres espectro/fractales; puede impedir reproducir determinados formatos nativos o degradar segundo plano. En una pista incompatible durante el cambio de ruta normal se intenta recuperar la reproducción nativa; no se promete la misma fiabilidad con la pantalla bloqueada.
+
+### 2.1. Skins
+
+Implementación en `www/devices.js`. Cada skin es una cara SVG dibujada en dos tamaños (`mini`, 132×56, para la barra del reproductor; `stage`, 360×140, sobre la lista) y una paleta CSS en `style.css` bajo `:root[data-device="…"]`.
+
+| Skin | Paleta (acento) | Partes animadas | Qué las mueve |
+|---|---|---|---|
+| Hi-Fi 80 (`hifi80`) | Verde LCD `#a8e05f` | Tiempo, barra de avance, dos agujas (bajos y agudos), luces SEÑAL y PLAY | Avance; agujas con la media de las bandas bajas y altas de la FFT |
+| Tocadiscos (`turntable`) | Ámbar `#e3b04b` | Vinilo, brazo | Giro de 200°/s (33⅓ rpm) solo al reproducir; brazo de 4° a 22° según el avance |
+| Casete (`cassette`) | Coral `#f08a5d` | Dos carretes, radio de cinta | Radio con `√(1−p)` y `√p`; velocidad angular inversa al radio, como una cinta real |
+| Radio de válvulas (`valve`) | Ámbar cálido `#f0b85a` | Aguja del dial, brillo del dial, ojo mágico | Avance; apertura del ojo con el pico de la señal |
+
+- **Señal real o reposo:** las agujas y el ojo leen la misma señal que Visualización (`AnalyserNode` en web, FFT de Rust en escritorio). Al elegir Hi-Fi 80 o Radio de válvulas se pide esa señal igual que la vista de visualización (`Engine.setVisual`); en Android con reproducción nativa no hay señal y quedan en reposo con la luz SEÑAL apagada, salvo que *WebAudio visual en móvil* esté activo (entonces la canción siguiente suena con el motor web y entrega la señal). No se simula movimiento.
+- **Coste:** 24 fps mientras suena con animación y 2 fps en pausa o con movimiento reducido; se detiene con la pestaña oculta o si la cara no está en pantalla. Con movimiento reducido o *Animación continua* desactivada no hay giro, pero el tiempo y el avance se actualizan.
+- **Vistas:** en pantallas anchas, Sencilla muestra `stage`, Completa `mini` en la barra y Avanzada ambas; por debajo de 700 px se usa solo `stage` sobre la lista y el botón ◧ pasa junto al selector de vista. `stage` se oculta en las vistas especiales (Configuración, Historial, Manual, Acerca de y Visualización).
+- **Preferencia:** `device` (`none` por defecto); un valor desconocido vuelve a `none`. Cambiar de skin solo reescribe atributos y estilos: no toca el motor de audio, la cola ni la posición.
 
 ## 3. Mantener la pantalla activa
 

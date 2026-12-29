@@ -6,7 +6,7 @@
 
 [![Verificar](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml/badge.svg)](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/verify.yml)
 [![Pages](https://github.com/vladimiracunadev-create/maxound-music-player-universal/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/maxound-music-player-universal/)
-[![Versión](https://img.shields.io/badge/versión-0.5.0-68e5bf)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-0.6.0-68e5bf)](CHANGELOG.md)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](docs/RUST_DESKTOP.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
@@ -34,9 +34,11 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 | **Qué no hace** | No sube nada, no rastrea, no pide micrófono y **nunca modifica tus archivos originales**. |
 | **Idiomas** | Español e inglés, con manual integrado. |
 
-<p align="center"><img src="docs/img/features.svg" alt="Funciones: biblioteca local, carpetas por niveles, volumen uniforme, mezcla real, velocidad y BPM, contador de ejercicio, 11 visualizaciones, tres vistas, ecualizador, pantalla activa, historial real y privacidad" width="100%"></p>
+<p align="center"><img src="docs/img/features.svg" alt="Funciones: skins, biblioteca local, carpetas por niveles, volumen uniforme, mezcla real, velocidad y BPM, contador de ejercicio, 11 visualizaciones, tres vistas, ecualizador, historial real y privacidad" width="100%"></p>
 
 ## Funciones
+
+**Novedades 0.6** — **Skins**: el reproductor se viste como un **equipo Hi-Fi de los 80, un tocadiscos, un casete o una radio de válvulas**, cada uno con su paleta de colores y una cara que se mueve con la canción real (vinilo que gira, carretes, dial, vúmetros y ojo mágico con la señal). Se cambian con un toque en cualquier momento, sin cortar la música, y se adaptan a las vistas Sencilla, Completa y Avanzada. Por defecto, ninguna. Además, una **bienvenida de 11 pantallas**. → [Manual: Skins](docs/USER_GUIDE.md#skins)
 
 **Novedades 0.5** — **Volumen uniforme activo por defecto**: todas las canciones suenan igual de fuertes sin que se note. Cada una se mide una vez según EBU R128 y recibe un único ajuste fijo, sin compresor (por canción, por álbum o desactivado; referencia −18 a −12 LUFS; protección de picos; en la web lee ReplayGain de los MP3). Además, **duración total de cada carpeta** en cualquier nivel, en días, horas, minutos y segundos. → [USER_GUIDE.md](docs/USER_GUIDE.md#volumen-uniforme) · [MIXING.md](docs/MIXING.md#5-volumen-uniforme)
 
@@ -56,7 +58,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 
 **Historial** — Tiempo **realmente escuchado** por visita, con búsqueda, paginación, exportación y borrado con confirmación. → [HISTORY_AND_SETTINGS.md](docs/HISTORY_AND_SETTINGS.md)
 
-**Visual** — 16 temas y 11 visualizaciones (espectro, osciloscopio, fractales, rejilla neón, partículas…) calculadas sobre la señal real, sin micrófono y sin destellos. Pantalla activa con tres políticas. → [VISUAL_THEMES_SCREEN_AUDIO.md](docs/VISUAL_THEMES_SCREEN_AUDIO.md)
+**Visual** — 4 skins con forma de aparato, 16 temas y 11 visualizaciones (espectro, osciloscopio, fractales, rejilla neón, partículas…) calculadas sobre la señal real, sin micrófono y sin destellos. Pantalla activa con tres políticas. → [VISUAL_THEMES_SCREEN_AUDIO.md](docs/VISUAL_THEMES_SCREEN_AUDIO.md)
 
 **Formatos** — Todo lo que decodifique el navegador en la web; en escritorio MP1/MP2/MP3, FLAC, WAV, AIFF, AAC, ALAC y Vorbis integrados, y Opus, WMA, WavPack, APE, AC3 y más con FFmpeg local opcional.
 
@@ -81,7 +83,7 @@ Maxound reproduce **tus propios archivos de música**. No necesita cuenta, servi
 <img src="docs/img/screenshots/escritorio-albumes.jpg" alt="Álbumes en escritorio" width="49%"> <img src="docs/img/screenshots/escritorio-visualizacion-neon.jpg" alt="Tema Neón en escritorio" width="49%">
 </p>
 
-<sub>Edición web 0.5.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
+<sub>Edición web 0.6.0 en Chrome (celular 390×844 y escritorio 1440×900) con pistas de demostración generadas. Hay capturas de <strong>todas</strong> las pantallas y ventanas en el <a href="docs/USER_GUIDE.md">manual de usuario</a>.</sub>
 
 ## Empezar en un minuto
 
@@ -123,7 +125,7 @@ Detalle en [ARCHITECTURE.md](docs/ARCHITECTURE.md) y [RUST_DESKTOP.md](docs/RUST
 
 <p align="center"><img src="docs/img/platforms.svg" alt="Matriz de estado por plataforma" width="100%"></p>
 
-En 0.5.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
+En 0.6.0 la edición web está lista para usar y optimizada para el celular, con una [página del producto](https://vladimiracunadev-create.github.io/maxound-music-player-universal/) que ofrece las descargas; cada release trae instaladores de escritorio (Windows, macOS, Linux) y un APK de prueba para Android. El motor Rust está cubierto por pruebas; el uso real de escritorio y Android todavía necesita validación en más equipos. Somos explícitos sobre qué está verificado y qué no: [PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) · [VALIDATION.md](docs/VALIDATION.md).
 
 ## Calidad
 

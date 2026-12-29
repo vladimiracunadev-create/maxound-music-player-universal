@@ -42,6 +42,20 @@ No automáticamente: usan huellas distintas. Importa los archivos en el escritor
 **¿Qué formatos admite?**
 En web, los que decodifique tu navegador (MP3, AAC/M4A, WAV, FLAC y Ogg en la mayoría). En escritorio: MP1/MP2/MP3, FLAC, WAV, AIFF, AAC, ALAC y Vorbis integrados; con FFmpeg, también Opus, WMA, WavPack, APE, AC3 y más. Sin DRM.
 
+## Apariencia
+
+**¿Qué son las skins?**
+Visten el reproductor como un aparato: Hi-Fi 80, Tocadiscos, Casete o Radio de válvulas, cada uno con su paleta de colores. Se eligen con **◧** (en la barra del reproductor o, en el teléfono, junto a las vistas) o en **Configuración → Temas visuales y animaciones → Skins**. Por defecto no hay ninguna.
+
+**¿Cambiar de skin corta la música?**
+No. Puedes cambiarla en cualquier momento, suene algo o no: solo cambia la apariencia, no el sonido, la cola ni la posición.
+
+**Las agujas de la skin no se mueven.**
+Usan la señal real del audio, igual que Visualización. En el celular, las canciones escaneadas suenan con el reproductor de Android, que no la entrega: las agujas quedan en reposo y la luz SEÑAL se apaga. Para verlas moverse, activa **Configuración → Temas visuales y animaciones → WebAudio visual en móvil**; se aplica desde la siguiente canción que pongas. El brazo, la cinta y el dial siguen el avance de la canción igualmente; el giro del vinilo y de los carretes se detiene si desactivas **Animación continua** o pediste movimiento reducido al sistema.
+
+**¿Puedo cargar pieles de Winamp u otros reproductores?**
+No. Las skins de Maxound son originales; los archivos de pieles de otros programas tienen sus propios autores y licencias.
+
 ## Reproducción
 
 **¿Por qué todas las canciones suenan al mismo volumen?**

@@ -1,6 +1,11 @@
 # Hoja de ruta
 
-> Estado al publicar **0.5.0** (29-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+> Estado al publicar **0.6.0** (29-12-2026). Las prioridades pueden cambiar según los resultados de las pruebas en dispositivos reales y los aportes de la comunidad. Propuestas: [issue → Propuesta de función](https://github.com/vladimiracunadev-create/maxound-music-player-universal/issues/new?template=feature_request.yml).
+
+## Hecho en 0.6.0
+
+- [x] **Skins** (Hi-Fi 80, Tocadiscos, Casete y Radio de válvulas), cada una con su paleta y una cara animada con la canción real; se cambian con un toque en cualquier momento y se adaptan a las tres vistas. Por defecto, «Ninguna».
+- [x] Bienvenida de 11 pantallas.
 
 ## Hecho en 0.5.0
 
@@ -38,28 +43,29 @@
 - [x] Interfaz móvil adaptable, botón Atrás, márgenes del sistema e icono comercial.
 - [x] Capturas y auditoría automática de todas las pantallas.
 
-## 0.5.x — estabilización
+## 0.6.x — estabilización
 
 - [ ] Validar la ventana Tauri en Windows 11, macOS y Linux (arranque, selector, IPC, carátulas, restauración y salida).
 - [ ] Validar el APK en varios teléfonos: pantalla bloqueada, interrupciones, auriculares y batería.
 - [ ] Ejecutar la auditoría de pantallas (`scripts/screenshots.mjs`) y los *smoke tests* en integración continua.
 - [ ] Corregir lo que aparezca en las primeras pruebas de usuarios.
+- [ ] Nuevas skins según los comentarios (por ejemplo walkman, consola de DJ o reproductor de CD).
 
-## 0.6.0 — móvil autónomo
+## 0.7.0 — móvil autónomo
 
 - [ ] Volumen uniforme en iOS.
 - [ ] **Cola nativa autónoma**: persistencia, repetición, aleatorio, controles y transición sin depender de la WebView.
 - [ ] Compilar iOS y corregir incompatibilidades reales del plugin y del build.
 - [ ] Limpieza controlada de copias en el sandbox de iOS al retirar canciones.
 
-## 0.7.0 — calidad de audio
+## 0.8.0 — calidad de audio
 
 - [ ] Remuestreador de mayor calidad (sinc / polifásico) en el motor Rust.
 - [ ] Sonoridad con *true peak* (sobremuestreo ×4) y lectura de ReplayGain en FLAC, Ogg y MP4.
 - [ ] Crossfade nativo de dos decks en Android e iOS.
 - [ ] Carátulas embebidas también a través del *fallback* FFmpeg.
 
-## 0.8.0 — biblioteca
+## 0.9.0 — biblioteca
 
 - [ ] Metadatos completos para FLAC/Vorbis/MP4 en la edición web; ID3v2.2.
 - [ ] Hash completo opcional en web e importación/exportación cruzada entre ediciones.

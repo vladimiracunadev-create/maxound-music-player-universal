@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
-<title id="t">Arquitectura de Maxound 0.5.0</title>
+<title id="t">Arquitectura de Maxound 0.6.0</title>
 <desc id="d">Una interfaz común HTML, CSS y JavaScript se ejecuta en cuatro ediciones: Web/PWA con WebAudio e IndexedDB, escritorio Tauri con el motor Rust y SQLite, Android e iOS con Capacitor y plugins nativos.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1018"/><stop offset="1" stop-color="#121a28"/></linearGradient>

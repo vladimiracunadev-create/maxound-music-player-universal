@@ -420,3 +420,42 @@ small.file-name.same,.trackrow small.file-name.same{display:none}:root[data-ui="
 @media (max-width:700px){.pro-bar .picker-label{min-width:0;width:100%}.pro-bar .chip{padding:4px 9px;font-size:12px;min-height:30px}}
 :root[data-ui="simple"] .track-label strong{font-size:14px}
 .loudness-progress{margin:6px 0 2px;font-size:13px;color:var(--muted)}
+/* Skins (0.6.0): each skin brings its own palette and dresses the player as a device. */
+.device-face,.device-stage{display:none}.device-face svg,.device-stage svg{display:block;width:100%;height:100%}
+:root:is([data-ui="full"],[data-ui="advanced"])[data-device]:not([data-device="none"]) .player .device-face{display:block;width:124px;height:53px;flex:none}
+:root:is([data-ui="full"],[data-ui="advanced"])[data-device]:not([data-device="none"]) .player #miniArt{display:none}
+:root:is([data-ui="simple"],[data-ui="advanced"])[data-device]:not([data-device="none"]) body:not(.special-view) .device-stage{display:block;width:100%;max-width:620px;aspect-ratio:360/140;margin:0 auto 14px}
+:root[data-ui="advanced"][data-device]:not([data-device="none"]) body:not(.special-view) .device-stage{max-width:430px;margin:0 0 12px}
+.skin-open-top{display:none}
+/* Phone: the bar has no room, so ◧ sits next to the view switch and the device shows above the list in every view. */
+@media (max-width:700px){.skin-open{display:none}.skin-open-top{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}.top .ui-mode{flex:1}
+ :root[data-device]:not([data-device="none"]) .player .device-face{display:none!important}:root[data-device]:not([data-device="none"]) .player #miniArt{display:grid!important}
+ :root[data-device]:not([data-device="none"]) body:not(.special-view) .device-stage{display:block;width:100%;max-width:none;aspect-ratio:360/140;margin:0 0 10px}}
+:root[data-device="hifi80"]{--vis-a:#b7f36b;--vis-b:#e8873a;--theme-bg:#14161a;--theme-panel:#202329;--theme-accent-dark:#a8e05f;--theme-accent-light:#4b7a12}
+:root[data-device="turntable"]{--vis-a:#e9c28e;--vis-b:#d9a441;--theme-bg:#1a130e;--theme-panel:#2a1f17;--theme-accent-dark:#e3b04b;--theme-accent-light:#8a5a14}
+:root[data-device="cassette"]{--vis-a:#ef7f4f;--vis-b:#e9e2cf;--theme-bg:#141519;--theme-panel:#212328;--theme-accent-dark:#f08a5d;--theme-accent-light:#b04a1c}
+:root[data-device="valve"]{--vis-a:#f0b85a;--vis-b:#4cff8a;--theme-bg:#1a110c;--theme-panel:#2b1c14;--theme-accent-dark:#f0b85a;--theme-accent-light:#8a5a14}
+:root[data-device]:not([data-device="none"]){--accent:var(--theme-accent-dark);--accent-hover:var(--theme-accent-dark);--bg:var(--theme-bg);--panel:var(--theme-panel);--sidebar:var(--theme-bg);--panel2:color-mix(in srgb,var(--theme-accent-dark) 10%,var(--theme-panel));--on-accent:#140d08;--selected:color-mix(in srgb,var(--theme-accent-dark) 14%,var(--theme-panel));--line:color-mix(in srgb,var(--theme-accent-dark) 20%,var(--theme-panel));--row-line:var(--line)}
+:root[data-theme="light"][data-device]:not([data-device="none"]){--accent:var(--theme-accent-light);--accent-hover:var(--theme-accent-light);--bg:#f6f4f1;--panel:#fff;--sidebar:#efebe6;--panel2:#ebe6e0;--on-accent:#fff;--selected:color-mix(in srgb,var(--theme-accent-light) 13%,#fff);--line:#ddd5cc;--row-line:#e8e2dc}
+@media(prefers-color-scheme:light){:root[data-theme="system"][data-device]:not([data-device="none"]){--accent:var(--theme-accent-light);--accent-hover:var(--theme-accent-light);--bg:#f6f4f1;--panel:#fff;--sidebar:#efebe6;--panel2:#ebe6e0;--on-accent:#fff;--selected:color-mix(in srgb,var(--theme-accent-light) 13%,#fff);--line:#ddd5cc;--row-line:#e8e2dc}}
+/* The player bar keeps the device look in light and dark themes alike. */
+:root[data-device="hifi80"] .player{background:linear-gradient(#dfe2e6,#b5b9bf);border-top:2px solid #8d9199;color:#1d2026;--ink:#1d2026;--muted:#454c56;--panel2:#c9cdd3;--line:#959ba3;--accent:#c24e00;--on-accent:#fff}
+:root[data-device="hifi80"] .player .session-bar{background:#1f2a1c;border-color:#59604f;color:#b7f36b;--muted:#8fc455;--accent:#b7f36b;--ink:#b7f36b}
+:root[data-device="hifi80"] .player .session-time{color:#b7f36b;font-family:ui-monospace,monospace}
+:root[data-device="hifi80"] .player .seek span{font-family:ui-monospace,monospace;background:#1f2a1c;color:#b7f36b;padding:1px 6px;border-radius:3px}
+:root[data-device="hifi80"] .player .play{background:#2e3238;color:#b7f36b;border-radius:8px}
+:root[data-device="turntable"] .player{background:linear-gradient(#6e4529,#43291a);border-top:2px solid #2e1b10;color:#f6e6cc;--ink:#f6e6cc;--muted:#dcc19a;--panel2:#7a5234;--line:#8a6040;--accent:#e3b04b;--on-accent:#2a1a0c}
+:root[data-device="turntable"] .player .session-bar{background:#2e1d12;border-color:#8a6040}
+:root[data-device="turntable"] .player .track-label strong{font-family:Georgia,serif}
+:root[data-device="cassette"] .player{background:linear-gradient(#2e3036,#1b1c20);border-top:3px solid #ef7f4f;color:#eef0f3;--ink:#eef0f3;--muted:#aeb4be;--panel2:#3a3d45;--line:#4a4d56;--accent:#ef7f4f;--on-accent:#1b0e08}
+:root[data-device="cassette"] .player .session-bar{background:#e9e2cf;border-color:#c9bfa5;color:#3a3326;--muted:#6b604a;--ink:#3a3326;--accent:#a8401a}
+:root[data-device="valve"] .player{background:linear-gradient(#5f3d2a,#38231a);border-top:2px solid #b88a4a;color:#f6e2b8;--ink:#f6e2b8;--muted:#dcbf90;--panel2:#6e4a34;--line:#8a6444;--accent:#f0b85a;--on-accent:#2a1808}
+:root[data-device="valve"] .player .session-bar{background:#f0d9a0;border-color:#b88a4a;color:#4a2e16;--muted:#6b4a22;--ink:#4a2e16;--accent:#8a3d12}
+:root[data-device="valve"] .player .track-label strong{font-family:Georgia,serif}
+.skin-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.skin-choice{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
+.skin-choice.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.skin-choice small{color:var(--muted);font-size:12px;line-height:1.35}
+.skin-preview{display:block;aspect-ratio:132/56;border-radius:6px;overflow:hidden}
+.skin-preview[data-device="none"]{display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:22px}
+.skin-head{margin:14px 0 2px;font-size:15px}

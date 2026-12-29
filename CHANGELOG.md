@@ -6,6 +6,24 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [0.6.0] — 2026-12-29
+
+### Añadido
+- **Skins**: el reproductor se viste como un aparato, cada uno con **su propia paleta de colores** para toda la app y una cara animada que sigue la canción real:
+  - **Hi-Fi 80**: aluminio, pantalla LCD verde y dos vúmetros de aguja (bajos y agudos).
+  - **Tocadiscos**: madera; el vinilo gira a 33⅓ rpm solo mientras suena y el brazo avanza del borde al centro con la canción.
+  - **Casete**: los carretes giran y la cinta pasa de un carrete al otro según el avance.
+  - **Radio de válvulas**: dial que avanza con la canción, luz cálida y ojo mágico que se abre con la fuerza de la música (la señal real).
+  - Las agujas y el ojo mágico usan **la misma señal real que Visualización**; si no hay señal (por ejemplo, reproducción nativa de Android) quedan en reposo y la luz «SEÑAL» se apaga, nunca se simula movimiento.
+  - **Se cambia con un toque en cualquier momento**, con música o sin ella y sin cortar la canción: botón **◧** en la barra del reproductor (en el teléfono, junto a Sencilla · Completa · Avanzada) y **Configuración → Temas visuales y animaciones → Skins**.
+  - **Se adapta a las tres vistas**: en el computador, Sencilla muestra el aparato en grande sobre la lista, Completa lo lleva en la barra del reproductor y Avanzada en ambos sitios; en el teléfono se ve sobre la lista en las tres vistas para que nada se salga de la pantalla. El aparato grande se muestra en las secciones de la biblioteca.
+  - **Por defecto no hay skin** («Ninguna»): Maxound se ve igual que en 0.5.0. Funciona en la edición web, el escritorio y Android, con apariencia clara u oscura.
+- **Bienvenida ampliada de 5 a 11 pantallas**: suma skins, volumen uniforme, transiciones, velocidad y ejercicio, ecualizador e historial, y privacidad y respaldo. Se muestra una vez a quien ya usaba Maxound, para presentar las novedades.
+
+### Cambiado
+- La hoja de ruta se corre una versión: móvil autónomo pasa a 0.7.0, calidad de audio a 0.8.0 y biblioteca a 0.9.0.
+- `check.mjs` comprueba también que las imágenes de la documentación, la insignia del README, la portada del sitio y el manual muestren la versión actual.
+
 ## [0.5.0] — 2026-12-29
 
 ### Añadido
@@ -167,6 +185,7 @@ Primera versión pública.
 - Ver [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) y [docs/VALIDATION.md](docs/VALIDATION.md).
 
 [Sin publicar]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.5.0...HEAD
+[0.6.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/vladimiracunadev-create/maxound-music-player-universal/compare/v0.3.1...v0.4.0

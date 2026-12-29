@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Maxound 0.5.0. Vista general de cómo se organiza el código y por qué.
+> Maxound 0.6.0. Vista general de cómo se organiza el código y por qué.
 
 <p align="center"><img src="img/architecture.svg" alt="Una interfaz común en www/ y cuatro ediciones: Web/PWA, escritorio Tauri con Rust, Android e iOS" width="900"></p>
 
@@ -28,6 +28,7 @@ www/                 Interfaz común (PWA): HTML, CSS y módulos ES
   history.js         Historial de escucha por visita
   profiles.js        Velocidad, BPM y modos de escucha
   themes.js · visualizer.js · visual-view.js   Temas y visualizaciones
+  devices.js         Skins: caras SVG animadas con el avance y la señal
   screen-awake.js    Política de pantalla activa
   i18n.js · sections.js · preferences.js       Idiomas, secciones y ajustes
   rust-bridge.js     Puente IPC hacia Tauri

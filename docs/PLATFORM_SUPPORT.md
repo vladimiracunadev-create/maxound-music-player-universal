@@ -1,12 +1,12 @@
 # Estado por plataforma
 
-> Maxound 0.5.0. Qué está implementado, qué está verificado y qué falta probar en hardware real.
+> Maxound 0.6.0. Qué está implementado, qué está verificado y qué falta probar en hardware real.
 
 <p align="center"><img src="img/platforms.svg" alt="Matriz de funciones por edición con su estado de verificación" width="900"></p>
 
 ## 1. Ediciones
 
-| Edición | Estado en 0.5.0 | Cómo se obtiene |
+| Edición | Estado en 0.6.0 | Cómo se obtiene |
 |---|---|---|
 | **Web / PWA** | Funcional y adaptada al celular. Pruebas automáticas y auditoría de todas las pantallas superadas. | [GitHub Pages](https://vladimiracunadev-create.github.io/maxound-music-player-universal/app/) o `pnpm dev` |
 | **Escritorio Rust (Tauri 2)** | Motor con pruebas superadas; la app compila y se empaqueta en Windows, macOS y Linux. Uso real pendiente de validar en cada sistema. | Instaladores en cada [release](https://github.com/vladimiracunadev-create/maxound-music-player-universal/releases/latest) o compilar ([RUST_DESKTOP.md](RUST_DESKTOP.md)) |
@@ -27,6 +27,7 @@
 | Velocidad con tono | Navegador | WSOLA Rust | Vía WebAudio | Vía WebAudio |
 | Contador de ejercicio e historial | Estimación por eventos | Por *frames* de salida | Estimación por eventos | Estimación por eventos |
 | Visualizaciones con señal real | AnalyserNode | FFT Rust | Opcional vía WebAudio | Opcional vía WebAudio |
+| Skins (Hi-Fi 80, Tocadiscos, Casete, Radio de válvulas) | Sí; agujas con AnalyserNode | Sí; agujas con FFT Rust | Sí (misma interfaz); agujas en reposo salvo con visualización real vía WebAudio | Sí (misma interfaz, sin build) |
 | Pantalla activa | Screen Wake Lock | Windows / macOS / Linux nativos | `FLAG_KEEP_SCREEN_ON` | `isIdleTimerDisabled` |
 | Controles del sistema | Media Session | — | MediaSession + notificación | Remote Command Center |
 | Sin conexión | Service Worker | Siempre | Siempre | Siempre |
@@ -38,9 +39,9 @@
 
 ## 3. Verificación
 
-| Área | Verificado en 0.5.0 | Pendiente |
+| Área | Verificado en 0.6.0 | Pendiente |
 |---|---|---|
-| Lógica web (biblioteca, mezcla, sesión, historial, perfiles, temas, recuperación, sonoridad, carpetas) | Pruebas Node | Prueba auditiva en navegadores reales |
+| Lógica web (biblioteca, mezcla, sesión, historial, perfiles, temas, skins, recuperación, sonoridad, carpetas) | Pruebas Node; skins revisadas en Chrome (escritorio y celular 375 px, claro y oscuro) | Prueba auditiva en navegadores reales |
 | Motor Rust (mezcla, tempo, silencio, FFT, catálogo, historial, sonoridad EBU R128) | Pruebas Cargo con WAV real | Altavoces reales, latencia |
 | Ventana Tauri | Compila y se empaqueta en los 3 sistemas | Arranque y uso en Windows, macOS y Linux |
 | Android / iOS | Android: APK de depuración compilado en CI. iOS: revisión estática del código | Uso en dispositivos, pantalla bloqueada, interrupciones, batería; build de iOS |

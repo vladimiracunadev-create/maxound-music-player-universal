@@ -69,7 +69,7 @@ try{
  await send('Page.navigate',{url:base});await sleep(2500);
  // First-launch welcome: capture each step, then finish it.
  for(let i=0;i<24&&!(await js(`Boolean(document.querySelector('.welcome'))`));i++)await sleep(250);
- for(let k=1;k<=6&&(await js(`document.getElementById('dialog').open&&Boolean(document.querySelector('.welcome'))`));k++){await viewport(390,844,true,2);await shot('movil-bienvenida-'+k);await js(`[...document.querySelectorAll('.welcome-nav button')].pop().click()`);await sleep(500)}
+ for(let k=1;k<=12&&(await js(`document.getElementById('dialog').open&&Boolean(document.querySelector('.welcome'))`));k++){await viewport(390,844,true,2);await shot('movil-bienvenida-'+k);await js(`[...document.querySelectorAll('.welcome-nav button')].pop().click()`);await sleep(500)}
  await viewport(390,844,true,3);
  // Import the sample tracks through the real file input.
  const files=(await readdir(samples)).filter(f=>/\.(wav|mp3|flac|ogg|m4a)$/i.test(f)).map(f=>path.join(samples,f));
@@ -124,6 +124,10 @@ try{
   await tryStep('titulo largo',async()=>{await view('Canciones');await clickText('.trackrow .track-title','Respira');await sleep(1200);await s('titulo-largo');await view('Visualización',1500);await s('visualizacion-titulo-largo')});
   await tryStep('vista sencilla',async()=>{await view('Canciones');await click('#uiMode [data-ui="simple"]');await sleep(700);await s('vista-sencilla');await view('Configuración');await s('configuracion-sencilla');await view('Canciones')});
   await tryStep('vista avanzada',async()=>{await click('#uiMode [data-ui="advanced"]');await sleep(900);await s('vista-avanzada');await view('Visualización',2200);await s('vista-avanzada-visualizacion');await view('Canciones');await click('#uiMode [data-ui="full"]');await sleep(500)});
+  await tryStep('skins',async()=>{await view('Canciones');const open=prefix==='movil'?'#skinOpenTop':'#skinOpen';await click(open);await sleep(400);await s('ventana-skins');
+   for(const [i,name] of [[1,'hifi80'],[2,'tocadiscos'],[3,'casete'],[4,'radio']]){if(!(await js(`document.getElementById('dialog').open`))){await click(open);await sleep(300)}await click(`#dialog .skin-choice:nth-child(${i+1})`);await sleep(1400);await s('skin-'+name)}
+   await click('#uiMode [data-ui="simple"]');await sleep(1200);await s('skin-sencilla');await click('#uiMode [data-ui="advanced"]');await sleep(1200);await s('skin-avanzada');await click('#uiMode [data-ui="full"]');await sleep(400);
+   await click(open);await sleep(300);await click('#dialog .skin-choice:nth-child(1)');await sleep(500)});
   await tryStep('historial',async()=>{await view('Historial');await s('historial');await clickText('#content button','Borrar historial');await sleep(300);await s('ventana-borrar-historial');await closeAll()});
   await tryStep('configuracion',async()=>{await view('Configuración');await s('configuracion');await js(`(()=>{const l=[...document.querySelectorAll('.setting-row label')].find(x=>x.textContent.startsWith('Volumen uniforme'));l?.closest('.setting-row').scrollIntoView({block:'center'});return !!l})()`);await sleep(400);await s('configuracion-volumen-uniforme');await js(`window.scrollTo(0,document.body.scrollHeight*0.45)`);await s('configuracion-2');await js(`window.scrollTo(0,0)`);await clickText('#content button','Restablecer ajustes');await sleep(300);await s('ventana-restablecer');await closeAll()});
   await tryStep('manual',async()=>{await view('Manual de usuario');await s('manual')});
